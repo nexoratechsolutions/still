@@ -333,7 +333,7 @@ counts, with every sample retained.
 </p>
 
 <p align="center">
-  <img src="assets/perf-bundle.svg" alt="Bundle upload and gzip sizes: per-shape minimal 4.17 KiB, JS twin 6.13 KiB, specialized minimal 6.53 KiB, minimal full backend 36.79 KiB, sentinel 45.07 KiB" width="960">
+  <img src="assets/perf-bundle.svg" alt="Bundle upload and gzip sizes: per-shape minimal 4.17 KiB, JS twin 6.13 KiB, specialized minimal 6.46 KiB, minimal full backend 40.23 KiB, sentinel 48.79 KiB" width="960">
 </p>
 
 ### Against an equivalent JavaScript twin
@@ -344,9 +344,9 @@ counts, with every sample retained.
 | Storage operations per ping | 1 put per event and 226.4 bytes on both sides | `[LOCAL-NODE]` counting rig |
 | In-process CPU | Parity within noise (2.753 vs 2.757 µs/op; paired delta −0.028 µs/op, CI includes 0) | `[LOCAL-NODE]`, latest fair session |
 | Local dev cold start | Boot and worker root identical. Full backend first ping +1.9 to +3.1 ms; per-shape backend at parity (−1.94 ms paired, CI includes 0) | `[LOCAL-WORKERD]`, 8+6+7 rounds |
-| Per-shape Home bundle | Parity: 6.21 vs 6.13 KiB upload (+1.3%), equal 2.56 KiB gzip; most of the delta is legacy journal migration | `[DET]` |
+| Per-shape Home bundle | Parity: 6.25 vs 6.13 KiB upload (+2.0%), 2.57 vs 2.56 KiB gzip; most of the delta is legacy journal migration | `[DET]` |
 | Retained memory | Flat in both arms, Still +3.4% (about 167 KiB) | `[LOCAL-NODE]`, 3 runs per arm |
-| Full-backend in-process CPU | ~9.7 vs 4.69 µs/op for the generic Engine + BlobKvStore + adapter (about 2.1x); the per-shape backend is the parity path | `[LOCAL-NODE]`, `scripts/bench-full-vs-twin.mjs` |
+| Full-backend in-process CPU | Faster than the twin: 4.21–4.29 vs 4.62–4.66 µs/op (7/7 reps faster in each of three runs, about 8% faster) | `[LOCAL-NODE]`, `scripts/bench-full-vs-twin.mjs` |
 
 ### Structural savings
 
@@ -364,11 +364,11 @@ skilled human implementation.
 
 | Program | Upload | Gzip |
 |:--|--:|--:|
-| Sentinel reference program, full backend with AI | 45.07 KiB | 13.96 KiB |
-| Minimal program, full backend | 36.79 KiB | 11.25 KiB |
-| Minimal program with `--specialize` | 6.53 KiB | 2.66 KiB |
+| Sentinel reference program, full backend with AI | 48.79 KiB | 14.95 KiB |
+| Minimal program, full backend | 40.23 KiB | 12.18 KiB |
+| Minimal program with `--specialize` | 6.46 KiB | 2.63 KiB |
 | Minimal program with `--specialize --specialize-shape` | 4.17 KiB | 1.90 KiB |
-| Home-shape program with `--specialize --specialize-shape` | 6.21 KiB | 2.56 KiB |
+| Home-shape program with `--specialize --specialize-shape` | 6.25 KiB | 2.57 KiB |
 | Equivalent hand-written JavaScript twin, Home shape | 6.13 KiB | 2.56 KiB |
 
 ### Wins over Still's own earlier baselines
@@ -440,7 +440,7 @@ implemented and tested. A sentinel deployment has run on the project account.
 
 What Still does not do, stated plainly:
 
-- It is not a faster JavaScript. Latency against an equivalent twin is parity.
+- Not a faster JavaScript overall: in-process event CPU is at parity (per-shape backend) or about 8% faster (full backend) in the local Node rig, and workerd latency against an equivalent twin is parity.
 - The full-runtime bundle is larger than a minimal hand-written object.
   Specialized backends exist for qualifying programs.
 - `cpu` budgets are advisory, since Workers clocks freeze during synchronous

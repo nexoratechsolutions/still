@@ -1731,3 +1731,56 @@ Synthesis + winner implementation to follow in docs/PROPOSAL.md.
   SOAK OK, all examples check clean. Perf-gate CLI harness could not run
   in this sandbox (CLI build into /tmp blocked); bundle totals measured via
   compiler API + wrangler dry-run as in the prior session.
+
+### Performance round 2: full backend now faster than the JS twin (2026-12-16)
+- Measured: `scripts/bench-full-vs-twin.mjs` (LOCAL-NODE, sentinel-Home,
+  identical counting KV + clock schedule, differential state/journal gate).
+  Full backend went from 9.68 vs 4.69 us/op (~2.1x slower) to **4.21-4.29
+  vs 4.62-4.66 us/op** across three 7-rep runs (paired median delta -0.33
+  to -0.42 us, 7/7 reps full backend faster in every run; ~8% faster than
+  the hand-written twin). Stored row bytes 285.4 vs 226.4 (generic prefixed
+  keys). Per-shape backend remains at parity within noise in
+  `scripts/paired-bench.mjs` (paired deltas fluctuate around zero; CI
+  includes zero), and its steady-state alarm sync now returns synchronously
+  before allocating a promise.
+- Blob storage: `blob:main` is stored as JSON text (a string) instead of an
+  object/Map. DO storage structured-clones values on put; cloning a short
+  string is ~4-5x cheaper than cloning an object graph (~0.6 vs ~2.5-3.3 us
+  Node microbench) and byte rigs see real bytes. Legacy object/Map blobs are
+  still read and rewritten as JSON text on the next flush. `BlobKvStore` is
+  now direct-write (no buffer map): `set` updates the in-memory blob and a
+  per-key JSON fragment cache; `flush` concatenates cached fragments into
+  one put. Expectation meta uses a fixed-field serializer (~0.07 us vs
+  ~0.6 us JSON.stringify); arrays/numbers/booleans serialize inline. Output
+  is ordinary JSON with JSON.stringify semantics. Specialized `_SpecBlob`
+  also writes JSON text (and accepts legacy object/Map); its bundle shrank
+  to 6.46 KiB.
+- Budgets: counters collapsed into one `budget:counters` row
+  `[dayIndex, requests, writes, neurons]` with in-memory fields, UTC-day
+  rollover and lazy load on first use. Removes per-day request/write keys
+  and the prune scan from full + specialized templates; legacy per-day keys
+  are dropped on load. Differential blob snapshots still match across
+  backends (helper parses JSON text and strips the adapter-managed
+  alarm:next).
+- Adapter/engine: `syncOnly` actors (no run/slice actions, no AI parse-due,
+  no aggregates, no durable effects, no webhook) run `handleStillEvent`
+  synchronously without the SerialChain promise bookkeeping; steady-state
+  alarm sync inlines the keep-early checks and allocates no promise;
+  constructor skips replay/aggregate work when those features are absent.
+  Engine: single-interval fast path for `recomputeNextAlarm`, phi lookup
+  skipped when no phi expectations, inline meta lookup in `feedIntervals`,
+  inline budget checks in `setState`/`consumeRequest`. Per-shape template
+  `_syncAlarm` split into a sync fast check + async `_applyAlarm` (also
+  shared multi-actor shape helper).
+- Bundle [DET] (wrangler dry-run): sentinel 45.07 -> 48.79 KiB upload
+  (13.96 -> 14.95 gzip), minimal 36.79 -> 40.23 (11.25 -> 12.18),
+  specialized minimal 6.53 -> 6.46 (2.66 -> 2.63), shape minimal 4.17/1.90,
+  shape Home 6.21/2.56 -> 6.25/2.57, twin 6.13/2.56. Full-backend growth is
+  the JSON serializer/fragment cache + fast-path code; perf-gate baselines
+  refreshed with the reason and README/PERFORMANCE doc/SVG updated.
+- Tests 242 -> 243 (budget:counters cold-wake/day-rollover test; do-base
+  sync fast path end-to-end blob write in the existing do-base test;
+  blob tests updated for JSON-text rows). All 243 pass; fuzzers green; soak
+  OK; all examples check clean. Perf-gate CLI harness still cannot build
+  into /tmp in this sandbox; bundle totals via compiler API + wrangler
+  dry-run as before.

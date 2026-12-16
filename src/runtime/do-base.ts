@@ -39,6 +39,10 @@ export class StillActorBase extends DurableObject {
    *  wrangler need not inject nodejs_compat polyfills for them. */
   private durableFx: DurableFx | null = null;
   private fxEnabled = false;
+  /** True when the actor has no async work possible: events run to completion synchronously. */
+  private syncOnly = false;
+  private aiParseActive = false;
+  private webhookConfigured = false;
   private fxRetryAt: number | null = null;
   private fxRetryDelay = 1000;
   /** Next coalesced aggregate push time (folded into the alarm schedule). */
@@ -266,9 +270,16 @@ export class StillActorBase extends DurableObject {
     });
     this.durableFx = this.createDurableFx();
     if (this.durableFx) this.fxEnabled = true;
+    const envObj = env as Record<string, unknown>;
+    const webhookUrl = envObj["STILL_WEBHOOK_URL"];
+    this.webhookConfigured = typeof webhookUrl === "string" && webhookUrl.length > 0;
+    this.aiParseActive = this.aiParsePossible();
+    let hasAsyncActions = false;
     for (const h of config.handlers) {
-      const via = h.actions.find((a) => a.type === "slice" && a.via === "workflow");
-      if (via && via.type === "slice") this.viaSliceByTrigger.set(h.trigger, { chunkSize: via.chunkSize, name: via.name });
+      for (const a of h.actions) {
+        if (a.type === "run" || a.type === "slice") hasAsyncActions = true;
+        if (a.type === "slice" && a.via === "workflow") this.viaSliceByTrigger.set(h.trigger, { chunkSize: a.chunkSize, name: a.name });
+      }
     }
     this.engine.init();
     this.blobStore.flush();
@@ -278,15 +289,21 @@ export class StillActorBase extends DurableObject {
     if (typeof seededAlarm === "number") this.lastSyncedAlarm = seededAlarm;
     const seededCursor = this.blobStore.get("meta:webhookCursor");
     if (typeof seededCursor === "number") this.webhookCursor = seededCursor;
-    void this.replayPendingWebhooks();
-    void this.replayFxBestEffort().then(() => {
-      // Replay may charge durable-fx rows against the writes budget.
-      this.engine.flushCounters();
-      this.blobStore.flush();
-    });
-    void this.pushPendingAggregates()
-      .then(() => this.blobStore.flush())
-      .catch(() => {});
+    this.hasAggregatePush(); // resolve once; null unless the program declares aggregates
+    this.syncOnly = !this.fxEnabled && !this.webhookConfigured && !this.aiParseActive && this.aggPushInst === null && !hasAsyncActions;
+    if (this.webhookConfigured) void this.replayPendingWebhooks();
+    if (this.fxEnabled) {
+      void this.replayFxBestEffort().then(() => {
+        // Replay may charge durable-fx rows against the writes budget.
+        this.engine.flushCounters();
+        this.blobStore.flush();
+      });
+    }
+    if (this.aggPushInst !== null) {
+      void this.pushPendingAggregates()
+        .then(() => this.blobStore.flush())
+        .catch(() => {});
+    }
     if (this.trace) {
       this.trace.initDone = performance.now();
       void this.syncAlarm().then(() => {
@@ -425,6 +442,11 @@ export class StillActorBase extends DurableObject {
 
   /** Sync the alarm without delaying the caller-visible response. */
   private syncAlarmInBackground(): void {
+    // Inline the two keep-early fast paths from syncAlarm so the common
+    // steady-state event allocates no promise at all.
+    const next = this.engine.nextAlarmAt;
+    if (this.lastSyncedAlarm === next) return;
+    if (next !== null && this.lastSyncedAlarm !== undefined && this.lastSyncedAlarm !== null && this.lastSyncedAlarm <= next) return;
     const p = this.syncAlarm();
     const ctx = this.ctx as DurableObjectState & { waitUntil?: (p: Promise<unknown>) => void };
     if (typeof ctx.waitUntil === "function") ctx.waitUntil(p);
@@ -441,6 +463,11 @@ export class StillActorBase extends DurableObject {
     return payloadText;
   }
 
+  /** Variants with an AI fallback override: true only when a model call is actually possible. */
+  protected aiParsePossible(): boolean {
+    return false;
+  }
+
   /**
    * RPC fast path: generated Workers call this directly (no subrequest
    * serialization) — lower CPU, memory, and latency on the hot hop.
@@ -448,6 +475,17 @@ export class StillActorBase extends DurableObject {
    * an extra wrapper promise and microtask hop per event.
    */
   handleStillEvent(trigger: string, payloadText: string, fx?: string): Promise<unknown> {
+    if (this.syncOnly && !this.trace && fx === undefined) {
+      // No async work is possible for this actor: the whole event runs
+      // synchronously (JS single-threading serializes it), so skip the
+      // async frame, feature guards and SerialChain bookkeeping.
+      const result = this.engine.handleEvent(trigger, payloadText);
+      this.engine.flushCounters();
+      this.blobStore.flush();
+      this.syncAlarmInBackground();
+      return Promise.resolve(result);
+    }
+    if (this.syncOnly && !this.trace) return this.handleStillEventInner(trigger, payloadText, fx);
     const run = this.eventChain.run(() => this.handleStillEventInner(trigger, payloadText, fx));
     if (this.trace && this.trace.eventStart === undefined) {
       this.trace.eventStart = performance.now();
@@ -465,6 +503,7 @@ export class StillActorBase extends DurableObject {
    * coalescing and notifications are identical to single-event delivery).
    */
   handleStillEventBatch(events: unknown): Promise<unknown> {
+    if (this.syncOnly && !this.trace) return this.handleStillEventBatchInner(events);
     return this.eventChain.run(() => this.handleStillEventBatchInner(events));
   }
 
@@ -478,12 +517,14 @@ export class StillActorBase extends DurableObject {
     const parsedEvents: { trigger: string; payload: string }[] = [];
     for (const e of checked.events) {
       let text = e.payload;
-      try {
-        const parsed = this.maybeAiParse(e.trigger, e.payload);
-        text = typeof parsed === "string" ? parsed : await parsed;
-      } catch (err) {
-        if (err instanceof BudgetExceeded) return reject(err.message);
-        throw err;
+      if (this.aiParseActive) {
+        try {
+          const parsed = this.maybeAiParse(e.trigger, e.payload);
+          text = typeof parsed === "string" ? parsed : await parsed;
+        } catch (err) {
+          if (err instanceof BudgetExceeded) return reject(err.message);
+          throw err;
+        }
       }
       parsedEvents.push({ trigger: e.trigger, payload: text });
     }
@@ -496,8 +537,8 @@ export class StillActorBase extends DurableObject {
       this.syncAlarmInBackground();
       return { ...batch, ok: false, error: e instanceof Error ? e.message : String(e) };
     }
-    if (this.hasAggregatePush()) await this.pushPendingAggregates();
-    if (this.webhookUrl() !== undefined) await this.replayPendingWebhooks();
+    if (this.aggPushInst !== null) await this.pushPendingAggregates();
+    if (this.webhookConfigured) await this.replayPendingWebhooks();
     this.engine.flushCounters();
     this.blobStore.flush();
     this.syncAlarmInBackground();
@@ -517,7 +558,7 @@ export class StillActorBase extends DurableObject {
     // Workflows slice backend: a sole `slice ... via workflow` action is
     // delegated to the generated <Actor>SliceWorkflow (one step.do per
     // chunk) instead of the DO-alarm slicer. Request budget still charged.
-    const viaSlice = this.viaSliceByTrigger.get(trigger);
+    const viaSlice = this.viaSliceByTrigger.size ? this.viaSliceByTrigger.get(trigger) : undefined;
     if (viaSlice) {
       const reqError = this.engine.consumeRequest();
       if (reqError) return { ok: false, error: reqError, notifications: [] };
@@ -539,12 +580,14 @@ export class StillActorBase extends DurableObject {
       return { ok: true, delegated: "workflow", workflowId: inst.id, notifications: [] };
     }
     let text = payloadText;
-    try {
-      const parsed = this.maybeAiParse(trigger, payloadText);
-      text = typeof parsed === "string" ? parsed : await parsed;
-    } catch (e) {
-      if (e instanceof BudgetExceeded) return { ok: false, error: e.message, notifications: [] };
-      throw e;
+    if (this.aiParseActive) {
+      try {
+        const parsed = this.maybeAiParse(trigger, payloadText);
+        text = typeof parsed === "string" ? parsed : await parsed;
+      } catch (e) {
+        if (e instanceof BudgetExceeded) return { ok: false, error: e.message, notifications: [] };
+        throw e;
+      }
     }
     const result = this.engine.handleEvent(trigger, text);
     try {
@@ -558,8 +601,8 @@ export class StillActorBase extends DurableObject {
       this.syncAlarmInBackground();
       return { ok: false, error: e instanceof Error ? e.message : String(e), notifications: result.notifications };
     }
-    if (this.hasAggregatePush()) await this.pushPendingAggregates();
-    if (this.webhookUrl() !== undefined) await this.replayPendingWebhooks();
+    if (this.aggPushInst !== null) await this.pushPendingAggregates();
+    if (this.webhookConfigured) await this.replayPendingWebhooks();
     if (fx !== undefined) this.fxSeenAdd(fx);
     // Budget counters charged by async hooks (e.g. durable-fx rows) ride the
     // same blob flush as state, so they must be copied into the store here.

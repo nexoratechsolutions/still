@@ -468,13 +468,20 @@ export class Engine {
   // In-memory caches (valid for this wake; see header note).
   private stateCache: Map<string, unknown> | null = null;
   private metaCache = new Map<string, ExpectationMeta>();
-  private budgetCache = new Map<string, number>();
+  // Budget counters: one in-memory tuple per wake, persisted as a single
+  // `budget:counters` row [dayIndex, requests, writes, neurons] that rides
+  // the event's blob flush (one key instead of per-day request/write keys).
+  private budgetLoaded = false;
+  private budgetDay = -1;
+  private budgetReq = 0;
+  private budgetWrt = 0;
+  private budgetNeu = 0;
+  private budgetDirty = false;
   private notifSeqCache: number | null = null;
   private collector: Notification[] | null = null;
   private initialized = false;
   private cachesLoaded = false;
-  private dayCache: { dayIndex: number; prefix: string; keys: Map<string, string> } | null = null;
-  /** Per-event UTC day index: one clock read for day-key derivation per event (CPU guardrail still reads the live clock). */
+  /** Per-event UTC day index: one clock read per event for budget-day derivation (CPU guardrail still reads the live clock). */
   private eventDayIndex: number | null = null;
   private readonly phiImpl?: PhiImpl;
   private readonly sliceImpl?: SliceImpl;
@@ -495,6 +502,8 @@ export class Engine {
   private paidField?: string;
   private intervalExpByName: Map<string, Extract<RuntimeExpectation, { kind: "interval" }>>;
   private dependentsByField: Map<string, Set<string>>;
+  private readonly hasPhi: boolean;
+  private readonly singleInterval: Extract<RuntimeExpectation, { kind: "interval" }> | null;
   private pendingHooks: Promise<unknown>[] = [];
 
   private callCustom(name: string, payloadText: string, workKey?: string): void {
@@ -552,6 +561,9 @@ export class Engine {
     this.paidField = indexes.paidField;
     this.intervalExpByName = indexes.intervalExpByName;
     this.dependentsByField = indexes.dependentsByField;
+    this.hasPhi = config.expectations.some((e) => e.kind === "interval" && e.phi !== undefined);
+    const only = config.expectations.length === 1 ? config.expectations[0] : undefined;
+    this.singleInterval = !this.sliceImpl && only !== undefined && only.kind === "interval" && only.phi === undefined ? only : null;
     for (const agg of config.aggregates ?? []) {
       if (!this.aggFields.has(agg.field)) {
         this.aggFields.set(agg.field, {
@@ -587,29 +599,30 @@ export class Engine {
   private expKey(name: string): string {
     return `exp:${name}`;
   }
-  private dayKey(kind: string): string {
-    // Cache the UTC day prefix: a ping event does several budget ops and
-    // must not allocate a Date per op.
+  /** Load today's counters once per wake; reset them when the UTC day rolls. */
+  private ensureBudgetDay(): void {
     const dayIndex = this.eventDayIndex ?? Math.floor(this.now() / 86_400_000);
-    if (!this.dayCache || this.dayCache.dayIndex !== dayIndex) {
-      const d = new Date(dayIndex * 86_400_000).toISOString().slice(0, 10);
-      this.dayCache = { dayIndex, prefix: `budget:${d}:`, keys: new Map() };
+    if (this.budgetDay === dayIndex) return;
+    if (!this.budgetLoaded) {
+      this.budgetLoaded = true;
+      const raw = this.store.get("budget:counters") as unknown;
+      if (Array.isArray(raw) && Number(raw[0]) === dayIndex) {
+        this.budgetDay = dayIndex;
+        this.budgetReq = Number(raw[1]) || 0;
+        this.budgetWrt = Number(raw[2]) || 0;
+        this.budgetNeu = Number(raw[3]) || 0;
+        return;
+      }
     }
-    let full = this.dayCache.keys.get(kind);
-    if (full === undefined) {
-      full = this.dayCache.prefix + kind;
-      this.dayCache.keys.set(kind, full);
-    }
-    return full;
+    this.budgetDay = dayIndex;
+    this.budgetReq = 0;
+    this.budgetWrt = 0;
+    this.budgetNeu = 0;
+    this.budgetDirty = true;
   }
   private budgetCount(kind: "requests" | "writes" | "neurons"): number {
-    const key = this.dayKey(kind);
-    let v = this.budgetCache.get(key);
-    if (v === undefined) {
-      v = Number(this.store.get(key) ?? 0);
-      this.budgetCache.set(key, v);
-    }
-    return v;
+    this.ensureBudgetDay();
+    return kind === "requests" ? this.budgetReq : kind === "writes" ? this.budgetWrt : this.budgetNeu;
   }
   private bumpBudget(kind: "requests" | "writes", by = 1): void {
     // Hot-path optimization: unlimited budgets cost zero writes.
@@ -618,26 +631,19 @@ export class Engine {
     this.bumpBudgetKind(kind, by);
   }
 
-  private dirtyCounters = new Set<string>();
-
   private bumpBudgetKind(kind: "requests" | "writes" | "neurons", by = 1): void {
-    const key = this.dayKey(kind);
-    const v = this.budgetCount(kind) + by;
-    this.budgetCache.set(key, v);
-    // Buffered counters: persisted only every 100 bumps or on alarm flush.
-    // Tradeoff: hibernation can lose <100 increments (soft budget by that
-    // much) — in exchange, finite-budget pings drop from 4 to 2 store writes.
-    this.dirtyCounters.add(key);
-    if (v % 100 === 0) {
-      this.store.set(key, v);
-      this.dirtyCounters.delete(key);
-    }
+    this.ensureBudgetDay();
+    if (kind === "requests") this.budgetReq += by;
+    else if (kind === "writes") this.budgetWrt += by;
+    else this.budgetNeu += by;
+    this.budgetDirty = true;
   }
 
-  /** Persist buffered budget counters (called on every alarm). */
+  /** Persist budget counters as one blob key (written once per unit of work). */
   flushCounters(): void {
-    for (const key of this.dirtyCounters) this.store.set(key, this.budgetCache.get(key) ?? 0);
-    this.dirtyCounters.clear();
+    if (!this.budgetDirty) return;
+    this.store.set("budget:counters", [this.budgetDay, this.budgetReq, this.budgetWrt, this.budgetNeu]);
+    this.budgetDirty = false;
   }
 
   init(): void {
@@ -780,10 +786,12 @@ export class Engine {
   spendNeurons(n: number): void {
     const limit = this.config.budget.neuronsPerDay;
     if (limit < 0) return;
-    if (this.budgetCount("neurons") + n > limit) {
+    this.ensureBudgetDay();
+    if (this.budgetNeu + n > limit) {
       throw new BudgetExceeded(`neurons budget exceeded (${limit}/day)`);
     }
-    this.bumpBudgetKind("neurons", n);
+    this.budgetNeu += n;
+    this.budgetDirty = true;
   }
 
   neuronsSpentToday(): number {
@@ -798,10 +806,12 @@ export class Engine {
   chargeWrites(n: number): void {
     if (n <= 0) return;
     const limit = this.config.budget.writesPerDay;
-    if (limit >= 0 && this.budgetCount("writes") + n > limit) {
+    this.ensureBudgetDay();
+    if (limit >= 0 && this.budgetWrt + n > limit) {
       throw new BudgetExceeded(`writes budget exceeded (${limit}/day)`);
     }
-    this.bumpBudgetKind("writes", n);
+    this.budgetWrt += n;
+    this.budgetDirty = true;
   }
 
   /** Public state write for custom-action hooks. Counts against the writes budget like any set. */
@@ -811,18 +821,22 @@ export class Engine {
 
   private setState(field: string, value: unknown): void {
     const limit = this.config.budget.writesPerDay;
-    if (limit >= 0 && this.budgetCount("writes") >= limit) {
-      this.stats.rejectedWrites++;
-      throw new BudgetExceeded(`writes budget exceeded (${limit}/day)`);
+    if (limit >= 0) {
+      this.ensureBudgetDay();
+      if (this.budgetWrt >= limit) {
+        this.stats.rejectedWrites++;
+        throw new BudgetExceeded(`writes budget exceeded (${limit}/day)`);
+      }
+      this.budgetWrt++;
+      this.budgetDirty = true;
     }
-    this.bumpBudget("writes");
     this.stats.logicalWrites++;
-    this.loadCaches();
+    if (!this.cachesLoaded) this.loadCaches();
     this.stateCache?.set(field, value);
-    this.store.set(this.stateKey(field), value);
+    this.store.set(`state:${field}`, value);
     // Aggregate push stream: allocate seq + absolute pending value in the
     // same blob epoch (meta: keys coalesce into the event's one blob row).
-    const aggKeys = this.aggFields.get(field);
+    const aggKeys = this.aggFields.size ? this.aggFields.get(field) : undefined;
     if (aggKeys && typeof value === "number" && Number.isFinite(value)) {
       const seq = Number(this.store.get(aggKeys.seqKey) ?? 0) + 1;
       this.store.set(aggKeys.seqKey, seq);
@@ -855,11 +869,15 @@ export class Engine {
    */
   consumeRequest(): string | undefined {
     const limit = this.config.budget.requestsPerDay;
-    if (limit >= 0 && this.budgetCount("requests") >= limit) {
-      this.stats.rejectedRequests++;
-      return `requests budget exceeded (${limit}/day)`;
+    if (limit >= 0) {
+      this.ensureBudgetDay();
+      if (this.budgetReq >= limit) {
+        this.stats.rejectedRequests++;
+        return `requests budget exceeded (${limit}/day)`;
+      }
+      this.budgetReq++;
+      this.budgetDirty = true;
     }
-    this.bumpBudget("requests");
     return undefined;
   }
 
@@ -971,26 +989,33 @@ export class Engine {
 
   /** Update interval-expectation meta for a delivered trigger (external or emitted). */
   private feedIntervals(trigger: string, now: number): void {
-    for (const name of this.intervalByEvent.get(trigger) ?? []) {
-      const meta = this.expMeta(name);
-      const exp = this.intervalExpByName.get(name);
-      // Interval history is only maintained for phi expectations (zero
-      // allocation on the plain fixed-timeout hot path).
-      if (exp?.phi && meta.lastAt !== undefined && now > meta.lastAt) {
-        meta.intervals = [...(meta.intervals ?? []), now - meta.lastAt].slice(-20);
-        if (meta.intervals.length >= 3) {
-          const th = this.phiImpl
-            ? this.phiImpl.phiThresholds(meta.intervals, exp.phi.suspectPhi, exp.phi.alertPhi)
-            : { suspectMs: exp.suspectAfterMs ?? exp.afterMs / 2, alertMs: exp.afterMs };
-          meta.suspectElapsedMs = th.suspectMs;
-          meta.alertElapsedMs = th.alertMs;
+    const names = this.intervalByEvent.get(trigger);
+    if (names === undefined) return;
+    for (let i = 0; i < names.length; i++) {
+      const name = names[i];
+      let meta = this.metaCache.get(name);
+      if (meta === undefined) meta = this.expMeta(name);
+      if (this.hasPhi) {
+        const exp = this.intervalExpByName.get(name);
+        // Interval history is only maintained for phi expectations (zero
+        // allocation on the plain fixed-timeout hot path).
+        if (exp?.phi && meta.lastAt !== undefined && now > meta.lastAt) {
+          meta.intervals = [...(meta.intervals ?? []), now - meta.lastAt].slice(-20);
+          if (meta.intervals.length >= 3) {
+            const th = this.phiImpl
+              ? this.phiImpl.phiThresholds(meta.intervals, exp.phi.suspectPhi, exp.phi.alertPhi)
+              : { suspectMs: exp.suspectAfterMs ?? exp.afterMs / 2, alertMs: exp.afterMs };
+            meta.suspectElapsedMs = th.suspectMs;
+            meta.alertElapsedMs = th.alertMs;
+          }
         }
       }
       meta.lastAt = now;
       meta.alerted = false;
       meta.alertCount = 0;
       meta.suspectFired = false;
-      this.saveExpMeta(name, meta);
+      this.metaCache.set(name, meta);
+      this.store.set(this.expKey(name), meta);
     }
   }
 
@@ -1169,6 +1194,23 @@ export class Engine {
   }
 
   recomputeNextAlarm(): number | null {
+    const single = this.singleInterval;
+    if (single !== null) {
+      const meta = this.metaCache.get(single.name) ?? this.expMeta(single.name);
+      const base = meta.lastAt ?? meta.createdAt;
+      let best: number | null = null;
+      if (!meta.alerted) {
+        best = base + single.afterMs;
+        if (single.suspectAfterMs !== undefined && !meta.suspectFired) {
+          const t = base + single.suspectAfterMs;
+          if (t < best) best = t;
+        }
+      } else if (meta.lastFiredAt !== undefined) {
+        best = meta.lastFiredAt + single.afterMs;
+      }
+      this.nextAlarmAt = best;
+      return best;
+    }
     this.loadCaches();
     let best: number | null = null;
     const consider = (t: number) => {

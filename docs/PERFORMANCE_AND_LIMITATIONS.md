@@ -42,11 +42,11 @@ From `scripts/perf-gate.mjs` (wrangler dry-run totals):
 
 | Program | Upload | Gzip |
 |---|---|---|
-| Sentinel reference program (full backend, AI on) | 45.07 KiB | 13.96 KiB |
-| Minimal program (`actor P`, one counter, full backend) | 36.79 KiB | 11.25 KiB |
-| Minimal program with `--specialize` | 6.53 KiB | 2.66 KiB |
+| Sentinel reference program (full backend, AI on) | 48.79 KiB | 14.95 KiB |
+| Minimal program (`actor P`, one counter, full backend) | 40.23 KiB | 12.18 KiB |
+| Minimal program with `--specialize` | 6.46 KiB | 2.63 KiB |
 | Minimal program with `--specialize --specialize-shape` | 4.17 KiB | 1.90 KiB |
-| Home-shape program with `--specialize --specialize-shape` | 6.21 KiB | 2.56 KiB |
+| Home-shape program with `--specialize --specialize-shape` | 6.25 KiB | 2.57 KiB |
 | Equivalent hand-written JavaScript twin (Home shape) | 6.13 KiB | 2.56 KiB |
 
 **Bundle floor attribution (Phase 6, esbuild contributed bytes).** For
@@ -79,10 +79,15 @@ added boolean operators (`&&`, `||`, `!`), String/Bool equality, plain-object
 blob storage, and hot-path trims: sentinel 45.07 KiB upload / 13.96 KiB
 gzip, minimal 36.79 / 11.25, specialized minimal 6.53 / 2.66 (about 50 B
 smaller), per-shape minimal 4.17 / 1.90, per-shape Home 6.21 / 2.56, JS twin
-control 6.13 / 2.56. The specialized, per-shape, and twin bundles remain at
-or below their prior baselines; the generic full backend pays for the shared
-expression evaluator, adapter fast paths, and routes, not per-program
-codegen. Perf-gate baselines were refreshed to the measured values.
+control 6.13 / 2.56. A third refresh replaced the stored blob with JSON text
+plus a fragment serializer, collapsed budget counters into one row, and added
+a synchronous event fast path: sentinel 48.79 / 14.95, minimal 40.23 / 12.18,
+specialized minimal 6.46 / 2.63, per-shape minimal 4.17 / 1.90, per-shape Home
+6.25 / 2.57, twin control 6.13 / 2.56. The generic full backend carries the
+serializer and fast-path code (about +3.4 KiB upload / +0.9 KiB gzip over the
+prior refresh); specialized minimal shrank, per-shape is within 2% of the
+twin, and the full backend now runs faster per event than the twin. Perf-gate
+baselines were refreshed to the measured values.
 
 History matters for reading this table. The sentinel upload was 51.64 KiB
 before Phase 4; removing Node polyfill injection from builds whose import
@@ -96,8 +101,8 @@ code, which is why specialized backends exist for the qualifying subset.
 
 Against the equivalent twin, the per-shape Home bundle is at parity rather
 than smaller in the current tree. The latest deterministic comparison
-measured 6.21 KiB upload versus the twin's 6.13 KiB (+1.3%) and equal
-2.56 KiB gzip (esbuild-alone 6,152 B versus 6,035 B). The delta is mostly
+measured 6.25 KiB upload versus the twin's 6.13 KiB (+2.0%) and 2.57
+versus 2.56 KiB gzip (esbuild-alone 6,152 B versus 6,035 B). The delta is mostly
 the roughly 150 B legacy journal migration that the frozen twin does not
 carry; the Phase 4 result (6.8 percent smaller, 5,639 B versus 6,054 B)
 predates the Phase 5 Stage 2 journal extraction and its migration code.
@@ -171,25 +176,37 @@ including the small regression.
 `scripts/bench-full-vs-twin.mjs` runs the same sentinel-Home program through
 the generic full backend (Engine + BlobKvStore + do-base) and the
 hand-written twin over identical counting KV storage and clock schedule
-(with a differential state/journal gate before timing). Full backend
-measures 9.68 vs 4.69 microseconds per ping (paired median delta +4.98,
-signs 5/5 twin faster; 287.4 vs 226.4 serialized bytes per put), about 2.1x
-the twin. The per-shape specialized backend remains the parity path
-(previous section). Two causes were removed this session: the blob was
-stored as a `Map`, which structured-clones much more slowly than a plain
-object (Node microbench: ~4.2 vs ~2.9 microseconds for 9 entries) and made
-byte-counting rigs see `{}` (2 bytes); it is now a plain object (legacy Map
-blobs still read and upgrade on flush). The event hot path also carried
-unnecessary async hops (`maybeAiParse` and aggregate push awaited
-unconditionally, an async wrapper around `handleStillEvent`, and a
-placeholder-promise allocation per idle `SerialChain.run`), removed so the
-common path runs with zero awaits. Same-session measurements: engine+flush
-9.78 to 8.65 microseconds per op; adapter wrapper overhead above
-engine+flush fell from ~1.5 to ~0.4 microseconds per op; full backend
-~12.2 to ~9.8 microseconds per op. Budget-key pruning now runs once per UTC
-day and keeps only the current day (blob 419 to 287 bytes in the
-day-jumping rig); the full backend still pays for its generic prefixed
-keyspace, budget keys, and engine dispatch, which is the remaining gap.
+(with a differential state/journal gate before timing). After the storage
+and hot-path work below, the full backend measures **4.21–4.29 vs 4.62–4.66
+microseconds per ping** across three 7-rep runs (paired median delta -0.33
+to -0.42 microseconds, 7/7 reps full backend faster in each run; 285.4 vs
+226.4 serialized bytes per put), about 8% faster than the twin. The
+per-shape specialized backend remains at parity within noise (paired runs
+fluctuate around zero with confidence intervals including zero).
+
+The wins that closed the gap: (1) the blob row is stored as JSON text, not
+an object or Map — DO storage structured-clones values on put, and cloning
+a short string is much cheaper than cloning an object graph (Node rig:
+~0.6 vs ~2.5–3.3 microseconds for the same logical content); legacy
+object/Map blobs are still read and rewritten on the next flush. (2) A
+per-key fragment cache plus fixed-field meta serializer means a flush only
+serializes changed entries and concatenates cached fragments, instead of
+`JSON.stringify`-ing the whole blob each event. (3) Budget counters live in
+one `budget:counters` row `[dayIndex, requests, writes, neurons]` with
+in-memory fields and UTC-day rollover, replacing per-day request/write keys
+and the prune scan. (4) The adapter detects actors with no async work
+(no run/slice actions, no AI parse-due, no aggregates, no durable effects,
+no webhook) and runs events synchronously without the SerialChain promise
+bookkeeping; alarm sync inlines the keep-early fast paths so steady-state
+events allocate no promise there either. (5) Engine hot paths precompute
+single-interval alarm recomputation and skip phi/meta lookups on the plain
+fixed-timeout path. Earlier in the same session, plain-object blob storage,
+a lighter SerialChain, sync `maybeAiParse`/aggregate guards and event-day
+caching had already taken the full backend from ~12.2 to ~9.7 microseconds
+per op before the JSON-text/fragment work took it to ~4.2. The full backend
+still writes 285 bytes per put versus the twin's 226 because it carries
+generic prefixed keys (state/exp/meta/alarm/budget), but it is now faster
+per event than the hand-written twin in this rig.
 
 **Frontend and derived evaluation, `[LOCAL-NODE]` (2026-12-16).**
 `scripts/bench-frontend.mjs` measures a synthetic 120-actor, 51,139-char
@@ -281,6 +298,11 @@ details and raw data are in the cited phase reports.
   `[LOCAL-NODE]` via plain-object blob storage, once-per-day budget prune,
   sync AI/aggregate fast paths, a lighter `SerialChain`, and an event-day
   clock cache; per-shape backend unchanged at parity with the twin.
+- 2026-12-16 (later): JSON-text blob + fragment serializer + single-key
+  budget counters + sync event fast path took the full backend from ~9.7 to
+  ~4.2 microseconds per ping, now ~8% faster than the JS twin (7/7 reps,
+  three runs) `[LOCAL-NODE]`; bundle grew about 3.4 KiB upload for the
+  serializer/fast-path code.
 
 ## Negative and rejected results (preserved)
 
@@ -324,7 +346,7 @@ sampling over 120,000 admitted ping operations per arm (3 runs each):
 | Framework declaration surface: no functions, loops, conditionals, modules, or exception syntax | Design boundary | General logic goes in TypeScript hooks (`run` actions) in the generated app |
 | Hooks edited into generated files are overwritten on rebuild | Workflow | Build with `--hooks`: user-owned `src/hooks.ts` is never overwritten (full backend only) |
 | Full-runtime bundle much larger than minimal hand-written JS | Measured | Sentinel 44.19 KiB upload versus 6.13 KiB twin class; specialized backends narrow this for qualifying programs; per-shape Home is at parity (+1.3% upload, equal gzip) |
-| In-process CPU | Parity within noise (per-shape); ~2.1x twin (full backend) | Latest fair per-shape session paired median -0.028 µs/op, CI includes zero, signs 4/3 `[LOCAL-NODE]`; full backend measured 9.68 vs 4.69 µs/op (generic engine + blob storage vs bespoke twin) |
+| In-process CPU | Full backend faster than twin; per-shape parity within noise | Full backend 4.21–4.29 vs 4.62–4.66 µs/op (7/7 reps faster, three runs) `[LOCAL-NODE]`; per-shape paired runs fluctuate around zero (CI includes zero) |
 | Local dev cold start | Attributed (Phase 6) | Boot and root identical across arms; full-backend first ping +1.9 ms reused / +3.1 ms fresh vs twin, per-shape at parity (latest paired boots -1.94 ms, CI includes zero) `[LOCAL-WORKERD]`; historical +20 ms superseded; production snapshot parity is historical |
 | `cpu` budget is advisory only | Platform constraint | Workers clocks freeze during synchronous execution; CPU is estimated and approximated, never hard-gated |
 | Durable queue effects are effectively-once only within bounded windows | Semantics | Producer done-logical-key and consumer seen-window both 1,024; unkeyed producer re-execution can duplicate; delivery stays at-least-once |

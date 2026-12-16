@@ -45,8 +45,8 @@ test("blobstore: state+meta writes coalesce into exactly one row per flush", () 
   store.flush();
   assert.equal(kv.puts, 1);
   const rawBlob = kv.map.get("blob:main") as unknown;
-  const blobObj = rawBlob instanceof Map ? Object.fromEntries(rawBlob) : rawBlob;
-  assert.deepEqual(blobObj, {
+  assert.equal(typeof rawBlob, "string", "blob row is stored as JSON text");
+  assert.deepEqual(JSON.parse(rawBlob as string), {
     "state:lastSeen": 123,
     "exp:ping": { lastAt: 123 },
     "state:other": "x",
@@ -120,21 +120,24 @@ test("blobstore: empty/broad prefix list still includes direct (non-blob) keys a
   assert.equal(kv.listCalls, 0, "fully covered blob prefix still skips kv.list");
 });
 
-test("blobstore: aged budget day-keys are pruned on flush (bounded growth)", () => {
+test("blobstore: legacy per-day budget keys are dropped on load; budget:counters survives", () => {
   const kv = new FakeKv();
   kv.map.set("blob:main", new Map<string, unknown>([
     ["__v", 1],
     ["budget:2020-01-01:requests", 42],
-    ["budget:2999-01-01:requests", 7],
+    ["budget:counters", [19676, 5, 6, 0]],
     ["state:x", 1],
   ]));
   const store = new BlobKvStore(kv);
+  assert.equal(store.get("budget:2020-01-01:requests"), undefined);
+  assert.deepEqual(store.get("budget:counters"), [19676, 5, 6, 0]);
+  assert.equal(store.get("state:x"), 1);
   store.set("state:y", 2);
   store.flush();
-  assert.equal(store.get("budget:2020-01-01:requests"), undefined);
-  assert.equal(store.get("budget:2999-01-01:requests"), 7);
-  assert.equal(store.get("state:x"), 1);
-  assert.equal(store.get("state:y"), 2);
+  const blob = JSON.parse(kv.map.get("blob:main") as string);
+  assert.equal("budget:2020-01-01:requests" in blob, false, "legacy budget key dropped from rewritten blob");
+  assert.deepEqual(blob["budget:counters"], [19676, 5, 6, 0]);
+  assert.equal(blob["state:y"], 2);
 });
 
 test("slice over blobstore: payload written once, checkpoints are cursor-only bytes", () => {
@@ -225,28 +228,77 @@ test("blobstore: direct (non-blob) prefix list forwards limit without loading th
   assert.equal(gets, 0, "blob row never read for a direct keyspace");
 });
 
-test("blobstore: flush stores a plain object blob; legacy Map blobs stay readable and upgrade on flush", () => {
+test("blobstore: flush stores the blob as JSON text; legacy object/Map blobs stay readable and upgrade on flush", () => {
   const kv = new FakeKv();
   const store = new BlobKvStore(kv);
   store.set("state:a", 1);
   store.set("exp:ping", { createdAt: 5 });
   store.flush();
   const raw = kv.map.get("blob:main");
-  assert.equal(raw instanceof Map, false, "stored row is a plain object, not a Map");
-  assert.equal(typeof raw, "object");
-  assert.deepEqual(Object.keys(raw as object).sort(), ["__v", "exp:ping", "state:a"]);
-  assert.ok(kv.putBytes > 10, "byte accounting sees the real serialized row size");
+  assert.equal(typeof raw, "string", "stored row is JSON text (cheap to serialize and clone)");
+  assert.deepEqual(JSON.parse(raw as string), { "state:a": 1, "exp:ping": { createdAt: 5 }, __v: 1 });
+  assert.ok(kv.putBytes > 30, "byte accounting sees the real serialized row size");
   const cold = new BlobKvStore(kv);
   assert.equal(cold.get("state:a"), 1);
   assert.deepEqual(cold.list("state:"), [["state:a", 1]]);
-  // Legacy Map-format blob from an older deploy.
+  // Legacy plain-object blob from the previous format.
   const kv2 = new FakeKv();
-  kv2.map.set("blob:main", new Map<string, unknown>([["__v", 1], ["state:x", 9]]));
+  kv2.map.set("blob:main", { __v: 1, "state:x": 9 });
   const legacy = new BlobKvStore(kv2);
   assert.equal(legacy.get("state:x"), 9);
   legacy.set("state:y", 2);
   legacy.flush();
-  const raw2 = kv2.map.get("blob:main");
-  assert.equal(raw2 instanceof Map, false, "legacy Map blob rewritten as a plain object");
-  assert.deepEqual(raw2, { "state:x": 9, "state:y": 2, __v: 1 });
+  assert.deepEqual(JSON.parse(kv2.map.get("blob:main") as string), { "state:x": 9, "state:y": 2, __v: 1 });
+  // Legacy Map-format blob.
+  const kv3 = new FakeKv();
+  kv3.map.set("blob:main", new Map<string, unknown>([["__v", 1], ["state:z", 7]]));
+  const legacyMap = new BlobKvStore(kv3);
+  assert.equal(legacyMap.get("state:z"), 7);
+  legacyMap.set("state:w", 1);
+  legacyMap.flush();
+  assert.equal(typeof kv3.map.get("blob:main"), "string");
+});
+
+test("blobstore: engine budget counters persist as one budget:counters row across cold wakes and reset on a new UTC day", () => {
+  const kv = new FakeKv();
+  const cfg = toActorConfig(
+    parse(`actor B { budget cpu 8ms, requests 10/day, writes 10/day; state n: Number = 0; on ping -> state.n = 1; }`).actors[0],
+  );
+  let now = 1_700_000_000_000;
+  const boot = () => {
+    const store = new BlobKvStore(kv);
+    const engine = new Engine(cfg, store, { now: () => now });
+    engine.init();
+    store.flush();
+    return { store, engine };
+  };
+  let { store, engine } = boot();
+  engine.handleEvent("ping");
+  engine.handleEvent("ping");
+  engine.flushCounters();
+  store.flush();
+  const day1 = Math.floor(now / 86_400_000);
+  let blob = JSON.parse(kv.map.get("blob:main") as string);
+  assert.deepEqual(blob["budget:counters"], [day1, 2, 2, 0]);
+  assert.equal(
+    Object.keys(blob).filter((k) => k.startsWith("budget:")).length,
+    1,
+    "all budget state lives in the single budget:counters row",
+  );
+  // Cold wake on the same UTC day continues the counters.
+  ({ store, engine } = boot());
+  assert.equal(engine.statsSnapshot().budgets.requests.spent, 2);
+  engine.handleEvent("ping");
+  engine.flushCounters();
+  store.flush();
+  assert.deepEqual(JSON.parse(kv.map.get("blob:main") as string)["budget:counters"], [day1, 3, 3, 0]);
+  // Next UTC day starts from zero.
+  now += 86_400_000;
+  ({ store, engine } = boot());
+  assert.equal(engine.statsSnapshot().budgets.requests.spent, 0);
+  engine.handleEvent("ping");
+  engine.flushCounters();
+  store.flush();
+  blob = JSON.parse(kv.map.get("blob:main") as string);
+  assert.deepEqual(blob["budget:counters"], [day1 + 1, 1, 1, 0]);
 });

@@ -29,19 +29,19 @@
 <text x="906" y="223" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">6.13</text>
 <text x="984" y="223" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">2.56</text>
 <text x="288" y="269" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#334155" text-anchor="end">Specialized minimal, --specialize</text>
-<rect x="320" y="252" width="75.095" height="11" rx="3" fill="#14B8A6"/>
-<rect x="320" y="267" width="30.59" height="7" rx="3.5" fill="#0F766E"/>
-<text x="906" y="269" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">6.53</text>
-<text x="984" y="269" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">2.66</text>
+<rect x="320" y="252" width="74.29" height="11" rx="3" fill="#14B8A6"/>
+<rect x="320" y="267" width="30.245" height="7" rx="3.5" fill="#0F766E"/>
+<text x="906" y="269" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">6.46</text>
+<text x="984" y="269" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">2.63</text>
 <text x="288" y="315" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#334155" text-anchor="end">Minimal program, full backend</text>
-<rect x="320" y="298" width="423.085" height="11" rx="3" fill="#14B8A6"/>
-<rect x="320" y="313" width="129.375" height="7" rx="3.5" fill="#0F766E"/>
-<text x="906" y="315" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">36.79</text>
-<text x="984" y="315" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">11.25</text>
+<rect x="320" y="298" width="462.645" height="11" rx="3" fill="#14B8A6"/>
+<rect x="320" y="313" width="140.07" height="7" rx="3.5" fill="#0F766E"/>
+<text x="906" y="315" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">40.23</text>
+<text x="984" y="315" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">12.18</text>
 <text x="288" y="361" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="500" fill="#334155" text-anchor="end">Sentinel, full backend with AI</text>
-<rect x="320" y="344" width="518.305" height="11" rx="3" fill="#14B8A6"/>
-<rect x="320" y="359" width="160.54" height="7" rx="3.5" fill="#0F766E"/>
-<text x="906" y="361" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">45.07</text>
-<text x="984" y="361" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">13.96</text>
+<rect x="320" y="344" width="561.085" height="11" rx="3" fill="#14B8A6"/>
+<rect x="320" y="359" width="171.925" height="7" rx="3.5" fill="#0F766E"/>
+<text x="906" y="361" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#0B1220" text-anchor="end">48.79</text>
+<text x="984" y="361" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#64748B" text-anchor="end">14.95</text>
 <text x="48" y="436" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">Teal bar: upload. Inner bar: gzip.</text>
 </svg>

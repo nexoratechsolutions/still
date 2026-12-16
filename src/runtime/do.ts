@@ -33,6 +33,19 @@ export class StillActor extends StillActorFx {
     return this.parseDueTriggers.has(trigger);
   }
 
+  protected override aiParsePossible(): boolean {
+    const env = this.env as Record<string, unknown>;
+    const ai = env["AI"] as { run?: (model: string, input: unknown) => Promise<unknown> } | undefined;
+    if (!ai || typeof ai.run !== "function") return false;
+    if (!this.parseDueTriggers) {
+      this.parseDueTriggers = new Set();
+      for (const h of this.engine.config.handlers) {
+        if (h.actions.some((a) => a.type === "parseDue")) this.parseDueTriggers.add(h.trigger);
+      }
+    }
+    return this.parseDueTriggers.size > 0;
+  }
+
   protected override maybeAiParse(trigger: string, payloadText: string): string | Promise<string> {
     const env = this.env as Record<string, unknown>;
     const ai = env["AI"] as { run?: (model: string, input: unknown) => Promise<unknown> } | undefined;

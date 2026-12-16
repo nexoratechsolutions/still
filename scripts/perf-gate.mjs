@@ -6,18 +6,18 @@
 // deterministically: bundle bytes and engine µs/op.
 //
 // Baselines (post-Phase-3-optimizations incl. minify:true in generated config):
-//   sentinel upload 45.07 KiB / gzip 13.96 KiB   (gate +5%; refreshed 2026-12-16 #2: boolean
-//                                                  expressions + plain-object blob + hot-path trims;
-//                                                  was 44.19/13.74 after the emit/batch refresh)
-//   minimal  upload 36.79 KiB / gzip 11.25 KiB   (gate +5%; same refresh #2; was 35.34/10.93)
-//   specialized minimal 6.53 KiB / gzip 2.66 KiB (gate +5%; no nodejs_compat -> no unenv polyfills;
-//                                                  plain-object blob trimmed ~50B)
+//   sentinel upload 48.79 KiB / gzip 14.95 KiB   (gate +5%; refreshed 2026-12-16 #3: JSON-text
+//                                                  blob + fragment serializer + single-key budgets +
+//                                                  sync fast path; was 45.07/13.96)
+//   minimal  upload 40.23 KiB / gzip 12.18 KiB   (gate +5%; same refresh #3; was 36.79/11.25)
+//   specialized minimal 6.46 KiB / gzip 2.63 KiB (gate +5%; no nodejs_compat -> no unenv polyfills;
+//                                                  JSON-text blob + single-key budgets trimmed ~70B)
 //   per-shape minimal 4.17 KiB / gzip 1.90 KiB   (gate +5%; --specialize-shape, inlined auth,
 //                                                  flattened handleStillEvent, no sourcemap upload;
 //                                                  P5S2 journal rows +286B, measured x2)
-//   per-shape Home-shape 6.21 KiB / gzip 2.56 KiB (gate +5%; same program as the JS twin,
-//                                                  apples-to-apples; upload +1.3% vs twin,
-//                                                  equal gzip — legacy journal migration
+//   per-shape Home-shape 6.25 KiB / gzip 2.57 KiB (gate +5%; same program as the JS twin,
+//                                                  apples-to-apples; upload +2.0% vs twin,
+//                                                  gzip +0.4% — legacy journal migration
 //                                                  accounts for ~150B of the delta)
 //   equivalent JS twin 6.15 KiB / gzip 2.58 KiB  (gate +5%; Phase 4 E0 control —
 //                                                  deterministic x2 verified; guards control drift)
@@ -28,11 +28,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const BASE = {
-  sentinel: { uploadKiB: 45.07, gzipKiB: 13.96 },
-  minimal: { uploadKiB: 36.79, gzipKiB: 11.25 },
-  specializedMinimal: { uploadKiB: 6.53, gzipKiB: 2.66 },
+  sentinel: { uploadKiB: 48.79, gzipKiB: 14.95 },
+  minimal: { uploadKiB: 40.23, gzipKiB: 12.18 },
+  specializedMinimal: { uploadKiB: 6.46, gzipKiB: 2.63 },
   shapeMinimal: { uploadKiB: 4.17, gzipKiB: 1.9 },
-  shapeHome: { uploadKiB: 6.21, gzipKiB: 2.56 },
+  shapeHome: { uploadKiB: 6.25, gzipKiB: 2.57 },
   twinEquivalent: { uploadKiB: 6.15, gzipKiB: 2.58 },
   pingUsPerOp: 0.361,
 };

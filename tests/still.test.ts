@@ -2152,6 +2152,37 @@ test("do-base: maybeAiParse returns synchronously when no AI work applies (hot p
     const out = mod.StillActorBase.prototype.maybeAiParse.call({}, "ping", "payload");
     assert.equal(out, "payload");
     assert.equal(typeof out, "string", "a string return lets handleStillEventInner skip the await entirely");
+    // Sync fast path: an actor with no async work handles events end-to-end
+    // and writes the blob row as JSON text with single-key budget counters.
+    const cfg = toActorConfig(parse(HOME_SRC).actors[0]);
+    const Base: any = mod.StillActorBase;
+    class TestActor extends Base {
+      static __stillConfig = cfg;
+    }
+    const map = new Map<string, unknown>();
+    const kv = {
+      get: (k: string) => map.get(k),
+      put: (k: string, v: unknown) => map.set(k, v),
+      delete: (k: string) => map.delete(k),
+      list: (o: { prefix: string }) =>
+        new Map([...map.entries()].filter(([k]) => k.startsWith(o.prefix)).sort(([a], [b]) => (a < b ? -1 : 1))),
+    };
+    const ctx = {
+      id: { name: "kitchen" },
+      storage: { kv, setAlarm: async () => {}, getAlarm: async () => null, deleteAlarm: async () => {} },
+    };
+    const inst: any = new (TestActor as any)(ctx, {});
+    const r1: any = await inst.handleStillEvent("ping", "");
+    assert.equal(r1.ok, true);
+    assert.equal(typeof map.get("blob:main"), "string", "blob row is JSON text");
+    const blob1 = JSON.parse(map.get("blob:main") as string);
+    assert.equal(typeof blob1["state:lastSeen"], "number");
+    assert.equal(blob1["budget:counters"][1], 1, "requests counter persisted in budget:counters");
+    const r2: any = await inst.handleStillEvent("ping", "");
+    assert.equal(r2.ok, true);
+    const blob2 = JSON.parse(map.get("blob:main") as string);
+    assert.equal(blob2["budget:counters"][1], 2);
+    assert.equal(blob2["budget:counters"][2], 2);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

@@ -104,15 +104,19 @@ function blobSnapshot(kv: FakeKv): unknown {
     .filter(([k]) => k !== "alarm:next") // adapter-managed key: Engine alone never writes it
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([k, v]) => {
-      if (k === "blob:main" && v instanceof Map) {
-        const copy = new Map(v);
-        copy.delete("alarm:next"); // adapter-managed (inside blob): specialized syncAlarm writes it, bare Engine does not
-        return [k, norm(copy)];
-      }
-      if (k === "blob:main" && v && typeof v === "object") {
-        const copy = { ...(v as Record<string, unknown>) };
-        delete copy["alarm:next"];
-        return [k, norm(copy)];
+      if (k === "blob:main") {
+        // The blob row is JSON text; legacy rows were plain objects or Maps.
+        const raw = typeof v === "string" ? JSON.parse(v) : v;
+        if (raw instanceof Map) {
+          const copy = new Map(raw);
+          copy.delete("alarm:next"); // adapter-managed (inside blob): specialized syncAlarm writes it, bare Engine does not
+          return [k, norm(copy)];
+        }
+        if (raw && typeof raw === "object") {
+          const copy = { ...(raw as Record<string, unknown>) };
+          delete copy["alarm:next"];
+          return [k, norm(copy)];
+        }
       }
       return [k, norm(v)];
     });
