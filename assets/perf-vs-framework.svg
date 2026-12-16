@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+<title>Still framework vs hand-written JavaScript: tied on speed and size, far less wasted work, plumbing generated for you</title>
+<desc>Fair paired benchmarks: ping latency 8.82 vs 8.95 ms and in-process CPU 2.753 vs 2.757 microseconds per operation — parity within noise. Home-shape bundle 6.25 vs 6.13 KiB. Structural: 3 alarms vs 43,200 cron polls over 30 days, 499 vs 40,000 aggregate RPCs, 0 vs 48 duplicate messages after a crash at the send boundary.</desc>
+<rect x="1" y="1" width="1198" height="798" rx="16" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+<text x="56" y="64" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" fill="#0B1220" text-anchor="start">Still framework vs. hand-written JavaScript</text>
+<text x="56" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start">You keep writing TypeScript — Still handles the waiting, deadlines, budgets and crash-safe sending. Same app, built two ways.</text>
+<rect x="56" y="110" width="14" height="14" rx="3" fill="#0F766E"/>
+<text x="78" y="122" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Still framework</text>
+<rect x="216" y="110" width="14" height="14" rx="3" fill="#D97706"/>
+<text x="238" y="122" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Hand-written JavaScript (equivalent twin)</text>
+<rect x="1010" y="44" width="134" height="24" rx="12" fill="#F1F5F7" stroke="#E3E7EA" stroke-width="1"/>
+<text x="1077" y="60" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">FAIR PAIRED RIG</text>
+<rect x="40" y="146" width="680" height="264" rx="14" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="68" y="186" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1220" text-anchor="start">1 · Speed — tied</text>
+<text x="68" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">Fair paired trials vs the equivalent twin (differential-gated, every sample kept)</text>
+<rect x="492" y="164" width="204" height="28" rx="14" fill="#E6F4F1"/>
+<text x="594.0" y="183" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">Intervals include zero</text>
+<text x="68" y="238" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Ping latency, median</text>
+<text x="588" y="238" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">ms</text>
+<rect x="258" y="248" width="291.06" height="17" rx="4" fill="#0F766E"/>
+<text x="559.06" y="262" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#0B1220" text-anchor="start">8.82</text>
+<rect x="258" y="272" width="295.34999999999997" height="17" rx="4" fill="#D97706"/>
+<text x="563.3499999999999" y="286" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#0B1220" text-anchor="start">8.95</text>
+<text x="68" y="310" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">In-process CPU / event</text>
+<text x="588" y="310" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">µs/op</text>
+<rect x="258" y="320" width="283.903125" height="17" rx="4" fill="#0F766E"/>
+<text x="551.903125" y="334" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#0B1220" text-anchor="start">2.753</text>
+<rect x="258" y="344" width="284.315625" height="17" rx="4" fill="#D97706"/>
+<text x="552.315625" y="358" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#0B1220" text-anchor="start">2.757</text>
+<text x="68" y="392" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">Full backend alone measured ~8% faster per event in a separate rig — end-to-end latency stays parity.</text>
+<rect x="744" y="146" width="416" height="264" rx="14" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="772" y="186" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1220" text-anchor="start">2 · Size — about the same</text>
+<text x="772" y="210" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">Same Home-shaped app, upload size [DET]</text>
+<text x="772" y="236" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Still per-shape</text>
+<rect x="772" y="246" width="267.8571428571429" height="18" rx="4" fill="#0F766E"/>
+<text x="1049.857142857143" y="261" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#0B1220" text-anchor="start">6.25 KiB</text>
+<text x="772" y="298" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">JavaScript twin</text>
+<rect x="772" y="308" width="262.7142857142857" height="18" rx="4" fill="#D97706"/>
+<text x="1044.7142857142858" y="323" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="800" fill="#0B1220" text-anchor="start">6.13 KiB</text>
+<text x="772" y="348" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">Tiny specialized programs: from 4.17 KiB upload.</text>
+<text x="772" y="370" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="start">Full framework (sentinel): 48.79 KiB — larger;</text>
+<text x="772" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#94A3B8" text-anchor="start">you pay for machinery even when unused.</text>
+<rect x="40" y="414" width="680" height="276" rx="14" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="68" y="454" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1220" text-anchor="start">3 · Far less wasted work</text>
+<text x="68" y="478" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start">Counts, not speed — work the hand-written pattern does that Still never starts</text>
+<text x="68" y="498" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Deadline watch · 30 days</text>
+<text x="68" y="538" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#0F766E" text-anchor="start">3</text>
+<text x="99" y="538" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B" text-anchor="start">alarms</text>
+<text x="300" y="538" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#D97706" text-anchor="start">43,200</text>
+<text x="436" y="538" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B" text-anchor="start">cron polls</text>
+<text x="692" y="538" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="end">14,400× fewer</text>
+<text x="68" y="560" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Aggregate reads</text>
+<text x="68" y="600" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#0F766E" text-anchor="start">499</text>
+<text x="141" y="600" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B" text-anchor="start">RPCs maintained</text>
+<text x="300" y="600" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#D97706" text-anchor="start">40,000</text>
+<text x="436" y="600" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B" text-anchor="start">fan-out</text>
+<text x="692" y="600" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="end">80× fewer</text>
+<text x="68" y="622" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start">Crash while sending · 48 msgs</text>
+<text x="68" y="662" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#0F766E" text-anchor="start">0</text>
+<text x="99" y="662" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B" text-anchor="start">duplicates</text>
+<text x="300" y="662" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#D97706" text-anchor="start">48</text>
+<text x="352" y="662" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#64748B" text-anchor="start">duplicates</text>
+<text x="692" y="662" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="end">nothing lost</text>
+<rect x="744" y="414" width="416" height="276" rx="14" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="772" y="454" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0B1220" text-anchor="start">4 · What the framework adds</text>
+<text x="772" y="492" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0F766E" text-anchor="start">✓</text>
+<text x="796" y="492" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">Checker catches unwired expectations,</text>
+<text x="796" y="511" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">type mismatches &amp; cycles before deploy</text>
+<text x="772" y="536" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0F766E" text-anchor="start">✓</text>
+<text x="796" y="536" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">Budgets enforced at runtime;</text>
+<text x="796" y="555" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">cost certificate (`still cert`) up front</text>
+<text x="772" y="580" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0F766E" text-anchor="start">✓</text>
+<text x="796" y="580" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">Alarms, replay journal, deduped sends</text>
+<text x="796" y="599" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">generated — not built per app</text>
+<path d="M772 624 H1132" stroke="#E9EDF0" stroke-width="1"/>
+<text x="772" y="652" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#D97706" text-anchor="start">Hand-written JS: same speed — you build</text>
+<text x="772" y="672" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#D97706" text-anchor="start">&amp; operate each item above yourself.</text>
+<text x="56" y="712" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0B1220" text-anchor="start">Still is not faster JavaScript. Its wins are structural: eliminated polling, journaled effects, maintained aggregates, checked budgets.</text>
+<text x="56" y="736" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">Numbers: README Benchmarks, latest fair session — latency/CPU paired ABBA [LOCAL-WORKERD]/[LOCAL-NODE], bundles [DET], counts exact. Reproduce: node scripts/perf-gate.mjs</text>
+<text x="56" y="758" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="start">If software that wastes less sounds worthwhile, donations help keep this framework free and maintained.</text>
+</svg>
