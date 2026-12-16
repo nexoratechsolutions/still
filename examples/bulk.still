@@ -1,0 +1,9 @@
+// Time-slicing: a 250-line payload is processed 100 lines per invocation
+// (first chunk on the email event, continuations via the DO alarm), so no
+// single invocation risks the 10ms CPU wall. `processLine` is a `run`-style
+// hook you override in the generated subclass.
+
+actor Bulk {
+  budget cpu 8ms;
+  on email(e) -> slice 100 run processLine;
+}

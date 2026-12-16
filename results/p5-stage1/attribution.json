@@ -1,0 +1,1148 @@
+{
+  "rig": "[LOCAL-NODE] generated per-shape Still vs JS twin, identical CountingCloneKv + schedule; ablations via bench-only own-property stubs; arms interleaved per rep (order alternates), paired by rep index",
+  "env": {
+    "node": "v22.24.0",
+    "date": "2026-12-13T09:22:39.436Z"
+  },
+  "workloads": {
+    "ping/full": {
+      "still": {
+        "label": "ping/full",
+        "ablate": "full",
+        "usPerOp": {
+          "n": 5,
+          "p25": 3.464,
+          "p50": 3.48,
+          "p75": 3.482,
+          "min": 3.461,
+          "max": 3.649
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 1,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 245.4
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 3.649,
+            "retainedHeapDeltaPerOpB": -0.3,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          },
+          {
+            "usPerOp": 3.48,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.5
+            }
+          },
+          {
+            "usPerOp": 3.464,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          },
+          {
+            "usPerOp": 3.482,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          },
+          {
+            "usPerOp": 3.461,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "ping/full",
+        "ablate": "full",
+        "usPerOp": {
+          "n": 5,
+          "p25": 3.173,
+          "p50": 3.176,
+          "p75": 3.198,
+          "min": 3.171,
+          "max": 3.282
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 1,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 226.4
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 3.282,
+            "retainedHeapDeltaPerOpB": 0.7,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          },
+          {
+            "usPerOp": 3.198,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.5
+            }
+          },
+          {
+            "usPerOp": 3.171,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          },
+          {
+            "usPerOp": 3.176,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          },
+          {
+            "usPerOp": 3.173,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          }
+        ]
+      }
+    },
+    "ping/noop-handler": {
+      "still": {
+        "label": "ping/noop-handler",
+        "ablate": "noop-handler",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.259,
+          "p50": 0.26,
+          "p75": 0.261,
+          "min": 0.258,
+          "max": 0.277
+        },
+        "nowCallsPerOp": 0,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.277,
+            "retainedHeapDeltaPerOpB": 0.1,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.261,
+            "retainedHeapDeltaPerOpB": -0.4,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.259,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.26,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.258,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "ping/noop-handler",
+        "ablate": "noop-handler",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.261,
+          "p50": 0.262,
+          "p75": 0.262,
+          "min": 0.261,
+          "max": 0.282
+        },
+        "nowCallsPerOp": 0,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.282,
+            "retainedHeapDeltaPerOpB": 0.4,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.262,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.262,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.261,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.261,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 0,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "ping/no-persist": {
+      "still": {
+        "label": "ping/no-persist",
+        "ablate": "no-persist",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.307,
+          "p50": 0.308,
+          "p75": 0.308,
+          "min": 0.306,
+          "max": 0.322
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.322,
+            "retainedHeapDeltaPerOpB": 0.8,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.306,
+            "retainedHeapDeltaPerOpB": -0.4,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.308,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.308,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.307,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "ping/no-persist",
+        "ablate": "no-persist",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.3,
+          "p50": 0.3,
+          "p75": 0.304,
+          "min": 0.3,
+          "max": 0.411
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.411,
+            "retainedHeapDeltaPerOpB": 0.7,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.3,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.3,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.3,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.304,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "ping/no-sync": {
+      "still": {
+        "label": "ping/no-sync",
+        "ablate": "no-sync",
+        "usPerOp": {
+          "n": 5,
+          "p25": 3.414,
+          "p50": 3.424,
+          "p75": 3.428,
+          "min": 3.401,
+          "max": 3.438
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 1,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 245.4
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 3.438,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          },
+          {
+            "usPerOp": 3.424,
+            "retainedHeapDeltaPerOpB": -0.8,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.5
+            }
+          },
+          {
+            "usPerOp": 3.414,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          },
+          {
+            "usPerOp": 3.428,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          },
+          {
+            "usPerOp": 3.401,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 245.4
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "ping/no-sync",
+        "ablate": "no-sync",
+        "usPerOp": {
+          "n": 5,
+          "p25": 3.162,
+          "p50": 3.186,
+          "p75": 3.206,
+          "min": 3.155,
+          "max": 3.293
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 1,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 226.4
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 3.293,
+            "retainedHeapDeltaPerOpB": 1.2,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          },
+          {
+            "usPerOp": 3.206,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.5
+            }
+          },
+          {
+            "usPerOp": 3.155,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          },
+          {
+            "usPerOp": 3.186,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          },
+          {
+            "usPerOp": 3.162,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 1,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 226.4
+            }
+          }
+        ]
+      }
+    },
+    "ping/no-persist-sync": {
+      "still": {
+        "label": "ping/no-persist-sync",
+        "ablate": "no-persist-sync",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.278,
+          "p50": 0.279,
+          "p75": 0.279,
+          "min": 0.278,
+          "max": 0.313
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.313,
+            "retainedHeapDeltaPerOpB": 0.7,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.278,
+            "retainedHeapDeltaPerOpB": -0.8,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.279,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.278,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.279,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "ping/no-persist-sync",
+        "ablate": "no-persist-sync",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.285,
+          "p50": 0.285,
+          "p75": 0.286,
+          "min": 0.284,
+          "max": 0.359
+        },
+        "nowCallsPerOp": 2,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.359,
+            "retainedHeapDeltaPerOpB": 1,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.286,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.285,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.284,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.285,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 2,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "alarm-notify/full": {
+      "still": {
+        "label": "alarm-notify/full",
+        "ablate": "full",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.471,
+          "p50": 0.505,
+          "p75": 0.549,
+          "min": 0.451,
+          "max": 1058.618
+        },
+        "nowCallsPerOp": 1,
+        "opsPerOp": {
+          "puts": 0.9,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 113142.1
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 1058.618,
+            "retainedHeapDeltaPerOpB": 220.5,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0.9,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 113142.1
+            }
+          },
+          {
+            "usPerOp": 0.549,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.505,
+            "retainedHeapDeltaPerOpB": -0.3,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.471,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.451,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "alarm-notify/full",
+        "ablate": "full",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.476,
+          "p50": 0.477,
+          "p75": 0.722,
+          "min": 0.381,
+          "max": 6.58
+        },
+        "nowCallsPerOp": 1,
+        "opsPerOp": {
+          "puts": 1.8,
+          "gets": 0,
+          "deletes": 0.5,
+          "putBytes": 335.9
+        },
+        "retainedHeapP50": 0.7,
+        "reps": [
+          {
+            "usPerOp": 6.58,
+            "retainedHeapDeltaPerOpB": 182.5,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 1.8,
+              "gets": 0,
+              "deletes": 0.5,
+              "putBytes": 335.9
+            }
+          },
+          {
+            "usPerOp": 0.722,
+            "retainedHeapDeltaPerOpB": 0.7,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.477,
+            "retainedHeapDeltaPerOpB": 5.5,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.476,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.381,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "alarm-notify/no-notify": {
+      "still": {
+        "label": "alarm-notify/no-notify",
+        "ablate": "no-notify",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.395,
+          "p50": 0.454,
+          "p75": 0.485,
+          "min": 0.394,
+          "max": 0.811
+        },
+        "nowCallsPerOp": 1,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0,
+        "reps": [
+          {
+            "usPerOp": 0.811,
+            "retainedHeapDeltaPerOpB": -0.5,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.485,
+            "retainedHeapDeltaPerOpB": 5.8,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.454,
+            "retainedHeapDeltaPerOpB": 2.3,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.394,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.395,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      },
+      "twin": {
+        "label": "alarm-notify/no-notify",
+        "ablate": "no-notify",
+        "usPerOp": {
+          "n": 5,
+          "p25": 0.387,
+          "p50": 0.409,
+          "p75": 0.692,
+          "min": 0.386,
+          "max": 0.746
+        },
+        "nowCallsPerOp": 1,
+        "opsPerOp": {
+          "puts": 0,
+          "gets": 0,
+          "deletes": 0,
+          "putBytes": 0
+        },
+        "retainedHeapP50": 0.3,
+        "reps": [
+          {
+            "usPerOp": 0.746,
+            "retainedHeapDeltaPerOpB": 0.3,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.692,
+            "retainedHeapDeltaPerOpB": 0.6,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.409,
+            "retainedHeapDeltaPerOpB": 4.4,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.387,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          },
+          {
+            "usPerOp": 0.386,
+            "retainedHeapDeltaPerOpB": 0,
+            "nowCallsPerOp": 1,
+            "opsPerOp": {
+              "puts": 0,
+              "gets": 0,
+              "deletes": 0,
+              "putBytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "clonekv-putget-245B": {
+      "usPerPair": 6.05,
+      "jsonBytes": 230
+    },
+    "clone-shape": {
+      "still": {
+        "jsonBytes": 245,
+        "stringifyUs": 0.822,
+        "structuredCloneUs": 2.084,
+        "keys": [
+          "v",
+          "lastSeen",
+          "notifSeq",
+          "notifications",
+          "createdAt",
+          "lastAt",
+          "alerted",
+          "alertCount",
+          "lastFiredAt",
+          "suspectFired",
+          "alarmNext",
+          "dayIdx",
+          "req",
+          "writes"
+        ]
+      },
+      "twin": {
+        "jsonBytes": 226,
+        "stringifyUs": 0.817,
+        "structuredCloneUs": 1.843,
+        "keys": [
+          "v",
+          "lastSeen",
+          "notifSeq",
+          "createdAt",
+          "lastAt",
+          "alerted",
+          "alertCount",
+          "lastFiredAt",
+          "suspectFired",
+          "alarmNext",
+          "dayIdx",
+          "req",
+          "writes"
+        ]
+      }
+    }
+  }
+}

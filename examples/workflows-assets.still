@@ -1,0 +1,17 @@
+// Workflows + Workers Assets example. Has no Hyperdrive binding, so the
+// generated app boots under `wrangler dev --local` without a local Postgres —
+// scripts/e2e-workflows.sh uses this file to exercise the generated
+// WorkflowEntrypoint class (POST/GET /__workflow/MIGRATE/<id>) and the
+// Workers Assets route added by `still build --assets`.
+//
+// The generated MIGRATE workflow class lives next to the actors; override its
+// run() with step.do steps for real work (the default completes immediately,
+// which is what the e2e asserts).
+
+actor Worker {
+  budget cpu 8ms, requests 1000/day;
+  uses workflow MIGRATE;
+  state runs: Number = 0;
+
+  on ping -> state.runs = runs + 1;
+}

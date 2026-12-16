@@ -1,0 +1,36 @@
+{
+  "name": "still-lang",
+  "version": "0.1.0",
+  "description": "Still — a framework of expectations and budgets for Cloudflare Workers. Declare actors that wait, listen for silence, and live on a budget; the framework generates and runs them as Workers + Durable Objects.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "still": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "bench": "npm run build && node scripts/bench.mjs",
+    "check:example": "npm run build && node dist/src/cli.js check examples/sentinel.still",
+    "build:example": "npm run build && node dist/src/cli.js build examples/sentinel.still -o demo-app && npx tsc -p demo-app/tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "durable-objects",
+    "compiler",
+    "framework",
+    "serverless"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@types/node": "^26.6.12",
+    "assemblyscript": "^0.28.21",
+    "miniflare": "^3.20250718.3",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
+  }
+}

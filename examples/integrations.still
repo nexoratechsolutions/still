@@ -1,0 +1,16 @@
+// Full-ecosystem declarations. In generated hooks use:
+//   this.bindings.vectorize("INDEX").upsert([{id, values}]) / .query(vec, {topK})
+//   this.bindings.hyperdrive("PG").connectionString
+//   this.bindings.workflow("MIGRATE").create(params, id) / .get(id).status()
+//   this.bindings.secret("API_KEY")
+// The MIGRATE workflow class is generated alongside the actors — override
+// its run() with your step.do steps. Trigger locally (auth-gated) via
+// POST /__workflow/MIGRATE/<instance-id> and inspect via GET on the same path.
+
+actor Worker {
+  budget cpu 8ms;
+  uses vectorize INDEX, hyperdrive PG, workflow MIGRATE, kv CACHE, queue JOBS;
+  state seen: Number = 0;
+
+  on ping -> state.seen = seen + 1;
+}

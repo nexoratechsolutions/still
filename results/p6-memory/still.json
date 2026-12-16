@@ -1,0 +1,119 @@
+{
+  "arm": "still",
+  "rig": "[LOCAL-NODE]",
+  "ops": 120000,
+  "okCount": 120000,
+  "wallMs": 132,
+  "retainedAfterGc": [
+    {
+      "afterOps": 15000,
+      "usedHeapSize": 5464192,
+      "heapUsed": 5482608
+    },
+    {
+      "afterOps": 30000,
+      "usedHeapSize": 5478576,
+      "heapUsed": 5479176
+    },
+    {
+      "afterOps": 45000,
+      "usedHeapSize": 5474848,
+      "heapUsed": 5492968
+    },
+    {
+      "afterOps": 60000,
+      "usedHeapSize": 5487504,
+      "heapUsed": 5488088
+    },
+    {
+      "afterOps": 75000,
+      "usedHeapSize": 5479136,
+      "heapUsed": 5497256
+    },
+    {
+      "afterOps": 90000,
+      "usedHeapSize": 5498032,
+      "heapUsed": 5498616
+    },
+    {
+      "afterOps": 105000,
+      "usedHeapSize": 5489824,
+      "heapUsed": 5507944
+    },
+    {
+      "afterOps": 120000,
+      "usedHeapSize": 5502776,
+      "heapUsed": 5503360
+    }
+  ],
+  "peakHeapUsedSampled": 9007648,
+  "gc": {
+    "eventCount": 34,
+    "totalDurationMs": 38.3,
+    "byKind": {
+      "1": {
+        "count": 18,
+        "durationMs": 6.020742001011968
+      },
+      "4": {
+        "count": 16,
+        "durationMs": 32.31974599696696
+      }
+    }
+  },
+  "allocationSampling": {
+    "totalSampledBytes": 153600,
+    "profileNodesWalked": 57,
+    "topFunctions": [
+      {
+        "fn": "set",
+        "sampledBytes": 25760
+      },
+      {
+        "fn": "(anonymous)",
+        "sampledBytes": 23608
+      },
+      {
+        "fn": "post",
+        "sampledBytes": 18456
+      },
+      {
+        "fn": "loadCaches",
+        "sampledBytes": 13280
+      },
+      {
+        "fn": "Writable",
+        "sampledBytes": 8960
+      },
+      {
+        "fn": "recomputeNextAlarm",
+        "sampledBytes": 8616
+      },
+      {
+        "fn": "WritableState.onwrite",
+        "sampledBytes": 6480
+      },
+      {
+        "fn": "main",
+        "sampledBytes": 6304
+      },
+      {
+        "fn": "Writable.write",
+        "sampledBytes": 4288
+      },
+      {
+        "fn": "createWritableStdioStream",
+        "sampledBytes": 4272
+      },
+      {
+        "fn": "writeOrBuffer",
+        "sampledBytes": 4240
+      },
+      {
+        "fn": "setPrototypeOf",
+        "sampledBytes": 4112
+      }
+    ]
+  },
+  "finalUsedHeapSize": 5562752
+}

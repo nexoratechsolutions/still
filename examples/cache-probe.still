@@ -1,0 +1,13 @@
+// Minimal live Cache API probe used by scripts/deploy-cache.sh.
+// The generated subclass gets a customAction("probe") override injected by
+// that script: cachePut + cacheMatch round-trip via this.bindings,
+// writing 1/0 into `hit` (-1 = never ran, -2 = error). The Cache API is
+// unavailable on *.workers.dev subdomains in production — this probe must
+// be reached through a custom domain on a zone in the account (the deploy
+// script attaches one, default still-cache.irlify.de5.net).
+actor CacheProbe {
+  budget cpu 8ms;
+  state hit: Number = -1;
+
+  on ping -> run probe;
+}

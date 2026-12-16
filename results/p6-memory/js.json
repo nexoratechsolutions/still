@@ -1,0 +1,119 @@
+{
+  "arm": "js",
+  "rig": "[LOCAL-NODE]",
+  "ops": 120000,
+  "okCount": 120000,
+  "wallMs": 213,
+  "retainedAfterGc": [
+    {
+      "afterOps": 15000,
+      "usedHeapSize": 5317928,
+      "heapUsed": 5336344
+    },
+    {
+      "afterOps": 30000,
+      "usedHeapSize": 5341216,
+      "heapUsed": 5341816
+    },
+    {
+      "afterOps": 45000,
+      "usedHeapSize": 5329736,
+      "heapUsed": 5347856
+    },
+    {
+      "afterOps": 60000,
+      "usedHeapSize": 5346816,
+      "heapUsed": 5347400
+    },
+    {
+      "afterOps": 75000,
+      "usedHeapSize": 5332648,
+      "heapUsed": 5350768
+    },
+    {
+      "afterOps": 90000,
+      "usedHeapSize": 5352824,
+      "heapUsed": 5353408
+    },
+    {
+      "afterOps": 105000,
+      "usedHeapSize": 5338744,
+      "heapUsed": 5356864
+    },
+    {
+      "afterOps": 120000,
+      "usedHeapSize": 5355984,
+      "heapUsed": 5356568
+    }
+  ],
+  "peakHeapUsedSampled": 7434128,
+  "gc": {
+    "eventCount": 81,
+    "totalDurationMs": 40,
+    "byKind": {
+      "1": {
+        "count": 65,
+        "durationMs": 10.804080005735159
+      },
+      "4": {
+        "count": 16,
+        "durationMs": 29.17493401095271
+      }
+    }
+  },
+  "allocationSampling": {
+    "totalSampledBytes": 70832,
+    "profileNodesWalked": 42,
+    "topFunctions": [
+      {
+        "fn": "post",
+        "sampledBytes": 12224
+      },
+      {
+        "fn": "slice",
+        "sampledBytes": 10000
+      },
+      {
+        "fn": "WritableState",
+        "sampledBytes": 4320
+      },
+      {
+        "fn": "getHighWaterMark",
+        "sampledBytes": 4192
+      },
+      {
+        "fn": "main",
+        "sampledBytes": 4152
+      },
+      {
+        "fn": "setPrototypeOf",
+        "sampledBytes": 4144
+      },
+      {
+        "fn": "(anonymous)",
+        "sampledBytes": 4136
+      },
+      {
+        "fn": "writeOut",
+        "sampledBytes": 3376
+      },
+      {
+        "fn": "push",
+        "sampledBytes": 2688
+      },
+      {
+        "fn": "insert",
+        "sampledBytes": 2552
+      },
+      {
+        "fn": "enqueue",
+        "sampledBytes": 2232
+      },
+      {
+        "fn": "set",
+        "sampledBytes": 2160
+      }
+    ]
+  },
+  "finalUsedHeapSize": 5473520
+}

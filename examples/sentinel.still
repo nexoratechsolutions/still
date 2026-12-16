@@ -1,0 +1,24 @@
+// Sentinel: the reference Still program.
+// A home/shop heartbeat watch (silence = alert) plus an invoice
+// expectation that closes only when a matching receipt arrives.
+
+actor Home {
+  budget cpu 8ms, writes 100000/day, requests 1500/day;
+  area quorum 3;
+  state lastSeen: Time = 0;
+
+  on ping -> state.lastSeen = now();
+
+  expect ping every 1m else alert after 10m escalate [owner, neighbour];
+}
+
+actor Invoice {
+  budget cpu 8ms, neurons 200, writes 60/day;
+  state amount: Number = 0;
+  state due: Time = 0;
+  state paid: Bool = false;
+
+  on email(e) -> parse-due;
+
+  expect paid by due else remind [due-3d, due, due+7d] until proof(receipt matches amount);
+}

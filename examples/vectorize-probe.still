@@ -1,0 +1,13 @@
+// Minimal live-Vectorize probe used by scripts/deploy-vectorize.sh.
+// The generated subclass gets a customAction("probe") override injected by
+// that script: it upserts one synthetic unit vector (length =
+// STILL_VECTORIZE_DIMENSIONS, default 32 — the platform minimum) and
+// queries it back, writing the match count into `hits` (-1 = never ran,
+// -2 = error, >=1 = live index answered).
+actor VecProbe {
+  budget cpu 8ms;
+  uses vectorize INDEX;
+  state hits: Number = -1;
+
+  on ping -> run probe;
+}

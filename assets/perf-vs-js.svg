@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+<title>Still vs default JavaScript benchmarks: CPU parity, smaller bundle, far fewer aggregate RPCs</title>
+<desc>CPU per operation against a semantics-equivalent JS twin (near parity), per-shape bundle 4.21 vs 6.13 KiB, aggregate RPCs 499 vs 40,000 per-query fan-out, 30-day deadline watch 3 alarms vs 43,200 cron polls.</desc>
+<rect x="1" y="1" width="1198" height="798" rx="16" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+<text x="56" y="68" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#0B1220" text-anchor="start" letter-spacing="-0.3">Still vs. default JavaScript</text>
+<text x="56" y="96" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="400" fill="#64748B" text-anchor="start">Same semantics, same store, same schedule — measured against the equivalent JS twin.</text>
+<rect x="1006" y="46" width="138" height="24" rx="12" fill="#F1F5F7" stroke="#E3E7EA" stroke-width="1"/>
+<text x="1075" y="62" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0.6">MEASURED 2026-12-16</text>
+<rect x="56" y="114" width="14" height="14" rx="3" fill="#0F766E"/>
+<text x="78" y="126" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">Still — per-shape generated</text>
+<rect x="330" y="114" width="14" height="14" rx="3" fill="#D97706"/>
+<text x="352" y="126" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">Default JavaScript — equivalent twin / naive pattern</text>
+<rect x="40" y="148" width="680" height="268" rx="12" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="68" y="186" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0B1220" text-anchor="start">CPU per operation</text>
+<text x="68" y="207" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">µs/op, lower is better · median of 5 interleaved reps · [LOCAL-NODE]</text>
+<path d="M262.0 226 V408" stroke="#EEF2F5" stroke-width="1"/>
+<text x="262.0" y="220" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">0</text>
+<path d="M370.0 226 V408" stroke="#EEF2F5" stroke-width="1"/>
+<text x="370.0" y="220" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">1</text>
+<path d="M478.0 226 V408" stroke="#EEF2F5" stroke-width="1"/>
+<text x="478.0" y="220" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">2</text>
+<path d="M586.0 226 V408" stroke="#EEF2F5" stroke-width="1"/>
+<text x="586.0" y="220" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">3</text>
+<text x="620.0" y="220" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="start">µs/op</text>
+<text x="68" y="238" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">Ping — full event</text>
+<rect x="262" y="246" width="325.188" height="15" rx="4" fill="#0F766E"/>
+<text x="597.188" y="259" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">3.01</text>
+<rect x="262" y="265" width="304.884" height="15" rx="4" fill="#D97706"/>
+<text x="576.884" y="278" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">2.82</text>
+<text x="645.4" y="262" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#64748B" text-anchor="start">+6.7%</text>
+<text x="68" y="302" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">Alarm + notify</text>
+<rect x="262" y="310" width="65.556" height="15" rx="4" fill="#0F766E"/>
+<text x="337.556" y="323" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">0.607</text>
+<rect x="262" y="329" width="64.152" height="15" rx="4" fill="#D97706"/>
+<text x="336.152" y="342" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">0.594</text>
+<text x="645.4" y="326" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#64748B" text-anchor="start">+2.2%</text>
+<text x="68" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="600" fill="#334155" text-anchor="start">Ping, handler stubbed</text>
+<rect x="262" y="374" width="39.528" height="15" rx="4" fill="#0F766E"/>
+<text x="311.528" y="387" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">0.366</text>
+<rect x="262" y="393" width="28.944000000000003" height="15" rx="4" fill="#D97706"/>
+<text x="300.944" y="406" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">0.268</text>
+<text x="645.4" y="390" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#64748B" text-anchor="start">+36.6%</text>
+<rect x="744" y="148" width="416" height="268" rx="12" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="772" y="186" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0B1220" text-anchor="start">Worker bundle — upload size</text>
+<text x="772" y="207" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">[DET] wrangler dry-run totals</text>
+<path d="M772 352.0 H1132" stroke="#EEF2F5" stroke-width="1"/>
+<text x="766" y="356.0" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="end">0</text>
+<path d="M772 316.0 H1132" stroke="#EEF2F5" stroke-width="1"/>
+<text x="766" y="320.0" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="end">2</text>
+<path d="M772 280.0 H1132" stroke="#EEF2F5" stroke-width="1"/>
+<text x="766" y="284.0" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="end">4</text>
+<path d="M772 244.0 H1132" stroke="#EEF2F5" stroke-width="1"/>
+<text x="766" y="248.0" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="end">6</text>
+<rect x="816" y="276.22" width="84" height="75.78" rx="6" fill="#0F766E"/>
+<text x="858" y="264.22" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#0B1220" text-anchor="middle">4.21 KiB</text>
+<text x="858" y="376" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">Still</text>
+<text x="858" y="394" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="middle">per-shape · gzip 1.89 KiB</text>
+<rect x="964" y="241.66" width="84" height="110.34" rx="6" fill="#D97706"/>
+<text x="1006" y="229.66" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#0B1220" text-anchor="middle">6.13 KiB</text>
+<text x="1006" y="376" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">Default JS</text>
+<text x="1006" y="394" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="middle">twin · gzip 2.56 KiB</text>
+<rect x="772" y="218" width="178" height="26" rx="13" fill="#E6F4F1"/>
+<text x="861" y="236" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="middle">Still −31% smaller</text>
+<rect x="40" y="432" width="680" height="210" rx="12" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="68" y="470" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0B1220" text-anchor="start">Fleet aggregates — RPCs</text>
+<text x="68" y="491" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">200 members · 2,000 events · 200 dashboard queries · log scale</text>
+<path d="M262.0 506 V596" stroke="#EEF2F5" stroke-width="1"/>
+<text x="262.0" y="614" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">100</text>
+<path d="M370.0 506 V596" stroke="#EEF2F5" stroke-width="1"/>
+<text x="370.0" y="614" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">1k</text>
+<path d="M478.0 506 V596" stroke="#EEF2F5" stroke-width="1"/>
+<text x="478.0" y="614" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">10k</text>
+<path d="M586.0 506 V596" stroke="#EEF2F5" stroke-width="1"/>
+<text x="586.0" y="614" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#94A3B8" text-anchor="middle">100k</text>
+<text x="68" y="535" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">Still — incremental</text>
+<rect x="262" y="522" width="75.39485892732608" height="16" rx="4" fill="#0F766E"/>
+<text x="347.3948589273261" y="535" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">499</text>
+<text x="68" y="567" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">Default JS — fan-out</text>
+<rect x="262" y="554" width="281.02247906341995" height="16" rx="4" fill="#D97706"/>
+<text x="553.02247906342" y="567" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">40,000</text>
+<text x="68" y="599" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">JS hand-rolled push</text>
+<rect x="262" y="586" width="75.39485892732608" height="16" rx="4" fill="#CBD5E1"/>
+<text x="347.3948589273261" y="599" font-family="Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0B1220" text-anchor="start">499</text>
+<text x="68" y="628" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">Per-query fan-out is the default JS pattern; hand-built push matches Still — Still generates it.</text>
+<rect x="744" y="432" width="416" height="210" rx="12" fill="#FCFDFE" stroke="#E9EDF0" stroke-width="1.25"/>
+<text x="772" y="470" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#0B1220" text-anchor="start">Deadline watch — 30 days</text>
+<text x="772" y="491" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#94A3B8" text-anchor="start">invocations until the same reminders fire</text>
+<rect x="1000" y="446" width="150" height="26" rx="13" fill="#E6F4F1"/>
+<text x="1075" y="464" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E" text-anchor="middle">14,400× fewer</text>
+<text x="772" y="548" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#0F766E" text-anchor="start">3</text>
+<text x="852" y="548" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#D97706" text-anchor="start">43,200</text>
+<text x="774" y="570" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="start">Still alarms</text>
+<text x="854" y="570" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="#334155" text-anchor="start">per-minute cron polling</text>
+<path d="M772 586 H1132" stroke="#E9EDF0" stroke-width="1"/>
+<text x="772" y="612" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">Crash at the queue-send boundary (N=48): </text>
+<text x="772" y="634" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#0F766E" text-anchor="start">0 duplicates </text>
+<text x="875" y="634" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">Still (journaled)   ·   </text>
+<text x="998" y="634" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" fill="#D97706" text-anchor="start">48 naive JS</text>
+<text x="56" y="700" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">Measured 2026-12-16 · Node v24.18.0 x64 · CPU [LOCAL-NODE] in-process (bench-cpu-attribution), bundles [DET], aggregates bench-aggregate-workload.</text>
+<text x="56" y="722" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">Honest bits: ping CPU +6.7% is residual engine overhead vs the twin; workerd latency is parity. Reproduce: node scripts/perf-gate.mjs &amp;&amp; node --expose-gc scripts/bench-cpu-attribution.mjs</text>
+</svg>

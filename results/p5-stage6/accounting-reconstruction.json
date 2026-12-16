@@ -1,0 +1,110 @@
+{
+  "claim": "per-instance successes across canonical+short phases sum to the 1500/day cap in every round (instance names kitchen-p5r{round} reused across phases on still-p5-canary; JS arms were on separate fresh workers)",
+  "rows": [
+    {
+      "round": 0,
+      "instance": "kitchen-p5r0",
+      "stillCanonicalSuccesses": 773,
+      "stillShortSuccesses": 727,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 142,
+      "jsTotalSuccessesAcrossWorkers": 1641,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 1,
+      "instance": "kitchen-p5r1",
+      "stillCanonicalSuccesses": 1105,
+      "stillShortSuccesses": 395,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 750,
+      "jsTotalSuccessesAcrossWorkers": 2252,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 2,
+      "instance": "kitchen-p5r2",
+      "stillCanonicalSuccesses": 1203,
+      "stillShortSuccesses": 297,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 905,
+      "jsTotalSuccessesAcrossWorkers": 2410,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 3,
+      "instance": "kitchen-p5r3",
+      "stillCanonicalSuccesses": 856,
+      "stillShortSuccesses": 644,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 241,
+      "jsTotalSuccessesAcrossWorkers": 1743,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 4,
+      "instance": "kitchen-p5r4",
+      "stillCanonicalSuccesses": 1040,
+      "stillShortSuccesses": 460,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 679,
+      "jsTotalSuccessesAcrossWorkers": 2179,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 5,
+      "instance": "kitchen-p5r5",
+      "stillCanonicalSuccesses": 966,
+      "stillShortSuccesses": 534,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 461,
+      "jsTotalSuccessesAcrossWorkers": 1961,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 6,
+      "instance": "kitchen-p5r6",
+      "stillCanonicalSuccesses": 1044,
+      "stillShortSuccesses": 456,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 661,
+      "jsTotalSuccessesAcrossWorkers": 2160,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 7,
+      "instance": "kitchen-p5r7",
+      "stillCanonicalSuccesses": 908,
+      "stillShortSuccesses": 592,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 611,
+      "jsTotalSuccessesAcrossWorkers": 2115,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 8,
+      "instance": "kitchen-p5r8",
+      "stillCanonicalSuccesses": 857,
+      "stillShortSuccesses": 643,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 222,
+      "jsTotalSuccessesAcrossWorkers": 1721,
+      "jsShortErrors": 0
+    },
+    {
+      "round": 9,
+      "instance": "kitchen-p5r9",
+      "stillCanonicalSuccesses": 785,
+      "stillShortSuccesses": 715,
+      "stillTotalSuccesses": 1500,
+      "stillShortErrors": 248,
+      "jsTotalSuccessesAcrossWorkers": 1748,
+      "jsShortErrors": 0
+    }
+  ],
+  "allRoundsExactlyAtCap": true,
+  "canonicalStillErrorsTotal": 0,
+  "shortStillErrorsTotal": 4920,
+  "shortJsErrorsTotal": 0,
+  "verdict": "ROOT CAUSE CONFIRMED: budget exhaustion from cross-phase instance reuse; canonical results (completed pre-exhaustion per instance) remain valid; short-arm latency/alarm data invalid as recorded in Stage 5C execution report"
+}

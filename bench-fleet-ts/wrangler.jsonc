@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "still-fleet-ts",
+  "main": "index.js",
+  "compatibility_date": "2025-01-01",
+  "durable_objects": {
+    "bindings": [
+      { "name": "SENSOR", "class_name": "Sensor" },
+      { "name": "ALERTER", "class_name": "Alerter" },
+      { "name": "AGGREGATOR", "class_name": "Aggregator" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sensor", "Alerter", "Aggregator"] }],
+  "queues": {
+    "producers": [{ "binding": "ALERTS", "queue": "alerts-ts" }],
+    "consumers": [{ "queue": "alerts-ts", "max_batch_size": 10 }]
+  }
+}

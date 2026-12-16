@@ -1,0 +1,1075 @@
+{
+  "env": {
+    "rig": "LOCAL-WORKERD",
+    "gitHead": "2d1c8a8daea63089b5f4e38ea9f373060ee08f46",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "date": "2026-12-13T07:14:34.644Z",
+    "percentileEstimator": "nearest-rank sorted[min(n-1, ceil(p*n)-1)] (pinned Phase 4 E0)"
+  },
+  "mode": "counting",
+  "reps": 5,
+  "specs": {
+    "small": {
+      "summaryUsPerIter": {
+        "label": "small",
+        "n": 5,
+        "p25": 10,
+        "p50": 10.5,
+        "p75": 10.5,
+        "p95": 10.5,
+        "p99": 10.5,
+        "min": 9,
+        "max": 10.5,
+        "mean": 10.1
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 5,
+        "p50": 5.25,
+        "p75": 5.25,
+        "p95": 5.25,
+        "p99": 5.25,
+        "min": 4.5,
+        "max": 5.25,
+        "mean": 5.05
+      },
+      "ops": {
+        "gets": 2000,
+        "puts": 2000,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "bytes": {
+        "putJson": 454000,
+        "getJson": 454000
+      },
+      "sampleJsonBytes": 227,
+      "reps": [
+        {
+          "spec": "small",
+          "n": 2000,
+          "ms": 18,
+          "usPerIter": 9,
+          "usPerOp": 4.5,
+          "ops": {
+            "gets": 2000,
+            "puts": 2000,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 454000,
+            "getJson": 454000
+          },
+          "sampleJsonBytes": 227,
+          "httpMs": 198.239,
+          "status": 200
+        },
+        {
+          "spec": "small",
+          "n": 2000,
+          "ms": 20,
+          "usPerIter": 10,
+          "usPerOp": 5,
+          "ops": {
+            "gets": 2000,
+            "puts": 2000,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 454000,
+            "getJson": 454000
+          },
+          "sampleJsonBytes": 227,
+          "httpMs": 150.174,
+          "status": 200
+        },
+        {
+          "spec": "small",
+          "n": 2000,
+          "ms": 21,
+          "usPerIter": 10.5,
+          "usPerOp": 5.25,
+          "ops": {
+            "gets": 2000,
+            "puts": 2000,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 454000,
+            "getJson": 454000
+          },
+          "sampleJsonBytes": 227,
+          "httpMs": 167.757,
+          "status": 200
+        },
+        {
+          "spec": "small",
+          "n": 2000,
+          "ms": 21,
+          "usPerIter": 10.5,
+          "usPerOp": 5.25,
+          "ops": {
+            "gets": 2000,
+            "puts": 2000,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 454000,
+            "getJson": 454000
+          },
+          "sampleJsonBytes": 227,
+          "httpMs": 139.666,
+          "status": 200
+        },
+        {
+          "spec": "small",
+          "n": 2000,
+          "ms": 21,
+          "usPerIter": 10.5,
+          "usPerOp": 5.25,
+          "ops": {
+            "gets": 2000,
+            "puts": 2000,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 454000,
+            "getJson": 454000
+          },
+          "sampleJsonBytes": 227,
+          "httpMs": 121.716,
+          "status": 200
+        }
+      ]
+    },
+    "blob58": {
+      "summaryUsPerIter": {
+        "label": "blob58",
+        "n": 5,
+        "p25": 130,
+        "p50": 130,
+        "p75": 135,
+        "p95": 135,
+        "p99": 135,
+        "min": 130,
+        "max": 135,
+        "mean": 132
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 65,
+        "p50": 65,
+        "p75": 67.5,
+        "p95": 67.5,
+        "p99": 67.5,
+        "min": 65,
+        "max": 67.5,
+        "mean": 66
+      },
+      "ops": {
+        "gets": 200,
+        "puts": 200,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "bytes": {
+        "putJson": 9231400,
+        "getJson": 9231400
+      },
+      "sampleJsonBytes": 46157,
+      "reps": [
+        {
+          "spec": "blob58",
+          "n": 200,
+          "ms": 27,
+          "usPerIter": 135,
+          "usPerOp": 67.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 9231400,
+            "getJson": 9231400
+          },
+          "sampleJsonBytes": 46157,
+          "httpMs": 48.329,
+          "status": 200
+        },
+        {
+          "spec": "blob58",
+          "n": 200,
+          "ms": 26,
+          "usPerIter": 130,
+          "usPerOp": 65,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 9231400,
+            "getJson": 9231400
+          },
+          "sampleJsonBytes": 46157,
+          "httpMs": 45.627,
+          "status": 200
+        },
+        {
+          "spec": "blob58",
+          "n": 200,
+          "ms": 27,
+          "usPerIter": 135,
+          "usPerOp": 67.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 9231400,
+            "getJson": 9231400
+          },
+          "sampleJsonBytes": 46157,
+          "httpMs": 44.48,
+          "status": 200
+        },
+        {
+          "spec": "blob58",
+          "n": 200,
+          "ms": 26,
+          "usPerIter": 130,
+          "usPerOp": 65,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 9231400,
+            "getJson": 9231400
+          },
+          "sampleJsonBytes": 46157,
+          "httpMs": 44.162,
+          "status": 200
+        },
+        {
+          "spec": "blob58",
+          "n": 200,
+          "ms": 26,
+          "usPerIter": 130,
+          "usPerOp": 65,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 9231400,
+            "getJson": 9231400
+          },
+          "sampleJsonBytes": 46157,
+          "httpMs": 44.712,
+          "status": 200
+        }
+      ]
+    },
+    "row98": {
+      "summaryUsPerIter": {
+        "label": "row98",
+        "n": 5,
+        "p25": 570,
+        "p50": 575,
+        "p75": 580,
+        "p95": 595,
+        "p99": 595,
+        "min": 570,
+        "max": 595,
+        "mean": 578
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 285,
+        "p50": 287.5,
+        "p75": 290,
+        "p95": 297.5,
+        "p99": 297.5,
+        "min": 285,
+        "max": 297.5,
+        "mean": 289
+      },
+      "ops": {
+        "gets": 200,
+        "puts": 200,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "bytes": {
+        "putJson": 18624200,
+        "getJson": 18624200
+      },
+      "sampleJsonBytes": 93121,
+      "reps": [
+        {
+          "spec": "row98",
+          "n": 200,
+          "ms": 116,
+          "usPerIter": 580,
+          "usPerOp": 290,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 18624200,
+            "getJson": 18624200
+          },
+          "sampleJsonBytes": 93121,
+          "httpMs": 138.682,
+          "status": 200
+        },
+        {
+          "spec": "row98",
+          "n": 200,
+          "ms": 114,
+          "usPerIter": 570,
+          "usPerOp": 285,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 18624200,
+            "getJson": 18624200
+          },
+          "sampleJsonBytes": 93121,
+          "httpMs": 133.503,
+          "status": 200
+        },
+        {
+          "spec": "row98",
+          "n": 200,
+          "ms": 119,
+          "usPerIter": 595,
+          "usPerOp": 297.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 18624200,
+            "getJson": 18624200
+          },
+          "sampleJsonBytes": 93121,
+          "httpMs": 136.143,
+          "status": 200
+        },
+        {
+          "spec": "row98",
+          "n": 200,
+          "ms": 114,
+          "usPerIter": 570,
+          "usPerOp": 285,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 18624200,
+            "getJson": 18624200
+          },
+          "sampleJsonBytes": 93121,
+          "httpMs": 132.831,
+          "status": 200
+        },
+        {
+          "spec": "row98",
+          "n": 200,
+          "ms": 115,
+          "usPerIter": 575,
+          "usPerOp": 287.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 18624200,
+            "getJson": 18624200
+          },
+          "sampleJsonBytes": 93121,
+          "httpMs": 133.409,
+          "status": 200
+        }
+      ]
+    },
+    "notif": {
+      "summaryUsPerIter": {
+        "label": "notif",
+        "n": 5,
+        "p25": 6.5,
+        "p50": 6.5,
+        "p75": 6.5,
+        "p95": 9,
+        "p99": 9,
+        "min": 6.5,
+        "max": 9,
+        "mean": 7
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 4.333,
+        "p50": 4.333,
+        "p75": 4.333,
+        "p95": 6,
+        "p99": 6,
+        "min": 4.333,
+        "max": 6,
+        "mean": 4.6664
+      },
+      "ops": {
+        "gets": 0,
+        "puts": 2000,
+        "deletes": 1000,
+        "lists": 0,
+        "listRows": 0
+      },
+      "bytes": {
+        "putJson": 310000,
+        "getJson": 0
+      },
+      "sampleJsonBytes": 155,
+      "reps": [
+        {
+          "spec": "notif",
+          "n": 2000,
+          "ms": 18,
+          "usPerIter": 9,
+          "usPerOp": 6,
+          "ops": {
+            "gets": 0,
+            "puts": 2000,
+            "deletes": 1000,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 310000,
+            "getJson": 0
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 112.76,
+          "status": 200
+        },
+        {
+          "spec": "notif",
+          "n": 2000,
+          "ms": 13,
+          "usPerIter": 6.5,
+          "usPerOp": 4.333,
+          "ops": {
+            "gets": 0,
+            "puts": 2000,
+            "deletes": 1000,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 310000,
+            "getJson": 0
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 104.579,
+          "status": 200
+        },
+        {
+          "spec": "notif",
+          "n": 2000,
+          "ms": 13,
+          "usPerIter": 6.5,
+          "usPerOp": 4.333,
+          "ops": {
+            "gets": 0,
+            "puts": 2000,
+            "deletes": 1000,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 310000,
+            "getJson": 0
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 100.892,
+          "status": 200
+        },
+        {
+          "spec": "notif",
+          "n": 2000,
+          "ms": 13,
+          "usPerIter": 6.5,
+          "usPerOp": 4.333,
+          "ops": {
+            "gets": 0,
+            "puts": 2000,
+            "deletes": 1000,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 310000,
+            "getJson": 0
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 94.328,
+          "status": 200
+        },
+        {
+          "spec": "notif",
+          "n": 2000,
+          "ms": 13,
+          "usPerIter": 6.5,
+          "usPerOp": 4.333,
+          "ops": {
+            "gets": 0,
+            "puts": 2000,
+            "deletes": 1000,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 310000,
+            "getJson": 0
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 120.7,
+          "status": 200
+        }
+      ]
+    },
+    "list1000": {
+      "summaryUsPerIter": {
+        "label": "list1000",
+        "n": 5,
+        "p25": 1110,
+        "p50": 1115,
+        "p75": 1115,
+        "p95": 1120,
+        "p99": 1120,
+        "min": 1110,
+        "max": 1120,
+        "mean": 1114
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 1110,
+        "p50": 1115,
+        "p75": 1115,
+        "p95": 1120,
+        "p99": 1120,
+        "min": 1110,
+        "max": 1120,
+        "mean": 1114
+      },
+      "ops": {
+        "gets": 0,
+        "puts": 0,
+        "deletes": 0,
+        "lists": 200,
+        "listRows": 200000
+      },
+      "bytes": {
+        "putJson": 0,
+        "getJson": 0
+      },
+      "sampleJsonBytes": 155,
+      "reps": [
+        {
+          "spec": "list1000",
+          "n": 200,
+          "ms": 223,
+          "usPerIter": 1115,
+          "usPerOp": 1115,
+          "ops": {
+            "gets": 0,
+            "puts": 0,
+            "deletes": 0,
+            "lists": 200,
+            "listRows": 200000
+          },
+          "bytes": {
+            "putJson": 0,
+            "getJson": 0
+          },
+          "listDebug": {
+            "ctorName": "ListIterator",
+            "isMap": false,
+            "sampleKeys": [
+              "notif:00000001",
+              "notif:00000002",
+              "notif:00000003"
+            ]
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 284.854,
+          "status": 200
+        },
+        {
+          "spec": "list1000",
+          "n": 200,
+          "ms": 222,
+          "usPerIter": 1110,
+          "usPerOp": 1110,
+          "ops": {
+            "gets": 0,
+            "puts": 0,
+            "deletes": 0,
+            "lists": 200,
+            "listRows": 200000
+          },
+          "bytes": {
+            "putJson": 0,
+            "getJson": 0
+          },
+          "listDebug": {
+            "ctorName": "ListIterator",
+            "isMap": false,
+            "sampleKeys": [
+              "notif:00000001",
+              "notif:00000002",
+              "notif:00000003"
+            ]
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 266.885,
+          "status": 200
+        },
+        {
+          "spec": "list1000",
+          "n": 200,
+          "ms": 222,
+          "usPerIter": 1110,
+          "usPerOp": 1110,
+          "ops": {
+            "gets": 0,
+            "puts": 0,
+            "deletes": 0,
+            "lists": 200,
+            "listRows": 200000
+          },
+          "bytes": {
+            "putJson": 0,
+            "getJson": 0
+          },
+          "listDebug": {
+            "ctorName": "ListIterator",
+            "isMap": false,
+            "sampleKeys": [
+              "notif:00000001",
+              "notif:00000002",
+              "notif:00000003"
+            ]
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 263.956,
+          "status": 200
+        },
+        {
+          "spec": "list1000",
+          "n": 200,
+          "ms": 224,
+          "usPerIter": 1120,
+          "usPerOp": 1120,
+          "ops": {
+            "gets": 0,
+            "puts": 0,
+            "deletes": 0,
+            "lists": 200,
+            "listRows": 200000
+          },
+          "bytes": {
+            "putJson": 0,
+            "getJson": 0
+          },
+          "listDebug": {
+            "ctorName": "ListIterator",
+            "isMap": false,
+            "sampleKeys": [
+              "notif:00000001",
+              "notif:00000002",
+              "notif:00000003"
+            ]
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 263.42,
+          "status": 200
+        },
+        {
+          "spec": "list1000",
+          "n": 200,
+          "ms": 223,
+          "usPerIter": 1115,
+          "usPerOp": 1115,
+          "ops": {
+            "gets": 0,
+            "puts": 0,
+            "deletes": 0,
+            "lists": 200,
+            "listRows": 200000
+          },
+          "bytes": {
+            "putJson": 0,
+            "getJson": 0
+          },
+          "listDebug": {
+            "ctorName": "ListIterator",
+            "isMap": false,
+            "sampleKeys": [
+              "notif:00000001",
+              "notif:00000002",
+              "notif:00000003"
+            ]
+          },
+          "sampleJsonBytes": 155,
+          "httpMs": 266.642,
+          "status": 200
+        }
+      ]
+    },
+    "fxseen-v1": {
+      "summaryUsPerIter": {
+        "label": "fxseen-v1",
+        "n": 5,
+        "p25": 80,
+        "p50": 80,
+        "p75": 85,
+        "p95": 85,
+        "p99": 85,
+        "min": 80,
+        "max": 85,
+        "mean": 82
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 40,
+        "p50": 40,
+        "p75": 42.5,
+        "p95": 42.5,
+        "p99": 42.5,
+        "min": 40,
+        "max": 42.5,
+        "mean": 41
+      },
+      "ops": {
+        "gets": 200,
+        "puts": 200,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "bytes": {
+        "putJson": 12289800,
+        "getJson": 12289800
+      },
+      "sampleJsonBytes": 61449,
+      "reps": [
+        {
+          "spec": "fxseen-v1",
+          "n": 200,
+          "ms": 16,
+          "usPerIter": 80,
+          "usPerOp": 40,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 12289800,
+            "getJson": 12289800
+          },
+          "sampleJsonBytes": 61449,
+          "httpMs": 38.322,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v1",
+          "n": 200,
+          "ms": 16,
+          "usPerIter": 80,
+          "usPerOp": 40,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 12289800,
+            "getJson": 12289800
+          },
+          "sampleJsonBytes": 61449,
+          "httpMs": 36.076,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v1",
+          "n": 200,
+          "ms": 16,
+          "usPerIter": 80,
+          "usPerOp": 40,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 12289800,
+            "getJson": 12289800
+          },
+          "sampleJsonBytes": 61449,
+          "httpMs": 36.494,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v1",
+          "n": 200,
+          "ms": 17,
+          "usPerIter": 85,
+          "usPerOp": 42.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 12289800,
+            "getJson": 12289800
+          },
+          "sampleJsonBytes": 61449,
+          "httpMs": 36.223,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v1",
+          "n": 200,
+          "ms": 17,
+          "usPerIter": 85,
+          "usPerOp": 42.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 12289800,
+            "getJson": 12289800
+          },
+          "sampleJsonBytes": 61449,
+          "httpMs": 39.738,
+          "status": 200
+        }
+      ]
+    },
+    "fxseen-v2": {
+      "summaryUsPerIter": {
+        "label": "fxseen-v2",
+        "n": 5,
+        "p25": 220,
+        "p50": 220,
+        "p75": 220,
+        "p95": 225,
+        "p99": 225,
+        "min": 220,
+        "max": 225,
+        "mean": 221
+      },
+      "summaryUsPerOp": {
+        "label": "",
+        "n": 5,
+        "p25": 110,
+        "p50": 110,
+        "p75": 110,
+        "p95": 112.5,
+        "p99": 112.5,
+        "min": 110,
+        "max": 112.5,
+        "mean": 110.5
+      },
+      "ops": {
+        "gets": 200,
+        "puts": 200,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "bytes": {
+        "putJson": 2266200,
+        "getJson": 2266200
+      },
+      "sampleJsonBytes": 11331,
+      "reps": [
+        {
+          "spec": "fxseen-v2",
+          "n": 200,
+          "ms": 44,
+          "usPerIter": 220,
+          "usPerOp": 110,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 2266200,
+            "getJson": 2266200
+          },
+          "sampleJsonBytes": 11331,
+          "httpMs": 66.195,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v2",
+          "n": 200,
+          "ms": 45,
+          "usPerIter": 225,
+          "usPerOp": 112.5,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 2266200,
+            "getJson": 2266200
+          },
+          "sampleJsonBytes": 11331,
+          "httpMs": 64.303,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v2",
+          "n": 200,
+          "ms": 44,
+          "usPerIter": 220,
+          "usPerOp": 110,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 2266200,
+            "getJson": 2266200
+          },
+          "sampleJsonBytes": 11331,
+          "httpMs": 65.128,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v2",
+          "n": 200,
+          "ms": 44,
+          "usPerIter": 220,
+          "usPerOp": 110,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 2266200,
+            "getJson": 2266200
+          },
+          "sampleJsonBytes": 11331,
+          "httpMs": 64.349,
+          "status": 200
+        },
+        {
+          "spec": "fxseen-v2",
+          "n": 200,
+          "ms": 44,
+          "usPerIter": 220,
+          "usPerOp": 110,
+          "ops": {
+            "gets": 200,
+            "puts": 200,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "bytes": {
+            "putJson": 2266200,
+            "getJson": 2266200
+          },
+          "sampleJsonBytes": 11331,
+          "httpMs": 63.67,
+          "status": 200
+        }
+      ]
+    }
+  }
+}

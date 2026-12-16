@@ -1,0 +1,17 @@
+{
+  "phaseId": "repairtest",
+  "instances": {
+    "still:kitchen-repairtest-p5r0": {
+      "requests": 1006
+    },
+    "js:kitchen-repairtest-p5r0": {
+      "requests": 1006
+    },
+    "js:kitchen-repairtest-p5r1": {
+      "requests": 1047
+    },
+    "still:kitchen-repairtest-p5r1": {
+      "requests": 1047
+    }
+  }
+}

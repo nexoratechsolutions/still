@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 452" width="1040" height="452" role="img">
+<title>Where Still wins: measured savings</title>
+<rect x="1" y="1" width="1038" height="450" rx="16" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+<text x="48" y="66" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#0B1220" text-anchor="start" letter-spacing="-0.2">Where Still wins</text>
+<text x="48" y="94" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start">Each figure is a measured comparison, labelled by rig (see the performance guide)</text>
+<rect x="922" y="48" width="70" height="20" rx="10" fill="#F1F5F7" stroke="#E3E7EA" stroke-width="1"/>
+<text x="957" y="62" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle" letter-spacing="0.6">measured</text>
+<text x="48" y="142" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.1">MODEL</text>
+<text x="48" y="194" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0F766E" text-anchor="start" letter-spacing="-1.2">80x</text>
+<text x="48" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">fewer aggregate reads</text>
+<text x="48" y="242" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">499 RPCs vs 40,000 fan-out</text>
+<text x="373" y="142" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.1">[LOCAL-NODE]</text>
+<text x="373" y="194" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0F766E" text-anchor="start" letter-spacing="-1.2">97%</text>
+<text x="373" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">less CPU per durable send</text>
+<text x="373" y="242" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">1,140 to 35 µs/op at cap</text>
+<text x="698" y="142" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.1">[DET]</text>
+<text x="698" y="194" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0F766E" text-anchor="start" letter-spacing="-1.2">85%</text>
+<text x="698" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">smaller fxSeen at cap</text>
+<text x="698" y="242" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">61,449 B to 9,283 B</text>
+<text x="48" y="286" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.1">[DET]</text>
+<text x="48" y="338" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0F766E" text-anchor="start" letter-spacing="-1.2">28%</text>
+<text x="48" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">smaller minimal build</text>
+<text x="48" y="386" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">against the pre-Phase 4 build</text>
+<text x="373" y="286" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.1">[LOCAL-NODE]</text>
+<text x="373" y="338" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0F766E" text-anchor="start" letter-spacing="-1.2">160x</text>
+<text x="373" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">faster alarm path</text>
+<text x="373" y="386" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">1,058.6 to 6.603 µs/op</text>
+<text x="698" y="286" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.1">[DET]</text>
+<text x="698" y="338" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#0F766E" text-anchor="start" letter-spacing="-1.2">0 B</text>
+<text x="698" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="start">unused aggregate + area code</text>
+<text x="698" y="386" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">tree-shaken from lite builds</text>
+<path d="M357 120 V394" stroke="#EDF1F5" stroke-width="1.25"/>
+<path d="M682 120 V394" stroke="#EDF1F5" stroke-width="1.25"/>
+<path d="M48 254 H992" stroke="#EDF1F5" stroke-width="1.25"/>
+<text x="48" y="424" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#94A3B8" text-anchor="start">Percentages are reductions; zero means the code is eliminated. Rigs are never pooled.</text>
+</svg>

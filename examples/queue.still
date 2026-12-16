@@ -1,0 +1,12 @@
+// Queue consumer: messages sent to the JOBS queue are routed to this
+// actor's `queue` handler (instance from body.instance, else "default").
+// Send with the JOBS producer binding from any hook:
+//   await this.bindings.queue("JOBS").send({ instance: "inbox", job: 1 })
+
+actor Worker {
+  budget cpu 8ms;
+  uses queue JOBS dlq JOBS_DLQ;
+  state jobs: Number = 0;
+
+  on queue(JOBS) -> state.jobs = jobs + 1;
+}

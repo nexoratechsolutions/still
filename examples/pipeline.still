@@ -1,0 +1,24 @@
+// Pipeline: internal event chaining with `emit`, threshold flags from
+// comparisons, and a silence watch fed by an emitted event.
+//
+//   POST /pipeline/demo/event/order
+//     -> processed += 1
+//     -> emit audit     (hot = processed >= 3)
+//     -> emit heartbeat (lastBeat = now(); feeds the expectation below)
+//
+// The emitted `heartbeat` resets the silence watch without charging an
+// extra request; if `order` stops arriving for 10m, an alert and an
+// escalate to [oncall] are journaled.
+actor Pipeline {
+  budget cpu 8ms, writes 50000/day, requests 2000/day;
+  state processed: Number = 0;
+  state flagged: Number = 0;
+  state hot: Bool = false;
+  state lastBeat: Time = 0;
+
+  on order -> state.processed += 1; emit audit; emit heartbeat;
+  on audit -> state.flagged += 1; state.hot = processed >= 3;
+  on heartbeat -> state.lastBeat = now();
+
+  expect heartbeat every 1m else alert after 10m escalate [oncall];
+}

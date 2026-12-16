@@ -1,0 +1,21 @@
+// Live-binding probe actor used by scripts/e2e-bindings-live.sh.
+// The generated subclass gets a customAction("probe") override in the
+// e2e harness copy that round-trips KV/R2/D1, writes an Analytics event,
+// reads the Hyperdrive connection string, and probes Vectorize
+// (documented local-simulation limitation), writing proofs into state.
+
+actor Probe {
+  budget cpu 8ms;
+  uses vectorize INDEX, hyperdrive PG, kv CACHE, r2 FILES, d1 DB, analytics METRICS, service SELF;
+  state hits: Number = -1;
+  state pgOk: Number = 0;
+  state pgRows: Number = -1;
+  state kvVal: Number = -1;
+  state r2Ok: Number = -1;
+  state d1Rows: Number = -1;
+  state analyticsOk: Number = 0;
+  state cacheHit: Number = -1;
+  state svcOk: Number = -1;
+
+  on ping -> run probe;
+}

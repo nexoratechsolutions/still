@@ -1,0 +1,132 @@
+{
+  "rig": "[LOCAL-NODE] by-reference counting store; ABBA blocks old-replica vs current; warmup 20 sends/arm/block discarded; prefill 1024 keyed sends untimed",
+  "env": {
+    "node": "v22.24.0",
+    "date": "2026-12-13T08:15:08.989Z"
+  },
+  "ops": 200,
+  "reps": 3,
+  "prefill": 1024,
+  "blockOrder": [
+    "old",
+    "new",
+    "new",
+    "old",
+    "old",
+    "new"
+  ],
+  "arms": {
+    "oldReplica": {
+      "usPerSend": {
+        "n": 3,
+        "p25": 1091.9,
+        "p50": 1116.5,
+        "p75": 1136.6,
+        "min": 1091.9,
+        "max": 1136.6
+      },
+      "putsPerSend": 2,
+      "rowJsonBytes": 142249,
+      "retainedHeapDeltaPerOpB": {
+        "n": 3,
+        "p25": 54.2,
+        "p50": 55.7,
+        "p75": 204.4,
+        "min": 54.2,
+        "max": 204.4
+      },
+      "reps": [
+        {
+          "usPerSend": 1116.5,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 204.4,
+          "gcEventsDuringLoop": 0,
+          "gcTotalDurationMs": 0,
+          "gcByKind": {}
+        },
+        {
+          "usPerSend": 1091.9,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 55.7,
+          "gcEventsDuringLoop": 0,
+          "gcTotalDurationMs": 0,
+          "gcByKind": {}
+        },
+        {
+          "usPerSend": 1136.6,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 54.2,
+          "gcEventsDuringLoop": 0,
+          "gcTotalDurationMs": 0,
+          "gcByKind": {}
+        }
+      ]
+    },
+    "current": {
+      "usPerSend": {
+        "n": 3,
+        "p25": 36.8,
+        "p50": 37.2,
+        "p75": 45.3,
+        "min": 36.8,
+        "max": 45.3
+      },
+      "putsPerSend": 2,
+      "rowJsonBytes": 142249,
+      "retainedHeapDeltaPerOpB": {
+        "n": 3,
+        "p25": 297.4,
+        "p50": 298.7,
+        "p75": 317,
+        "min": 297.4,
+        "max": 317
+      },
+      "reps": [
+        {
+          "usPerSend": 45.3,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 297.4,
+          "gcEventsDuringLoop": 0,
+          "gcTotalDurationMs": 0,
+          "gcByKind": {}
+        },
+        {
+          "usPerSend": 37.2,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 317,
+          "gcEventsDuringLoop": 0,
+          "gcTotalDurationMs": 0,
+          "gcByKind": {}
+        },
+        {
+          "usPerSend": 36.8,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 298.7,
+          "gcEventsDuringLoop": 0,
+          "gcTotalDurationMs": 0,
+          "gcByKind": {}
+        }
+      ]
+    }
+  },
+  "pairedOldMinusCurrent": {
+    "diffs": [
+      1071.2,
+      1054.7,
+      1099.8
+    ],
+    "medianDeltaUs": 1071.2,
+    "bootstrap95CI": [
+      1054.7,
+      1099.8
+    ],
+    "signsOldSlower": 3,
+    "signsOldFaster": 0
+  }
+}

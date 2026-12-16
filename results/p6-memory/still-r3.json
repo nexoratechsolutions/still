@@ -1,0 +1,119 @@
+{
+  "arm": "still",
+  "rig": "[LOCAL-NODE]",
+  "ops": 120000,
+  "okCount": 120000,
+  "wallMs": 154,
+  "retainedAfterGc": [
+    {
+      "afterOps": 15000,
+      "usedHeapSize": 5209880,
+      "heapUsed": 5228256
+    },
+    {
+      "afterOps": 30000,
+      "usedHeapSize": 5223216,
+      "heapUsed": 5223816
+    },
+    {
+      "afterOps": 45000,
+      "usedHeapSize": 5220136,
+      "heapUsed": 5238232
+    },
+    {
+      "afterOps": 60000,
+      "usedHeapSize": 5231640,
+      "heapUsed": 5232224
+    },
+    {
+      "afterOps": 75000,
+      "usedHeapSize": 5223480,
+      "heapUsed": 5241576
+    },
+    {
+      "afterOps": 90000,
+      "usedHeapSize": 5232560,
+      "heapUsed": 5250656
+    },
+    {
+      "afterOps": 105000,
+      "usedHeapSize": 5244112,
+      "heapUsed": 5244696
+    },
+    {
+      "afterOps": 120000,
+      "usedHeapSize": 5235952,
+      "heapUsed": 5254048
+    }
+  ],
+  "peakHeapUsedSampled": 8819480,
+  "gc": {
+    "eventCount": 32,
+    "totalDurationMs": 34.5,
+    "byKind": {
+      "1": {
+        "count": 16,
+        "durationMs": 5.579946041107178
+      },
+      "4": {
+        "count": 16,
+        "durationMs": 28.8955619931221
+      }
+    }
+  },
+  "allocationSampling": {
+    "totalSampledBytes": 109712,
+    "profileNodesWalked": 61,
+    "topFunctions": [
+      {
+        "fn": "set",
+        "sampledBytes": 16488
+      },
+      {
+        "fn": "post",
+        "sampledBytes": 14536
+      },
+      {
+        "fn": "deprecated",
+        "sampledBytes": 10048
+      },
+      {
+        "fn": "memoryUsage",
+        "sampledBytes": 9960
+      },
+      {
+        "fn": "Writable",
+        "sampledBytes": 8936
+      },
+      {
+        "fn": "(anonymous)",
+        "sampledBytes": 6272
+      },
+      {
+        "fn": "PerformanceEntry",
+        "sampledBytes": 5056
+      },
+      {
+        "fn": "main",
+        "sampledBytes": 4368
+      },
+      {
+        "fn": "consumeRequest",
+        "sampledBytes": 4128
+      },
+      {
+        "fn": "setPrototypeOf",
+        "sampledBytes": 4112
+      },
+      {
+        "fn": "observerCallback",
+        "sampledBytes": 2352
+      },
+      {
+        "fn": "createWarningObject",
+        "sampledBytes": 2336
+      }
+    ]
+  },
+  "finalUsedHeapSize": 5424624
+}

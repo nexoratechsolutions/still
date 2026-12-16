@@ -1,0 +1,174 @@
+{
+  "rig": "[LOCAL-NODE] by-reference counting store; ABBA blocks old-replica vs current; warmup 20 sends/arm/block discarded; prefill 1024 keyed sends untimed",
+  "env": {
+    "node": "v22.24.0",
+    "date": "2026-12-13T07:05:31.897Z"
+  },
+  "ops": 200,
+  "reps": 7,
+  "prefill": 1024,
+  "blockOrder": [
+    "old",
+    "new",
+    "new",
+    "old",
+    "old",
+    "new",
+    "new",
+    "old",
+    "old",
+    "new",
+    "new",
+    "old",
+    "old",
+    "new"
+  ],
+  "arms": {
+    "oldReplica": {
+      "usPerSend": {
+        "n": 7,
+        "p25": 1133.9,
+        "p50": 1142.7,
+        "p75": 1146.5,
+        "min": 1121.2,
+        "max": 1169.7
+      },
+      "putsPerSend": 2,
+      "rowJsonBytes": 142249,
+      "retainedHeapDeltaPerOpB": {
+        "n": 7,
+        "p25": -97.5,
+        "p50": 53,
+        "p75": 54.3,
+        "min": -98,
+        "max": 175.2
+      },
+      "reps": [
+        {
+          "usPerSend": 1146,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 175.2
+        },
+        {
+          "usPerSend": 1121.2,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 54.3
+        },
+        {
+          "usPerSend": 1133.9,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 54.2
+        },
+        {
+          "usPerSend": 1142.7,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": -98
+        },
+        {
+          "usPerSend": 1140.1,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 53
+        },
+        {
+          "usPerSend": 1169.7,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": -97.5
+        },
+        {
+          "usPerSend": 1146.5,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 52.7
+        }
+      ]
+    },
+    "current": {
+      "usPerSend": {
+        "n": 7,
+        "p25": 1130.3,
+        "p50": 1138,
+        "p75": 1153.6,
+        "min": 1111,
+        "max": 1160.6
+      },
+      "putsPerSend": 2,
+      "rowJsonBytes": 142249,
+      "retainedHeapDeltaPerOpB": {
+        "n": 7,
+        "p25": 52.8,
+        "p50": 53,
+        "p75": 53.2,
+        "min": -41,
+        "max": 138.3
+      },
+      "reps": [
+        {
+          "usPerSend": 1130.3,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 52.9
+        },
+        {
+          "usPerSend": 1111,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 138.3
+        },
+        {
+          "usPerSend": 1160.6,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": -41
+        },
+        {
+          "usPerSend": 1153.6,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 53
+        },
+        {
+          "usPerSend": 1133.3,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 53
+        },
+        {
+          "usPerSend": 1138,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 53.2
+        },
+        {
+          "usPerSend": 1142.3,
+          "putsPerSend": 2,
+          "rowJsonBytes": 142249,
+          "retainedHeapDeltaPerOpB": 52.8
+        }
+      ]
+    }
+  },
+  "pairedOldMinusCurrent": {
+    "diffs": [
+      15.700000000000045,
+      10.200000000000045,
+      -26.699999999999818,
+      -10.899999999999864,
+      6.7999999999999545,
+      31.700000000000045,
+      4.2000000000000455
+    ],
+    "medianDeltaUs": 6.7999999999999545,
+    "bootstrap95CI": [
+      -10.899999999999864,
+      15.700000000000045
+    ],
+    "signsOldSlower": 5,
+    "signsOldFaster": 2
+  }
+}

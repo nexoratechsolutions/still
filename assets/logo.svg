@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img">
+<title>Still: expectations and budgets for Cloudflare Workers</title>
+<rect x="1" y="1" width="1198" height="318" rx="16" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+<text x="64" y="71" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#0F766E" text-anchor="start" letter-spacing="2.2">CLOUDFLARE WORKERS  ·  DURABLE OBJECTS</text>
+<text x="64" y="175" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="800" fill="#0B1220" text-anchor="start" letter-spacing="-2.5">Still</text>
+<text x="222" y="175" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="800" fill="#0F766E" text-anchor="start">.</text>
+<rect x="66" y="191" width="148" height="4" rx="2" fill="#0F766E"/>
+<text x="64" y="237" font-family="Arial, Helvetica, sans-serif" font-size="20.5" font-weight="400" fill="#334155" text-anchor="start">Expectations and budgets for Cloudflare Workers</text>
+<text x="64" y="269" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="400" fill="#94A3B8" text-anchor="start">A small framework built on Durable Objects</text>
+<rect x="620" y="56" width="520" height="240" rx="12" fill="#0B1220" opacity="0.035"/>
+<rect x="616" y="48" width="520" height="240" rx="12" fill="#FCFDFD" stroke="#E3E7EA" stroke-width="1.5"/>
+<rect x="616" y="48" width="520" height="36" rx="12" fill="#F5F8F9"/>
+<rect x="616" y="72" width="520" height="12" fill="#F5F8F9"/>
+<path d="M616.75 84 h518.5" stroke="#E3E7EA" stroke-width="1.5"/>
+<circle cx="638" cy="66" r="4.5" fill="#E1E6E9"/>
+<circle cx="652" cy="66" r="4.5" fill="#E1E6E9"/>
+<circle cx="666" cy="66" r="4.5" fill="#E1E6E9"/>
+<text x="690" y="71" font-family="Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#64748B" text-anchor="start">home.still</text>
+<rect x="1008" y="57" width="110" height="19" rx="9.5" fill="#CCFBF1"/>
+<text x="1063" y="70.5" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#115E59" text-anchor="middle" letter-spacing="0.3">passes still check</text>
+<rect x="628" y="216" width="496" height="45" rx="6" fill="#0F766E" opacity="0.055"/>
+<text x="640" y="108" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">actor</text>
+<text x="670" y="108" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> Home {</text>
+<text x="640" y="128.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">  budget</text>
+<text x="681" y="128.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> cpu </text>
+<text x="702" y="128.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#B45309">8ms</text>
+<text x="727" y="128.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220">, requests </text>
+<text x="786" y="128.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#B45309">1500/day</text>
+<text x="841" y="128.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220">;</text>
+<text x="640" y="149" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">  state</text>
+<text x="669" y="149" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> lastSeen: </text>
+<text x="724" y="149" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0E7490">Time</text>
+<text x="753" y="149" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> = </text>
+<text x="761" y="149" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#B45309">0</text>
+<text x="768" y="149" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220">;</text>
+<text x="640" y="190" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">  on</text>
+<text x="654" y="190" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> ping </text>
+<text x="679" y="190" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#8A97A6">-></text>
+<text x="691" y="190" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> state.lastSeen = </text>
+<text x="789" y="190" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0E7490">now();</text>
+<text x="640" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">  expect</text>
+<text x="680" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> ping </text>
+<text x="705" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">every</text>
+<text x="738" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> </text>
+<text x="-999999262" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#B45309">1m</text>
+<text x="-999999245" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> else </text>
+<text x="-999999220" y="231" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">alert</text>
+<text x="640" y="251.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220">    </text>
+<text x="-999999360" y="251.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0F766E">after</text>
+<text x="-999999333" y="251.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> </text>
+<text x="-1999999333" y="251.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#B45309">10m</text>
+<text x="-1999999308" y="251.5" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220"> escalate [owner];</text>
+<text x="640" y="272" font-family="Menlo, Consolas, monospace" font-size="13.5" fill="#0B1220">}</text>
+</svg>

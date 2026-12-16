@@ -1,0 +1,119 @@
+{
+  "arm": "still",
+  "rig": "[LOCAL-NODE]",
+  "ops": 120000,
+  "okCount": 120000,
+  "wallMs": 147,
+  "retainedAfterGc": [
+    {
+      "afterOps": 15000,
+      "usedHeapSize": 5213224,
+      "heapUsed": 5231600
+    },
+    {
+      "afterOps": 30000,
+      "usedHeapSize": 5226560,
+      "heapUsed": 5227160
+    },
+    {
+      "afterOps": 45000,
+      "usedHeapSize": 5223480,
+      "heapUsed": 5241576
+    },
+    {
+      "afterOps": 60000,
+      "usedHeapSize": 5234984,
+      "heapUsed": 5235568
+    },
+    {
+      "afterOps": 75000,
+      "usedHeapSize": 5226824,
+      "heapUsed": 5244920
+    },
+    {
+      "afterOps": 90000,
+      "usedHeapSize": 5235904,
+      "heapUsed": 5254000
+    },
+    {
+      "afterOps": 105000,
+      "usedHeapSize": 5247456,
+      "heapUsed": 5248040
+    },
+    {
+      "afterOps": 120000,
+      "usedHeapSize": 5239296,
+      "heapUsed": 5257392
+    }
+  ],
+  "peakHeapUsedSampled": 8823184,
+  "gc": {
+    "eventCount": 32,
+    "totalDurationMs": 34.4,
+    "byKind": {
+      "1": {
+        "count": 16,
+        "durationMs": 4.786583065986633
+      },
+      "4": {
+        "count": 16,
+        "durationMs": 29.602513998746872
+      }
+    }
+  },
+  "allocationSampling": {
+    "totalSampledBytes": 120720,
+    "profileNodesWalked": 59,
+    "topFunctions": [
+      {
+        "fn": "post",
+        "sampledBytes": 19072
+      },
+      {
+        "fn": "set",
+        "sampledBytes": 14416
+      },
+      {
+        "fn": "PerformanceEntry",
+        "sampledBytes": 13936
+      },
+      {
+        "fn": "budgetCount",
+        "sampledBytes": 10336
+      },
+      {
+        "fn": "main",
+        "sampledBytes": 6936
+      },
+      {
+        "fn": "Writable",
+        "sampledBytes": 4800
+      },
+      {
+        "fn": "createWritableStdioStream",
+        "sampledBytes": 4272
+      },
+      {
+        "fn": "setState",
+        "sampledBytes": 4160
+      },
+      {
+        "fn": "setPrototypeOf",
+        "sampledBytes": 4112
+      },
+      {
+        "fn": "memoryUsage",
+        "sampledBytes": 3456
+      },
+      {
+        "fn": "writeOut",
+        "sampledBytes": 3376
+      },
+      {
+        "fn": "(anonymous)",
+        "sampledBytes": 2752
+      }
+    ]
+  },
+  "finalUsedHeapSize": 5414400
+}

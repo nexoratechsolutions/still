@@ -1,0 +1,344 @@
+{
+  "env": {
+    "rig": "LOCAL-NODE",
+    "gitHead": "4b91856c07f11b68a53da2694c2282fb7af5b5e0",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "date": "2026-12-13T06:17:14.347Z",
+    "percentileEstimator": "nearest-rank sorted[min(n-1, ceil(p*n)-1)] (pinned Phase 4 E0)"
+  },
+  "mode": "node-cpu",
+  "ops": 20000,
+  "reps": 7,
+  "warmupDiscardedPerArm": 2000,
+  "blockOrder": [
+    "still",
+    "twin",
+    "twin",
+    "still",
+    "still",
+    "twin",
+    "twin",
+    "still",
+    "still",
+    "twin",
+    "twin",
+    "still",
+    "still",
+    "twin"
+  ],
+  "schedule": "+1ms/ping with UTC-day jump every 1400 pings (identical both arms); budgets non-binding by construction, handler+storage path exercised",
+  "arms": {
+    "still-per-shape": {
+      "usPerOp": {
+        "label": "still-per-shape",
+        "n": 7,
+        "p25": 3.243,
+        "p50": 3.339,
+        "p75": 3.385,
+        "p95": 3.817,
+        "p99": 3.817,
+        "min": 3.238,
+        "max": 3.817,
+        "mean": 3.38
+      },
+      "retainedHeapDeltaPerOpB": {
+        "label": "",
+        "n": 7,
+        "p25": 44.3,
+        "p50": 103.4,
+        "p75": 105,
+        "p95": 260.1,
+        "p99": 260.1,
+        "min": -307.4,
+        "max": 260.1,
+        "mean": 56.2286
+      },
+      "opsPerEvent": {
+        "gets": 0,
+        "puts": 1,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "serializedBytesPerEvent": {
+        "putJson": 245.4,
+        "getJson": 0
+      },
+      "reps": [
+        {
+          "usPerOp": 3.817,
+          "retainedHeapDeltaPerOpB": 83.3,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.385,
+          "retainedHeapDeltaPerOpB": 260.1,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.5,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.339,
+          "retainedHeapDeltaPerOpB": 44.3,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.351,
+          "retainedHeapDeltaPerOpB": 105,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.287,
+          "retainedHeapDeltaPerOpB": 104.9,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.238,
+          "retainedHeapDeltaPerOpB": 103.4,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.243,
+          "retainedHeapDeltaPerOpB": -307.4,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 245.4,
+            "getJson": 0
+          }
+        }
+      ]
+    },
+    "twin-js": {
+      "usPerOp": {
+        "label": "twin-js",
+        "n": 7,
+        "p25": 2.989,
+        "p50": 2.997,
+        "p75": 3.113,
+        "p95": 3.18,
+        "p99": 3.18,
+        "min": 2.985,
+        "max": 3.18,
+        "mean": 3.041
+      },
+      "retainedHeapDeltaPerOpB": {
+        "label": "",
+        "n": 7,
+        "p25": -334,
+        "p50": 18.4,
+        "p75": 20.1,
+        "p95": 21.6,
+        "p99": 21.6,
+        "min": -393.9,
+        "max": 21.6,
+        "mean": -89.9
+      },
+      "opsPerEvent": {
+        "gets": 0,
+        "puts": 1,
+        "deletes": 0,
+        "lists": 0,
+        "listRows": 0
+      },
+      "serializedBytesPerEvent": {
+        "putJson": 226.4,
+        "getJson": 0
+      },
+      "reps": [
+        {
+          "usPerOp": 3.18,
+          "retainedHeapDeltaPerOpB": -334,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.113,
+          "retainedHeapDeltaPerOpB": 18.4,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.5,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 2.997,
+          "retainedHeapDeltaPerOpB": 18.4,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 3.032,
+          "retainedHeapDeltaPerOpB": -393.9,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 2.985,
+          "retainedHeapDeltaPerOpB": 20.1,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 2.991,
+          "retainedHeapDeltaPerOpB": 21.6,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.4,
+            "getJson": 0
+          }
+        },
+        {
+          "usPerOp": 2.989,
+          "retainedHeapDeltaPerOpB": 20.1,
+          "opsPerEvent": {
+            "gets": 0,
+            "puts": 1,
+            "deletes": 0,
+            "lists": 0,
+            "listRows": 0
+          },
+          "serializedBytesPerEvent": {
+            "putJson": 226.4,
+            "getJson": 0
+          }
+        }
+      ]
+    }
+  },
+  "paired": {
+    "pairUnit": "rep/round index (still-per-shape - twin-js)",
+    "diffs": [
+      0.637,
+      0.2719999999999998,
+      0.3420000000000001,
+      0.31899999999999995,
+      0.30200000000000005,
+      0.2469999999999999,
+      0.254
+    ],
+    "medianDelta": 0.30200000000000005,
+    "bootstrap95CI": [
+      0.254,
+      0.3420000000000001
+    ],
+    "signs": {
+      "aFaster": 0,
+      "bFaster": 7,
+      "ties": 0
+    }
+  }
+}

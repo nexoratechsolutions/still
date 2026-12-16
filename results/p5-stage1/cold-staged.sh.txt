@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -u
+cd /home/ubuntu/still
+rm -rf p5check && mkdir -p p5check
+node dist/src/cli.js build /tmp/spec-home.still -o p5check/still --specialize --specialize-shape >/dev/null 2>&1
+t() { curl -s -o /dev/null -w "%{time_total}" -m 15 "$@"; }
+boot() {
+  local dir="$1" port="$2"
+  (cd "$dir" && npx wrangler dev --local --port "$port" --ip 127.0.0.1 >/tmp/p5-cold-$port.log 2>&1 & echo $! > /tmp/p5-cold-$port.pid)
+  for i in $(seq 1 60); do grep -q "Ready on" /tmp/p5-cold-$port.log 2>/dev/null && break; sleep 0.5; done
+}
+stop() { kill $(cat /tmp/p5-cold-$1.pid) 2>/dev/null; pkill -f "port $1" 2>/dev/null; sleep 2; }
+for i in 1 2 3; do
+  boot p5check/still 8971; echo "still boot$i root=$(t http://127.0.0.1:8971/) firstPing=$(t -X POST http://127.0.0.1:8971/home/cold$i/event/ping) warmPing=$(t -X POST http://127.0.0.1:8971/home/cold$i/event/ping)"; stop 8971
+  boot bench-equivalent-home 8972; echo "twin  boot$i root=$(t http://127.0.0.1:8972/) firstPing=$(t -X POST http://127.0.0.1:8972/home/cold$i/event/ping) warmPing=$(t -X POST http://127.0.0.1:8972/home/cold$i/event/ping)"; stop 8972
+done
+rm -rf p5check

@@ -1,0 +1,38 @@
+{
+  "Silence watch actor": {
+    "prefix": "silence",
+    "body": [
+      "actor ${1:Home} {",
+      "  budget cpu 8ms, requests ${2:1500}/day;",
+      "  state lastSeen: Time = 0;",
+      "  on ping -> state.lastSeen = now();",
+      "  expect ping every ${3:1m} else alert after ${4:10m} escalate [${5:owner}];",
+      "}"
+    ],
+    "description": "Actor watching a heartbeat for silence"
+  },
+  "Deadline + proof actor": {
+    "prefix": "deadline",
+    "body": [
+      "actor ${1:Invoice} {",
+      "  budget cpu 8ms, neurons 200, writes 60/day;",
+      "  state amount: Number = 0;",
+      "  state due: Time = 0;",
+      "  state paid: Bool = false;",
+      "  on email(e) -> parse-due;",
+      "  expect paid by due else remind [due-${2:3d}, due, due+${3:7d}] until proof(receipt matches amount);",
+      "}"
+    ],
+    "description": "Invoice expectation closed by matching receipt"
+  },
+  "Derived value": {
+    "prefix": "derived",
+    "body": ["derived ${1:total}: Number = ${2:price} * ${3:qty} + 1;"],
+    "description": "Memoized derived numeric value"
+  },
+  "Slice job": {
+    "prefix": "slice",
+    "body": ["on email(e) -> slice ${1:100} run ${2:processLine};"],
+    "description": "Time-sliced chunk processing under the CPU budget"
+  }
+}

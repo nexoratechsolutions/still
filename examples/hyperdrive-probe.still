@@ -1,0 +1,15 @@
+// Minimal live-Hyperdrive probe used by scripts/deploy-hyperdrive.sh.
+// The generated subclass gets a customAction("probe") override injected by
+// that script: it reads the Hyperdrive connection string and runs
+// `SELECT 1 AS v` through the pg driver, writing the row count into
+// `pgRows` (-1 = never ran, -2 = error, >=1 = origin answered through
+// the provisioned Hyperdrive config). Point the config at any
+// Cloudflare-reachable Postgres (SELECT 1 also works on MySQL origins
+// with the mysql scheme in the connection string).
+actor PgProbe {
+  budget cpu 8ms;
+  uses hyperdrive PG;
+  state pgRows: Number = -1;
+
+  on ping -> run probe;
+}

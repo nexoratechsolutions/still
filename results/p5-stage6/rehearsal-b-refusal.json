@@ -1,0 +1,44 @@
+{
+  "rig": "LOCAL-WORKERD",
+  "env": {
+    "date": "2026-12-13T15:19:25.629Z",
+    "stillHost": "127.0.0.1:9201",
+    "jsHost": "127.0.0.1:9202",
+    "route": "home/kitchen",
+    "phaseId": "repairtest",
+    "ledgerFile": "results/p5-stage6/ledger-rehearsal.json",
+    "budgetCap": 900
+  },
+  "preflight": {
+    "still": {
+      "rootStatus": 200,
+      "pingStatus": 200
+    },
+    "js": {
+      "rootStatus": 200,
+      "pingStatus": 200
+    }
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "refused": true,
+      "decisions": {
+        "still": {
+          "ok": false,
+          "alreadyConsumed": 1006,
+          "plannedMax": 1200,
+          "budgetCap": 900,
+          "headroom": -106
+        },
+        "js": {
+          "ok": false,
+          "alreadyConsumed": 1006,
+          "plannedMax": 1200,
+          "budgetCap": 900,
+          "headroom": -106
+        }
+      }
+    }
+  ]
+}

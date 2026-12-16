@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 172" width="1040" height="172" role="img">
+<title>Pipeline: source, check, emit, and one self-rearming alarm</title>
+<rect x="1" y="1" width="1038" height="170" rx="16" fill="#FFFFFF" stroke="#E3E7EA" stroke-width="1.5"/>
+<path d="M148 86 H892" stroke="#DDE3E7" stroke-width="1.5"/>
+<polygon points="269,82 276,86 269,90" fill="#C3CDD4"/>
+<polygon points="517,82 524,86 517,90" fill="#C3CDD4"/>
+<polygon points="765,82 772,86 765,90" fill="#C3CDD4"/>
+<text x="148" y="52" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.4">01 SOURCE</text>
+<circle cx="148" cy="86" r="6.5" fill="#FFFFFF" stroke="#C3CDD4" stroke-width="1.75"/>
+<text x="148" y="120" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#0B1220" text-anchor="middle">program.still</text>
+<text x="148" y="141" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle">expectations + budgets</text>
+<text x="396" y="52" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.4">02 CHECK</text>
+<circle cx="396" cy="86" r="6.5" fill="#FFFFFF" stroke="#C3CDD4" stroke-width="1.75"/>
+<text x="396" y="120" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#0B1220" text-anchor="middle">still build</text>
+<text x="396" y="141" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle">types, wiring, cost report</text>
+<text x="644" y="52" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="1.4">03 EMIT</text>
+<circle cx="644" cy="86" r="6.5" fill="#FFFFFF" stroke="#C3CDD4" stroke-width="1.75"/>
+<text x="644" y="120" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#0B1220" text-anchor="middle">Worker + DOs</text>
+<text x="644" y="141" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle">generated TypeScript</text>
+<text x="892" y="52" font-family="Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F766E" text-anchor="middle" letter-spacing="1.4">04 RUN</text>
+<circle cx="892" cy="86" r="6.5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.75"/>
+<circle cx="892" cy="86" r="2.6" fill="#0F766E"/>
+<text x="892" y="120" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" fill="#115E59" text-anchor="middle">one alarm</text>
+<text x="892" y="141" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="#64748B" text-anchor="middle">re-armed at each deadline</text>
+<text x="148" y="164" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#94A3B8" text-anchor="start">No polling loop, no cron sweep, and nothing billed while an actor hibernates.</text>
+</svg>

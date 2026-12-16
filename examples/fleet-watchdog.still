@@ -1,0 +1,38 @@
+// Fleet watchdog — expectations + aggregates + durable effects in one app.
+//
+// - Silence watches are alarms at exact deadlines (no polling): a sensor
+//   silent >3m is "suspect", >10m alerts. Area quorum (below) could +should
+//   distinguish fleet outage from one dead sensor.
+// - avgTemp is a cross-actor aggregate maintained incrementally by the
+//   generated companion: GET /aggregate/sensor/state answers fleet mean
+//   in one companion read, not 50 instance fan-outs.
+// - Alert sends from hooks are durable: intent journaled before send,
+//   replayed identically after crashes, deduped by the Alerter consumer —
+//   hook code: await this.bindings.queue("ALERTS").send({...}, {key}).
+// - Probe the economics before deploying:
+//     node dist/src/cli.js cert examples/fleet-watchdog.still --instances '{"Sensor":50}'
+//   prints worst-case alarms/invocations/rows per day vs plan limits.
+//   (At 50 instances these budgets exceed the free plan at bound —
+//   tighten budgets/instances until the certificate fits, or plan Paid.)
+
+actor Sensor {
+  budget cpu 8ms, writes 3000/day, requests 2000/day;
+  uses queue ALERTS;
+  state tempC: Number = 200;
+  state lastSeen: Time = 0;
+
+  on reading -> state.tempC = tempC + 1;
+  on ping -> state.lastSeen = now(); run enqueue;
+
+  expect ping every 1m else suspect after 3m alert after 10m escalate [owner];
+
+  aggregate avgTemp: Number = mean(state.tempC) over area;
+}
+
+actor Alerter {
+  budget cpu 8ms, requests 10000/day, writes 10000/day;
+  uses queue ALERTS;
+  state alerts: Number = 0;
+
+  on queue(ALERTS) -> state.alerts = alerts + 1;
+}

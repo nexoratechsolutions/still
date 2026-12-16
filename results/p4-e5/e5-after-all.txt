@@ -1,0 +1,64 @@
+multi-min-shape esbuild=4717 | Total Upload: 4.88 KiB / gzip: 1.96 KiB
+  multi-min-shape class P: 1319B source
+    constructor: ~195B
+    _persist: ~30B
+    _notify: ~38B
+    handleStillEvent: ~656B
+    fetch: ~130B
+  multi-min-shape class Q: 1320B source
+    constructor: ~196B
+    _persist: ~30B
+    _notify: ~38B
+    handleStillEvent: ~656B
+    fetch: ~130B
+multi-min-spec esbuild=8135 | Total Upload: 8.25 KiB / gzip: 2.85 KiB
+  multi-min-spec class P: 3134B source
+    constructor: ~181B
+    _notify: ~38B
+    handleStillEvent: ~108B
+    _inner: ~1036B
+    fetch: ~239B
+  multi-min-spec class Q: 2997B source
+    constructor: ~181B
+    _notify: ~38B
+    handleStillEvent: ~108B
+    _inner: ~1036B
+    fetch: ~102B
+multi-home-shape esbuild=7352 | Total Upload: 7.52 KiB / gzip: 2.67 KiB
+  multi-home-shape class A: 2339B source
+    constructor: ~348B
+    _persist: ~30B
+    _notify: ~38B
+    _dayRoll: ~46B
+    _nextAlarm: ~64B
+    _syncAlarm: ~48B
+    handleStillEvent: ~1146B
+    fetch: ~144B
+    alarm(): ~83B
+  multi-home-shape class B: 2334B source
+    constructor: ~348B
+    _persist: ~30B
+    _notify: ~38B
+    _dayRoll: ~46B
+    _nextAlarm: ~63B
+    _syncAlarm: ~48B
+    handleStillEvent: ~1144B
+    fetch: ~144B
+    alarm(): ~81B
+multi-home-spec esbuild=14862 | Total Upload: 14.90 KiB / gzip: 4.17 KiB
+  multi-home-spec class A: 6943B source
+    constructor: ~325B
+    _notify: ~38B
+    _syncAlarm: ~48B
+    handleStillEvent: ~108B
+    _inner: ~1580B
+    fetch: ~465B
+    alarm(): ~51B
+  multi-home-spec class B: 6580B source
+    constructor: ~325B
+    _notify: ~38B
+    _syncAlarm: ~48B
+    handleStillEvent: ~108B
+    _inner: ~1580B
+    fetch: ~102B
+    alarm(): ~51B

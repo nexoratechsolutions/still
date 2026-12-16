@@ -1,0 +1,19 @@
+// DLQ proof actors (scripts/e2e-queue-dlq.sh injects a throwing hook
+// into Worker). Failed deliveries retry per-message, then land in
+// JOBS_DLQ where DlqWatcher counts them.
+
+actor Worker {
+  budget cpu 8ms;
+  uses queue JOBS dlq JOBS_DLQ;
+  state jobs: Number = 0;
+
+  on queue(JOBS) -> run boom;
+}
+
+actor DlqWatcher {
+  budget cpu 8ms;
+  uses queue JOBS_DLQ;
+  state dead: Number = 0;
+
+  on queue(JOBS_DLQ) -> state.dead = dead + 1;
+}

@@ -1,0 +1,119 @@
+{
+  "arm": "js",
+  "rig": "[LOCAL-NODE]",
+  "ops": 120000,
+  "okCount": 120000,
+  "wallMs": 219,
+  "retainedAfterGc": [
+    {
+      "afterOps": 15000,
+      "usedHeapSize": 5049312,
+      "heapUsed": 5067688
+    },
+    {
+      "afterOps": 30000,
+      "usedHeapSize": 5067240,
+      "heapUsed": 5067840
+    },
+    {
+      "afterOps": 45000,
+      "usedHeapSize": 5055688,
+      "heapUsed": 5073784
+    },
+    {
+      "afterOps": 60000,
+      "usedHeapSize": 5071640,
+      "heapUsed": 5072224
+    },
+    {
+      "afterOps": 75000,
+      "usedHeapSize": 5057744,
+      "heapUsed": 5075840
+    },
+    {
+      "afterOps": 90000,
+      "usedHeapSize": 5062568,
+      "heapUsed": 5080664
+    },
+    {
+      "afterOps": 105000,
+      "usedHeapSize": 5079032,
+      "heapUsed": 5079616
+    },
+    {
+      "afterOps": 120000,
+      "usedHeapSize": 5065072,
+      "heapUsed": 5083168
+    }
+  ],
+  "peakHeapUsedSampled": 7129808,
+  "gc": {
+    "eventCount": 81,
+    "totalDurationMs": 35.2,
+    "byKind": {
+      "1": {
+        "count": 65,
+        "durationMs": 10.55008915066719
+      },
+      "4": {
+        "count": 16,
+        "durationMs": 24.645200967788696
+      }
+    }
+  },
+  "allocationSampling": {
+    "totalSampledBytes": 137192,
+    "profileNodesWalked": 40,
+    "topFunctions": [
+      {
+        "fn": "(anonymous)",
+        "sampledBytes": 39216
+      },
+      {
+        "fn": "main",
+        "sampledBytes": 19112
+      },
+      {
+        "fn": "enqueue",
+        "sampledBytes": 13408
+      },
+      {
+        "fn": "post",
+        "sampledBytes": 9816
+      },
+      {
+        "fn": "set",
+        "sampledBytes": 7208
+      },
+      {
+        "fn": "Writable.write",
+        "sampledBytes": 6512
+      },
+      {
+        "fn": "(BYTECODE_COMPILER)",
+        "sampledBytes": 6432
+      },
+      {
+        "fn": "compileForInternalLoader",
+        "sampledBytes": 6376
+      },
+      {
+        "fn": "Writable",
+        "sampledBytes": 4248
+      },
+      {
+        "fn": "getHighWaterMark",
+        "sampledBytes": 4144
+      },
+      {
+        "fn": "writeOut",
+        "sampledBytes": 3376
+      },
+      {
+        "fn": "SyncWriteStream._write",
+        "sampledBytes": 2376
+      }
+    ]
+  },
+  "finalUsedHeapSize": 5240456
+}

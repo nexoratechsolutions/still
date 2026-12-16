@@ -1,0 +1,66 @@
+{
+  "scenarios": {
+    "deadline-reminders-30d": {
+      "cronPollingInvocations": 43200,
+      "stillAlarmInvocations": 3,
+      "penelopeProcessInvocations": "one pause + one external resume per wait (needs an external scheduler to resume it)"
+    },
+    "silence-watch-30d-ping-every-1m": {
+      "sourcePingEvents": 43200,
+      "cronPollingInvocations": 86400,
+      "stillCheckerInvocations": 43200,
+      "penelopeModelNote": "if modelled as wait_for per ping: 43200 process resumes x ~35ms Node boot ~= 1512s of pure boot overhead"
+    },
+    "hot-counter-writes-per-day": {
+      "naiveKvWrites": 10000,
+      "kvFreeLimitPerDay": 1000,
+      "stillBatchedSinkWrites": 24,
+      "batcherStats": {
+        "sets": 10008,
+        "flushes": 24,
+        "entriesFlushed": 24
+      }
+    }
+  },
+  "still": {
+    "pingEvent": {
+      "ops": 20000,
+      "medianMs": 6.76,
+      "usPerEvent": 0.34
+    },
+    "alarmNoop": {
+      "usPerCall": 0.26
+    },
+    "derived": {
+      "value": 21,
+      "computationsAfter3Reads": 1,
+      "cacheHits": 3,
+      "afterTick": 41
+    },
+    "slicer": {
+      "items": 200000,
+      "chunks": 40,
+      "totalMs": 1.54,
+      "maxChunkMs": 0.164
+    },
+    "cliCheck": {
+      "label": "still check sentinel.still (2 actors)",
+      "medianMs": 31.4,
+      "maxRssKb": 48092
+    }
+  },
+  "penelope": {
+    "cliCheck": {
+      "medianMs": 40.8,
+      "maxRssKb": 57308
+    },
+    "note": "Local Node process per invocation; snapshot is a local .penz file; resume requires an external trigger (CLI/cron/coordinator).",
+    "snapshotBytesTrivialExample": 329,
+    "distJsBytes": 203927
+  },
+  "sizes": {
+    "stillRuntimeJsBytes": 83026,
+    "stillCompilerJsBytes": 74800,
+    "generatedDemoTotalBytes": 114130
+  }
+}

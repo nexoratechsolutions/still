@@ -1,0 +1,17 @@
+[package]
+name = "still-bench-rust"
+version = "0.1.0"
+edition = "2021"
+authors = ["Still bench"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = { version = "0.9" }
+worker-macros = { version = "0.9" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

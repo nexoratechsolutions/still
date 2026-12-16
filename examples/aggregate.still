@@ -1,0 +1,17 @@
+// Cross-actor aggregates: every Climate instance maintains its own tempC;
+// the generated ClimateAggregateWatch companion maintains fleet-wide
+// aggregates incrementally (push deltas deduped by per-member seq), so
+//   GET /aggregate/climate/state
+// answers in one companion read instead of fanning out to every instance.
+// Exactness: lags only by in-flight pushes / crashed members' pending
+// values; response watermarks make lag inspectable. `every 5s` coalesces
+// pushes for peakTemp (bounded staleness by design).
+actor Climate {
+  budget cpu 8ms, writes 100000/day;
+  state tempC: Number = 200;
+
+  on reading -> state.tempC = tempC + 1;
+
+  aggregate avgTemp: Number = mean(state.tempC) over area;
+  aggregate peakTemp: Number = max(state.tempC) over area every 5s;
+}

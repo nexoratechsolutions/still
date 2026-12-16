@@ -1,0 +1,6 @@
+minimal-lite variant=do-lite.js esbuild=29369 | Total Upload: 29.25 KiB / gzip: 9.50 KiB
+sentinel-ai variant=do-ai.js esbuild=38940 | Total Upload: 39.11 KiB / gzip: 12.63 KiB
+calc-derived variant=do-lite.js esbuild=29708 | Total Upload: 29.59 KiB / gzip: 9.59 KiB
+aggregate variant=do-lite.js esbuild=31866 | Total Upload: 31.83 KiB / gzip: 10.22 KiB
+durable-fx-bindings variant=do-bindings.js esbuild=38984 | Total Upload: 51.47 KiB / gzip: 16.58 KiB
+bulk-slice variant=do-lite.js esbuild=32529 | Total Upload: 32.41 KiB / gzip: 10.41 KiB

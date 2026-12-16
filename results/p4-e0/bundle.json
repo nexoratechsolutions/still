@@ -1,0 +1,131 @@
+{
+  "env": {
+    "rig": "DET",
+    "gitHead": "4b91856c07f11b68a53da2694c2282fb7af5b5e0",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "date": "2026-12-13T06:17:10.095Z",
+    "percentileEstimator": "nearest-rank sorted[min(n-1, ceil(p*n)-1)] (pinned Phase 4 E0)"
+  },
+  "mode": "bundle",
+  "results": [
+    {
+      "label": "sentinel-full",
+      "dryRun1": {
+        "uploadKiB": 51.64,
+        "gzipKiB": 16.6
+      },
+      "dryRun2": {
+        "uploadKiB": 51.64,
+        "gzipKiB": 16.6
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 38980
+    },
+    {
+      "label": "minimal-full",
+      "dryRun1": {
+        "uploadKiB": 41.75,
+        "gzipKiB": 13.46
+      },
+      "dryRun2": {
+        "uploadKiB": 41.75,
+        "gzipKiB": 13.46
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 29407
+    },
+    {
+      "label": "specialized-minimal",
+      "dryRun1": {
+        "uploadKiB": 6.58,
+        "gzipKiB": 2.67
+      },
+      "dryRun2": {
+        "uploadKiB": 6.58,
+        "gzipKiB": 2.67
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 6488
+    },
+    {
+      "label": "shape-minimal",
+      "dryRun1": {
+        "uploadKiB": 3.93,
+        "gzipKiB": 1.77
+      },
+      "dryRun2": {
+        "uploadKiB": 3.93,
+        "gzipKiB": 1.77
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 3838
+    },
+    {
+      "label": "shape-home",
+      "dryRun1": {
+        "uploadKiB": 5.7,
+        "gzipKiB": 2.37
+      },
+      "dryRun2": {
+        "uploadKiB": 5.7,
+        "gzipKiB": 2.37
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 5639
+    },
+    {
+      "label": "twin-equivalent-home",
+      "dryRun1": {
+        "uploadKiB": 6.15,
+        "gzipKiB": 2.58
+      },
+      "dryRun2": {
+        "uploadKiB": 6.15,
+        "gzipKiB": 2.58
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 6054
+    },
+    {
+      "label": "bench-default (NON-equivalent reference)",
+      "dryRun1": {
+        "uploadKiB": 1.71,
+        "gzipKiB": 0.66
+      },
+      "dryRun2": {
+        "uploadKiB": 1.71,
+        "gzipKiB": 0.66
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 1061
+    },
+    {
+      "label": "bench-fleet-ts",
+      "dryRun1": {
+        "uploadKiB": 6.56,
+        "gzipKiB": 1.9
+      },
+      "dryRun2": {
+        "uploadKiB": 6.56,
+        "gzipKiB": 1.9
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 4230
+    },
+    {
+      "label": "bench-counting",
+      "dryRun1": {
+        "uploadKiB": 2.54,
+        "gzipKiB": 1.39
+      },
+      "dryRun2": {
+        "uploadKiB": 2.54,
+        "gzipKiB": 1.39
+      },
+      "deterministicIdentical": true,
+      "esbuildAloneBytes": 2396
+    }
+  ]
+}

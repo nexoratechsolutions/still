@@ -1,0 +1,365 @@
+{
+  "env": {
+    "node": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "quick": true
+  },
+  "benches": {
+    "a_pingHandleEvent": {
+      "iterationsPerRun": 12500,
+      "runs": 5,
+      "medianMsPerRun": 4.66,
+      "runMs": [
+        11.613,
+        4.699,
+        4.607,
+        4.66,
+        4.189
+      ],
+      "opsPerSec": 2682682,
+      "usPerOp": 0.373
+    },
+    "b1_pingPlusInvalidationOnly": {
+      "iterationsPerRun": 5000,
+      "runs": 5,
+      "medianMsPerRun": 2.205,
+      "runMs": [
+        9.066,
+        3.669,
+        2.205,
+        2.162,
+        2.165
+      ],
+      "opsPerSec": 2268020,
+      "usPerOp": 0.441,
+      "derivedComputationsPerEvent": 0,
+      "derivedCacheHitsPerEvent": 0
+    },
+    "b2_pingPlusGetStateRecompute15": {
+      "iterationsPerRun": 5000,
+      "runs": 5,
+      "medianMsPerRun": 41.691,
+      "runMs": [
+        44.603,
+        41.691,
+        40.697,
+        50.283,
+        39.542
+      ],
+      "opsPerSec": 119930,
+      "usPerOp": 8.338,
+      "derivedComputationsPerOp": 15,
+      "derivedCacheHitsPerOp": 14
+    },
+    "c_parseDueEmailHandleEvent": {
+      "iterationsPerRun": 5000,
+      "runs": 5,
+      "medianMsPerRun": 4.992,
+      "runMs": [
+        10.903,
+        6.291,
+        4.992,
+        4.964,
+        4.908
+      ],
+      "opsPerSec": 1001690,
+      "usPerOp": 0.998
+    },
+    "c_parseDueTextDirect": {
+      "emailChars": 336,
+      "iterationsPerRun": 5000,
+      "runs": 5,
+      "medianMsPerRun": 2.931,
+      "runMs": [
+        3.191,
+        2.896,
+        2.935,
+        2.931,
+        2.919
+      ],
+      "opsPerSec": 1705851,
+      "usPerOp": 0.586
+    },
+    "d_slice10kLinesFullRun": {
+      "iterationsPerRun": 3,
+      "runs": 5,
+      "medianMsPerRun": 2.52,
+      "runMs": [
+        3.976,
+        3.872,
+        2.52,
+        2.368,
+        2.398
+      ],
+      "opsPerSec": 1191,
+      "usPerOp": 839.933,
+      "itemsPerOp": 10000,
+      "usPerLine": 0.084,
+      "invocationsPerRun": 29
+    },
+    "e_phiFeedPlusAlarmCycle": {
+      "iterationsPerRun": 250,
+      "runs": 5,
+      "medianMsPerRun": 15.812,
+      "runMs": [
+        23.514,
+        15.812,
+        15.761,
+        17.198,
+        14.944
+      ],
+      "opsPerSec": 15811,
+      "usPerOp": 63.246,
+      "feedsPerOp": 60,
+      "alarmsPerOp": 1,
+      "usPerFeedApprox": 1.037
+    },
+    "e2_phiThresholdPairCurrent": {
+      "iterationsPerRun": 12500,
+      "runs": 5,
+      "medianMsPerRun": 9.288,
+      "runMs": [
+        10.506,
+        9.288,
+        9.13,
+        9.334,
+        9.087
+      ],
+      "opsPerSec": 1345782,
+      "usPerOp": 0.743,
+      "context": "same process after (e) bench; intervals length 20"
+    },
+    "e3_phiThresholdPairPrototypeHoistedShared": {
+      "iterationsPerRun": 12500,
+      "runs": 5,
+      "medianMsPerRun": 4.708,
+      "runMs": [
+        6.878,
+        4.708,
+        4.57,
+        4.693,
+        4.83
+      ],
+      "opsPerSec": 2654958,
+      "usPerOp": 0.377,
+      "context": "same process after (e) bench; intervals length 20"
+    }
+  },
+  "storeOps": {
+    "ping": {
+      "events": 1000,
+      "getsPerEvent": 0,
+      "setsPerEvent": 2,
+      "deletesPerEvent": 0,
+      "listsPerEvent": 0,
+      "setBytesTotal": 133000,
+      "setBytesPerEvent": 133,
+      "setsByPrefix": {
+        "exp:": 1000,
+        "state:": 1000
+      },
+      "setBytesByPrefix": {
+        "exp:": 120000,
+        "state:": 13000
+      }
+    },
+    "derivedPingPlusGetState": {
+      "events": 1000,
+      "getsPerEvent": 0,
+      "setsPerEvent": 1,
+      "deletesPerEvent": 0,
+      "listsPerEvent": 0,
+      "setBytesTotal": 2896,
+      "setBytesPerEvent": 3,
+      "setsByPrefix": {
+        "state:": 1000
+      },
+      "setBytesByPrefix": {
+        "state:": 2896
+      }
+    },
+    "parseDueEmail": {
+      "events": 1000,
+      "getsPerEvent": 0,
+      "setsPerEvent": 1.001,
+      "deletesPerEvent": 0,
+      "listsPerEvent": 0,
+      "setBytesTotal": 4016,
+      "setBytesPerEvent": 4,
+      "setsByPrefix": {
+        "state:": 1001
+      },
+      "setBytesByPrefix": {
+        "state:": 4016
+      }
+    },
+    "phiCycle": {
+      "events": 100,
+      "getsPerEvent": 0,
+      "setsPerEvent": 120,
+      "deletesPerEvent": 0,
+      "listsPerEvent": 0,
+      "setBytesTotal": 1902556,
+      "setBytesPerEvent": 19026,
+      "setsByPrefix": {
+        "exp:": 6000,
+        "state:": 6000
+      },
+      "setBytesByPrefix": {
+        "exp:": 1824556,
+        "state:": 78000
+      }
+    },
+    "slice10kFullRun": {
+      "events": 1,
+      "getsPerEvent": 3,
+      "setsPerEvent": 633,
+      "deletesPerEvent": 0,
+      "listsPerEvent": 0,
+      "setBytesTotal": 165420,
+      "setBytesPerEvent": 165420,
+      "setsByPrefix": {
+        "slicepayload:": 1,
+        "slice:": 630,
+        "meta:": 1,
+        "notif:": 1
+      },
+      "setBytesByPrefix": {
+        "slicepayload:": 118891,
+        "slice:": 46434,
+        "meta:": 1,
+        "notif:": 94
+      },
+      "invocations": 29,
+      "sliceProcessingInvocations": 29,
+      "itemsProcessed": 10000,
+      "lines": 10000,
+      "sliceSets": 630,
+      "sliceSetBytes": 46434,
+      "perInvocationSliceSets": 21.72
+    }
+  },
+  "allocations": {
+    "sliceStateJsonBytesFull": 118935,
+    "sliceStateJsonBytesCursorOnlyHypothetical": 51,
+    "sliceCheckpointRatioFullVsCursor": 2332.1,
+    "notificationsAtCap": {
+      "count": 1000,
+      "jsonBytes1000": 103894,
+      "jsonBytesDefault100": 10293,
+      "list1000": {
+        "iterationsPerRun": 500,
+        "runs": 5,
+        "medianMsPerRun": 41.168,
+        "runMs": [
+          41.481,
+          41.316,
+          40.916,
+          41.124,
+          41.168
+        ],
+        "opsPerSec": 12145,
+        "usPerOp": 82.336
+      },
+      "listDefault100": {
+        "iterationsPerRun": 500,
+        "runs": 5,
+        "medianMsPerRun": 33.431,
+        "runMs": [
+          36.983,
+          33.431,
+          33.349,
+          33.385,
+          38.007
+        ],
+        "opsPerSec": 14956,
+        "usPerOp": 66.861
+      },
+      "memoryStoreList1000": {
+        "iterationsPerRun": 500,
+        "runs": 5,
+        "medianMsPerRun": 33.636,
+        "runMs": [
+          36.503,
+          33.546,
+          33.636,
+          33.816,
+          33.481
+        ],
+        "opsPerSec": 14865,
+        "usPerOp": 67.273
+      }
+    },
+    "blobStoreListNotifLimit100": {
+      "returnedToCaller": 100,
+      "kvListCalls": 1,
+      "kvEntriesFetched": 100,
+      "note": "BlobKvStore.list drops opts.limit when calling kv.list (blobstore.ts list()); limit applied after merge+sort"
+    },
+    "getStateDerived15CacheHit": {
+      "iterationsPerRun": 12500,
+      "runs": 5,
+      "medianMsPerRun": 5.365,
+      "runMs": [
+        6.155,
+        5.478,
+        5.365,
+        5.215,
+        5.234
+      ],
+      "opsPerSec": 2329752,
+      "usPerOp": 0.429,
+      "derivedComputationsPerCall": 0
+    },
+    "blobFlushPingOp": {
+      "iterationsPerRun": 5000,
+      "runs": 5,
+      "medianMsPerRun": 3.698,
+      "runMs": [
+        9.752,
+        6.371,
+        3.698,
+        2.826,
+        3.104
+      ],
+      "opsPerSec": 1351960,
+      "usPerOp": 0.74,
+      "blobJsonBytes": 2,
+      "blobKeyCount": 0,
+      "kvPutsAfterInitPerOpApprox": 1,
+      "note": "op = handleEvent(ping) + BlobKvStore.flush() (do-base.ts per-request pattern); fake KV stores references, JSON bytes measured separately"
+    },
+    "blobFlushAgedSynthetic": {
+      "iterationsPerRun": 1250,
+      "runs": 5,
+      "medianMsPerRun": 0.796,
+      "runMs": [
+        0.81,
+        0.796,
+        0.839,
+        0.788,
+        0.786
+      ],
+      "opsPerSec": 1570216,
+      "usPerOp": 0.637,
+      "agedBlobEntryCount": 430,
+      "agedBlobJsonBytes": 16869,
+      "note": "synthetic aged blob (180d budget day-keys + 50 states + 20 exps), set+flush per op on BlobKvStore directly"
+    }
+  },
+  "checks": {
+    "pingLastSeenAdvanced": true,
+    "derived15_monotonic": true,
+    "emailParsed": {
+      "amount": 1234.56,
+      "paid": true,
+      "dueSet": true
+    },
+    "sliceProcessedAllLines": true,
+    "slicePayloadChars": 98889,
+    "phiAlertsPerCycle": 2,
+    "phiPrototypeMaxAbsDiffMs": 0
+  },
+  "sink": 47964781536136.19
+}

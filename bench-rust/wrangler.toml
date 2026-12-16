@@ -1,0 +1,13 @@
+name = "still-bench-rust"
+main = "build/index.js"
+compatibility_date = "2025-01-01"
+
+[durable_objects]
+bindings = [{ name = "PING_HOME", class_name = "PingHome" }]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["PingHome"]
+
+[build]
+command = "cargo install -q \"worker-build@^0.9\" && worker-build --release"

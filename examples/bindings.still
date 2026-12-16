@@ -1,0 +1,14 @@
+// Platform bindings: declare what the actor's hooks may use.
+// Compiles to wrangler KV/R2/D1/Queue/Analytics bindings; in generated
+// code use `this.bindings.kv("CACHE")`, `this.bindings.r2("FILES")`,
+// `this.bindings.d1("DB")`, `this.bindings.queue("JOBS")`,
+// `this.bindings.analytics("METRICS")` inside customAction hooks.
+
+actor Worker {
+  budget cpu 8ms;
+  uses kv CACHE, r2 FILES, d1 DB, queue JOBS, analytics METRICS;
+  state seen: Number = 0;
+
+  on ping -> state.seen = seen + 1;
+  on email(e) -> run ingest;
+}

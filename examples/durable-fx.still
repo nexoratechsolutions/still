@@ -1,0 +1,29 @@
+// Durable queue effects: producer sends are journaled before sending and
+// replayed after crashes; the generated consumer dedupes by effect id, so
+// handler processing is effectively-once within the seen-window (1024).
+//
+// Producer hook (subclass customAction, see scripts/e2e-durable-fx.sh):
+//   await this.bindings.queue("JOBS").send(
+//     { instance: "worker", job: Number(payload) },
+//     { key: `job:${payload}` },          // stable logical key
+//   );
+// Re-running the hook with the same key (retry, redelivery, slice replay)
+// sends nothing new; a crash between platform-send and done-mark replays
+// the identical fx, which the consumer dedupes. Sends from slice hooks
+// get auto-key `slice:<hash>:<index>`; sends from onNotify get
+// `notif:<seq>` — no key plumbing in user code for generated paths.
+
+actor Producer {
+  budget cpu 8ms, writes 100000/day;
+  uses queue JOBS;
+
+  on ping -> run enqueue;
+}
+
+actor Worker {
+  budget cpu 8ms;
+  uses queue JOBS;
+  state jobs: Number = 0;
+
+  on queue(JOBS) -> state.jobs = jobs + 1;
+}

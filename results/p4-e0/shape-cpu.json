@@ -1,0 +1,17 @@
+{
+  "rig": "node in-process, --expose-gc, heapUsed delta/op (comparative proxy); shape uses REAL generated class over sync FakeKv; JS model replicates bench-default two-put handler over Map",
+  "results": {
+    "shape": {
+      "label": "shape-generated-ping",
+      "ops": 20000,
+      "usPerOp": 1.72,
+      "heapDeltaPerOpB": 0.4
+    },
+    "jsModel": {
+      "label": "js-model-put-setAlarm",
+      "ops": 20000,
+      "usPerOp": 0.18,
+      "heapDeltaPerOpB": 0
+    }
+  }
+}

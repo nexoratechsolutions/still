@@ -1,0 +1,10 @@
+// Workflows slice backend: same slice semantics, compiled to step.do chunks.
+// Trigger: POST /bulk/inbox/event/email with line payloads.
+// Completion is observed via GET /__workflow/BULK_SLICE/<workflowId>
+// (the delegation response carries workflowId). Override processLine()
+// in the generated BulkSliceWorkflow class with your per-item logic.
+
+actor Bulk {
+  budget cpu 8ms;
+  on email(e) -> slice 100 run processLine via workflow;
+}

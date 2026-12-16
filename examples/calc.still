@@ -1,0 +1,14 @@
+// Derived values: `total`/`grand` recompute only when price/qty change.
+
+actor Calc {
+  budget cpu 8ms;
+  state price: Number = 10;
+  state qty: Number = 2;
+  state other: Number = 99;
+
+  derived total: Number = price * qty + 1;
+  derived grand: Number = total + 5;
+
+  on ping -> state.other = 1;
+  on tick -> state.price = 20;
+}

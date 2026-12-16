@@ -1,0 +1,24 @@
+{
+  "name": "still-lang",
+  "displayName": "Still Framework",
+  "description": "Syntax highlighting and snippets for Still declaration files (expectations + budgets for Cloudflare Workers).",
+  "version": "0.1.0",
+  "publisher": "still-lang",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "still",
+        "aliases": ["Still", "still"],
+        "extensions": [".still"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      { "language": "still", "scopeName": "source.still", "path": "./syntaxes/still.tmLanguage.json" }
+    ],
+    "snippets": [{ "language": "still", "path": "./snippets/still.json" }]
+  }
+}

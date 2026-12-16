@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "still-bench-default",
+  "main": "index.js",
+  "compatibility_date": "2025-01-01",
+  "durable_objects": {
+    "bindings": [{ "name": "HOME", "class_name": "Home" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Home"] }]
+}

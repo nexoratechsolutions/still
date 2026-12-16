@@ -1,0 +1,166 @@
+{
+  "env": {
+    "rig": "LOCAL-WORKERD",
+    "gitHead": "4b91856c07f11b68a53da2694c2282fb7af5b5e0",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "date": "2026-12-13T06:19:12.642Z",
+    "percentileEstimator": "nearest-rank sorted[min(n-1, ceil(p*n)-1)] (pinned Phase 4 E0)"
+  },
+  "mode": "cold",
+  "bootsPerArm": 7,
+  "methodology": "alternating boots ABAB, Ready-on gated, first ping to fresh DO instance per boot; suspect samples flagged, never deleted",
+  "pooled": {
+    "still": {
+      "label": "still-per-shape",
+      "n": 7,
+      "p25": 41.119,
+      "p50": 54.36,
+      "p75": 63.234,
+      "p95": 63.672,
+      "p99": 63.672,
+      "min": 35.541,
+      "max": 63.672,
+      "mean": 51.9694
+    },
+    "twin": {
+      "label": "twin-js",
+      "n": 7,
+      "p25": 32.266,
+      "p50": 32.444,
+      "p75": 32.916,
+      "p95": 32.975,
+      "p99": 32.975,
+      "min": 31.002,
+      "max": 32.975,
+      "mean": 32.3973
+    }
+  },
+  "paired": {
+    "pairUnit": "rep/round index (still-per-shape - twin-js)",
+    "diffs": [
+      30.416000000000004,
+      4.538999999999998,
+      16.53,
+      8.203000000000003,
+      21.384999999999998,
+      24.619999999999997,
+      31.311999999999998
+    ],
+    "medianDelta": 21.384999999999998,
+    "bootstrap95CI": [
+      8.203000000000003,
+      30.416000000000004
+    ],
+    "signs": {
+      "aFaster": 0,
+      "bFaster": 7,
+      "ties": 0
+    }
+  },
+  "rawSamples": {
+    "still": [
+      {
+        "boot": 0,
+        "instance": "cold0",
+        "ms": 63.234,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 1,
+        "instance": "cold1",
+        "ms": 35.541,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 2,
+        "instance": "cold2",
+        "ms": 48.796,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 3,
+        "instance": "cold3",
+        "ms": 41.119,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 4,
+        "instance": "cold4",
+        "ms": 54.36,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 5,
+        "instance": "cold5",
+        "ms": 57.064,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 6,
+        "instance": "cold6",
+        "ms": 63.672,
+        "status": 200,
+        "suspect": false
+      }
+    ],
+    "twin": [
+      {
+        "boot": 0,
+        "instance": "cold0",
+        "ms": 32.818,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 1,
+        "instance": "cold1",
+        "ms": 31.002,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 2,
+        "instance": "cold2",
+        "ms": 32.266,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 3,
+        "instance": "cold3",
+        "ms": 32.916,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 4,
+        "instance": "cold4",
+        "ms": 32.975,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 5,
+        "instance": "cold5",
+        "ms": 32.444,
+        "status": 200,
+        "suspect": false
+      },
+      {
+        "boot": 6,
+        "instance": "cold6",
+        "ms": 32.36,
+        "status": 200,
+        "suspect": false
+      }
+    ]
+  }
+}

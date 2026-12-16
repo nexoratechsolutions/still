@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Still",
+  "scopeName": "source.still",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#duration" },
+    { "include": "#keyword" },
+    { "include": "#type" },
+    { "include": "#number" },
+    { "include": "#builtin" }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        { "name": "comment.line.double-slash.still", "match": "//.*$" },
+        {
+          "name": "comment.block.still",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.still",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.still", "match": "\\\\." }
+      ]
+    },
+    "duration": {
+      "name": "constant.numeric.duration.still",
+      "match": "\\b\\d+(s|m|h|d)\\b"
+    },
+    "keyword": {
+      "name": "keyword.control.still",
+      "match": "\\b(actor|budget|state|derived|on|expect|every|else|alert|after|escalate|by|remind|until|proof|cpu|writes|requests|neurons|day|ms|area|quorum|uses|aggregate|suspect|phi|via|over|idle|queue|dlq|remote|kv|r2|d1|analytics|vectorize|hyperdrive|workflow|service)\\b"
+    },
+    "type": {
+      "name": "support.type.still",
+      "match": "\\b(Time|Number|String|Bool)\\b"
+    },
+    "number": {
+      "name": "constant.numeric.integer.still",
+      "match": "\\b\\d+\\b"
+    },
+    "builtin": {
+      "patterns": [
+        { "name": "support.function.builtin.still", "match": "\\b(now|parse-due|mark|log|run|slice|emit)\\b" },
+        { "name": "keyword.operator.still", "match": "(&&|\\|\\||!(?!=)|==|!=|<=|>=|\\+=|-=|<|>)" },
+        { "name": "entity.name.type.actor.still", "match": "(?<=actor\\s+)[A-Za-z_]\\w*" }
+      ]
+    }
+  }
+}

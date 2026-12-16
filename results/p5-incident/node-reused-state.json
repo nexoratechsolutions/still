@@ -1,0 +1,46 @@
+{
+  "appDir": "/tmp/s7-still",
+  "outcomes": [
+    {
+      "scenario": "fresh-empty-storage",
+      "ok": true,
+      "pingOk": true,
+      "notifStatus": 200,
+      "stateStatus": 200,
+      "journalLen": 0,
+      "tailSeq": null,
+      "platformAlarm": 1797173178637
+    },
+    {
+      "scenario": "stage5b-final-state, now=T0+8s (alarm just due)",
+      "ok": true,
+      "pingOk": true,
+      "notifStatus": 200,
+      "stateStatus": 200,
+      "journalLen": 4,
+      "tailSeq": 4,
+      "platformAlarm": 1797173186637
+    },
+    {
+      "scenario": "stage5b-final-state, now=T0+2h (alarm long overdue)",
+      "ok": true,
+      "pingOk": true,
+      "notifStatus": 200,
+      "stateStatus": 200,
+      "journalLen": 4,
+      "tailSeq": 4,
+      "platformAlarm": 1797180378637
+    },
+    {
+      "scenario": "stage5b-final-state, now=T0+30d (day rollover + overdue)",
+      "ok": true,
+      "pingOk": true,
+      "notifStatus": 200,
+      "stateStatus": 200,
+      "journalLen": 4,
+      "tailSeq": 4,
+      "platformAlarm": 1799765178637
+    }
+  ]
+}
+ALL SCENARIOS PASS
