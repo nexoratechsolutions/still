@@ -704,6 +704,20 @@ export interface AreaConfig {
   quorum: number;
 }
 
+const MAX_AREA_MEMBER_ID_LEN = 256;
+const MAX_AREA_MEMBERS = 10_000;
+const MAX_AREA_NOTIFICATIONS = 1000;
+
+function isUnsafeMemberId(id: unknown): boolean {
+  return (
+    typeof id !== "string" ||
+    id.length === 0 ||
+    id === "__proto__" ||
+    id === "constructor" ||
+    id === "prototype"
+  );
+}
+
 /**
  * Area-quorum companion: tracks last-seen per actor instance and raises a
  * single area-outage notification when >= quorum instances fall silent —
@@ -713,6 +727,7 @@ export interface AreaConfig {
 export class AreaWatch extends DurableObject {
   static readonly __areaConfig: AreaConfig;
   private members: Record<string, number>;
+  private memberCount = 0;
   private notifications: Record<string, unknown>[];
 
   constructor(ctx: DurableObjectState, env: Record<string, unknown>) {
@@ -720,8 +735,22 @@ export class AreaWatch extends DurableObject {
     if (!(this.constructor as typeof AreaWatch).__areaConfig) {
       throw new Error(`${this.constructor.name} is missing __areaConfig`);
     }
-    this.members = (ctx.storage.kv.get("members") as Record<string, number> | undefined) ?? {};
-    this.notifications = (ctx.storage.kv.get("notifications") as Record<string, unknown>[] | undefined) ?? [];
+    const rawMembers = ctx.storage.kv.get("members");
+    const members: Record<string, number> = Object.create(null);
+    let count = 0;
+    if (rawMembers && typeof rawMembers === "object" && !Array.isArray(rawMembers)) {
+      for (const [id, last] of Object.entries(rawMembers as Record<string, unknown>)) {
+        if (isUnsafeMemberId(id) || id.length > MAX_AREA_MEMBER_ID_LEN) continue;
+        if (typeof last !== "number" || !Number.isFinite(last)) continue;
+        members[id] = last;
+        count++;
+        if (count >= MAX_AREA_MEMBERS) break;
+      }
+    }
+    this.members = members;
+    this.memberCount = count;
+    const rawNotifs = ctx.storage.kv.get("notifications");
+    this.notifications = Array.isArray(rawNotifs) ? rawNotifs.slice(-MAX_AREA_NOTIFICATIONS) : [];
   }
 
   private get cfg(): AreaConfig {
@@ -750,10 +779,21 @@ export class AreaWatch extends DurableObject {
 
   /** RPC from the generated Worker on every fed event. */
   async handleAreaPing(instance: string): Promise<unknown> {
+    if (isUnsafeMemberId(instance)) {
+      return { ok: false, error: "invalid instance id" };
+    }
+    if (instance.length > MAX_AREA_MEMBER_ID_LEN) {
+      return { ok: false, error: `instance id too long (max ${MAX_AREA_MEMBER_ID_LEN} characters)` };
+    }
+    const exists = Object.prototype.hasOwnProperty.call(this.members, instance);
+    if (!exists && this.memberCount >= MAX_AREA_MEMBERS) {
+      return { ok: false, error: `member limit exceeded (max ${MAX_AREA_MEMBERS})` };
+    }
+    if (!exists) this.memberCount++;
     this.members[instance] = Date.now();
     this.ctx.storage.kv.put("members", this.members);
     await this.scheduleNext();
-    return { ok: true, members: Object.keys(this.members).length };
+    return { ok: true, members: this.memberCount };
   }
 
   async alarm(): Promise<void> {
@@ -764,6 +804,7 @@ export class AreaWatch extends DurableObject {
       for (const [id, last] of Object.entries(this.members)) {
         if (now - last > this.cfg.timeoutMs * 20) {
           delete this.members[id];
+          this.memberCount--;
           pruned = true;
         }
       }
@@ -778,10 +819,13 @@ export class AreaWatch extends DurableObject {
             kind: "area-outage",
             actor: this.cfg.actor,
             silent: st.silentIds,
-            members: Object.keys(this.members).length,
+            members: this.memberCount,
             quorum: this.cfg.quorum,
           };
           this.notifications.push(n);
+          if (this.notifications.length > MAX_AREA_NOTIFICATIONS) {
+            this.notifications = this.notifications.slice(-MAX_AREA_NOTIFICATIONS);
+          }
           this.ctx.storage.kv.put("notifications", this.notifications);
           this.ctx.storage.kv.put("alertedSig", sig);
           const url = (this.env as Record<string, unknown> | undefined)?.["STILL_WEBHOOK_URL"];
@@ -810,8 +854,19 @@ export class AreaWatch extends DurableObject {
     const url = new URL(request.url);
     const parts = url.pathname.split("/").filter(Boolean);
     if (request.method === "POST" && parts[0] === "ping") {
-      const instance = await request.text();
-      return Response.json(await this.handleAreaPing(instance || "default"));
+      let instance = "default";
+      if (request.body) {
+        try {
+          const text = await collectStreamText(request.body, 1024);
+          if (text.length > 0) instance = text;
+        } catch (e) {
+          if (e instanceof RangeError) return new Response("payload too large", { status: 413 });
+          return new Response("invalid payload", { status: 400 });
+        }
+      }
+      const result = (await this.handleAreaPing(instance)) as { ok?: boolean };
+      if (result && result.ok === false) return Response.json(result, { status: 400 });
+      return Response.json(result);
     }
     if (request.method === "GET" && parts[0] === "state") {
       const st = areaStatus(this.memberList(), Date.now(), this.cfg.timeoutMs, this.cfg.quorum);
@@ -847,7 +902,30 @@ export class AggregateWatch extends DurableObject {
     if (!(this.constructor as typeof AggregateWatch).__aggregateConfig) {
       throw new Error(`${this.constructor.name} is missing __aggregateConfig`);
     }
-    this.byField = (ctx.storage.kv.get("aggmembers") as Record<string, AggMembers> | undefined) ?? {};
+    const byField: Record<string, AggMembers> = Object.create(null);
+    const raw = ctx.storage.kv.get("aggmembers");
+    if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+      for (const f of this.cfg.fields) {
+        const field = f.field;
+        if (isUnsafeMemberId(field) || field.length > MAX_AREA_MEMBER_ID_LEN) continue;
+        if (!Object.prototype.hasOwnProperty.call(raw, field)) continue;
+        const src = (raw as Record<string, unknown>)[field];
+        if (!src || typeof src !== "object" || Array.isArray(src)) continue;
+        const members: AggMembers = Object.create(null);
+        for (const [id, m] of Object.entries(src as Record<string, unknown>)) {
+          if (isUnsafeMemberId(id) || id.length > MAX_AREA_MEMBER_ID_LEN) continue;
+          if (!m || typeof m !== "object" || Array.isArray(m)) continue;
+          const rec = m as Record<string, unknown>;
+          if (typeof rec.seq !== "number" || !Number.isFinite(rec.seq) || rec.seq < 0) continue;
+          if (rec.value !== null && (typeof rec.value !== "number" || !Number.isFinite(rec.value))) continue;
+          const appliedAt =
+            typeof rec.appliedAt === "number" && Number.isFinite(rec.appliedAt) ? rec.appliedAt : 0;
+          members[id] = { seq: rec.seq, value: rec.value as number | null, appliedAt };
+        }
+        byField[field] = members;
+      }
+    }
+    this.byField = byField;
   }
 
   private get cfg(): AggregateWatchConfig {
@@ -860,7 +938,27 @@ export class AggregateWatch extends DurableObject {
 
   /** RPC from member DOs after each value change (at-least-once; deduped by seq). */
   async applyAggDelta(memberId: string, field: string, seq: number, value: number): Promise<unknown> {
-    const members = (this.byField[field] ??= {});
+    if (isUnsafeMemberId(memberId)) return { ok: false, error: "invalid member id" };
+    if (memberId.length > MAX_AREA_MEMBER_ID_LEN) {
+      return { ok: false, error: `member id too long (max ${MAX_AREA_MEMBER_ID_LEN} characters)` };
+    }
+    if (typeof field !== "string" || isUnsafeMemberId(field)) {
+      return { ok: false, error: "invalid field" };
+    }
+    if (!this.cfg.fields.some((f) => f.field === field)) {
+      return { ok: false, error: `unknown aggregate field '${field}'` };
+    }
+    if (typeof seq !== "number" || !Number.isFinite(seq) || seq < 0) {
+      return { ok: false, error: "invalid seq" };
+    }
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      return { ok: false, error: "invalid value" };
+    }
+    let members = this.byField[field];
+    if (!members) {
+      members = Object.create(null) as AggMembers;
+      this.byField[field] = members;
+    }
     const applied = applyAggDelta(members, memberId, seq, value, Date.now());
     if (applied) {
       this.persist();

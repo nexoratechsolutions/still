@@ -139,12 +139,55 @@ export class DurableFx {
 
   private load(): FxRow {
     if (!this.row) {
-      const raw = this.deps.store.get(INTENT_KEY) as FxRow | undefined;
-      this.row = raw
-        ? this.snapshotRow(raw)
-        : { v: 1, inc: randomInc(), nextSeq: 0, pending: [], done: [] };
+      const raw = this.deps.store.get(INTENT_KEY) as unknown;
+      this.row = this.normalizeRow(raw);
     }
     return this.row;
+  }
+
+  /** Defensively normalize a stored journal row; malformed/missing fields fall back to a valid empty row. */
+  private normalizeRow(raw: unknown): FxRow {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return { v: 1, inc: randomInc(), nextSeq: 0, pending: [], done: [] };
+    }
+    const r = raw as { inc?: unknown; nextSeq?: unknown; pending?: unknown; done?: unknown };
+    const inc = typeof r.inc === "string" && r.inc.length > 0 ? r.inc : randomInc();
+    const pending: FxPendingEntry[] = [];
+    let maxSeq = -1;
+    if (Array.isArray(r.pending)) {
+      for (const item of r.pending) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+        const p = item as Record<string, unknown>;
+        if (
+          typeof p.fx !== "string" ||
+          typeof p.queue !== "string" ||
+          typeof p.seq !== "number" ||
+          !Number.isFinite(p.seq) ||
+          p.seq < 0
+        ) {
+          continue;
+        }
+        const seq = Math.floor(p.seq);
+        const entry: FxPendingEntry = { fx: p.fx, seq, queue: p.queue, body: p.body };
+        if (typeof p.logicalKey === "string") entry.logicalKey = p.logicalKey;
+        pending.push(entry);
+        if (seq > maxSeq) maxSeq = seq;
+      }
+    }
+    const done: { fx: string; logicalKey?: string }[] = [];
+    if (Array.isArray(r.done)) {
+      for (const item of r.done) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+        const d = item as Record<string, unknown>;
+        if (typeof d.fx !== "string") continue;
+        const entry: { fx: string; logicalKey?: string } = { fx: d.fx };
+        if (typeof d.logicalKey === "string") entry.logicalKey = d.logicalKey;
+        done.push(entry);
+      }
+    }
+    const rawNext = typeof r.nextSeq === "number" && Number.isFinite(r.nextSeq) && r.nextSeq >= 0 ? Math.floor(r.nextSeq) : 0;
+    const nextSeq = Math.max(rawNext, maxSeq + 1);
+    return { v: 1, inc, nextSeq, pending, done };
   }
 
   private persist(): void {
@@ -194,6 +237,12 @@ export class DurableFx {
     const row = this.load();
     const out: string[] = [];
     const toSend: FxPendingEntry[] = [];
+    const queuedFx = new Set<string>();
+    const queueSend = (entry: FxPendingEntry) => {
+      if (queuedFx.has(entry.fx)) return;
+      queuedFx.add(entry.fx);
+      toSend.push(entry);
+    };
     let dirty = false;
     bodies.forEach((body, i) => {
       // Work-key context applies per hook invocation, not per batch item:
@@ -209,7 +258,7 @@ export class DurableFx {
         const pending = row.pending.find((p) => p.logicalKey === logicalKey && p.queue === queue);
         if (pending) {
           out[i] = pending.fx;
-          toSend.push(pending);
+          queueSend(pending);
           return;
         }
       }
@@ -224,7 +273,7 @@ export class DurableFx {
       row.pending.push(entry);
       dirty = true;
       out[i] = entry.fx;
-      toSend.push(entry);
+      queueSend(entry);
     });
     if (dirty) this.persist();
     if (toSend.length) {
@@ -259,7 +308,12 @@ export class DurableFx {
     const row = this.load();
     const doneFx = new Set(entries.map((e) => e.fx));
     row.pending = row.pending.filter((p) => !doneFx.has(p.fx));
-    for (const e of entries) row.done.push({ fx: e.fx, ...(e.logicalKey !== undefined ? { logicalKey: e.logicalKey } : {}) });
+    const knownDone = new Set(row.done.map((d) => d.fx));
+    for (const e of entries) {
+      if (knownDone.has(e.fx)) continue;
+      knownDone.add(e.fx);
+      row.done.push({ fx: e.fx, ...(e.logicalKey !== undefined ? { logicalKey: e.logicalKey } : {}) });
+    }
     if (row.done.length > this.window) row.done.splice(0, row.done.length - this.window);
     this.persist();
   }
@@ -336,7 +390,11 @@ export function fxSeenDecode(raw: unknown): Set<string> {
   if (r.v === 2 && Array.isArray(r.g) && typeof r.e === "string" && r.e !== "") {
     for (const token of r.e.split(",")) {
       if (token.startsWith("~")) {
-        out.add(decodeURIComponent(token.slice(1)));
+        try {
+          out.add(decodeURIComponent(token.slice(1)));
+        } catch {
+          // Malformed percent-escape in a foreign id token: skip it.
+        }
         continue;
       }
       const dot = token.indexOf(".");

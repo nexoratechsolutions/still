@@ -31,9 +31,22 @@ export interface AggFieldResult {
   watermarks: Record<string, number>;
 }
 
+function unsafeMemberId(id: unknown): boolean {
+  return (
+    typeof id !== "string" ||
+    id.length === 0 ||
+    id === "__proto__" ||
+    id === "constructor" ||
+    id === "prototype"
+  );
+}
+
 /** Apply a member delta. Returns true iff state changed. */
 export function applyAggDelta(members: AggMembers, id: string, seq: number, value: number, now: number): boolean {
-  const cur = members[id];
+  if (unsafeMemberId(id)) return false;
+  if (typeof seq !== "number" || !Number.isFinite(seq) || seq < 0) return false;
+  if (typeof value !== "number" || !Number.isFinite(value)) return false;
+  const cur = Object.prototype.hasOwnProperty.call(members, id) ? members[id] : undefined;
   if (cur && seq <= cur.seq) return false;
   members[id] = { seq, value, appliedAt: now };
   return true;
@@ -41,7 +54,9 @@ export function applyAggDelta(members: AggMembers, id: string, seq: number, valu
 
 /** Apply a member removal (tombstone). Returns true iff state changed. */
 export function applyAggRemove(members: AggMembers, id: string, seq: number, now: number): boolean {
-  const cur = members[id];
+  if (unsafeMemberId(id)) return false;
+  if (typeof seq !== "number" || !Number.isFinite(seq) || seq < 0) return false;
+  const cur = Object.prototype.hasOwnProperty.call(members, id) ? members[id] : undefined;
   if (cur && seq <= cur.seq) return false;
   members[id] = { seq, value: null, appliedAt: now };
   return true;
@@ -67,7 +82,7 @@ export function computeAggField(members: AggMembers): AggFieldResult {
   const watermarks: Record<string, number> = {};
   for (const [id, m] of Object.entries(members)) {
     watermarks[id] = m.seq;
-    if (m.value === null) continue;
+    if (m.value === null || typeof m.value !== "number" || !Number.isFinite(m.value)) continue;
     sum += m.value;
     count++;
     if (max === null || m.value > max) max = m.value;

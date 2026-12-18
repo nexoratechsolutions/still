@@ -1,17 +1,38 @@
 node_modules/
 dist/
+coverage/
+*.tsbuildinfo
+
+# Local env and editor metadata
+.dev.vars
+.env
+.env.*
+.DS_Store
+.idea/
+
+# Generated apps and build caches
 demo-app/
+demo-*/
 e2e-app/
+e2e-*-app/
+prod-*/
+vec-only-app/
+bench-fleet-still/
+bench-still-app/
 .wrangler/
 bench-rust/target/
 bench-rust/build/
 bench-rust/.wrangler/
+
+# Local run artifacts
 research/
 *.log
+*.pid
 e2e.pid
 .bench.pid
+
+# Legacy explicit generated app entries
 e2e-area-app/
-*.pid
 e2e-wf-app/
 e2e-slicewf-app/
 e2e-queue-app/
@@ -27,7 +48,4 @@ prod-sentinel/
 prod-vec-app/
 prod-hd-app/
 prod-cache-app/
-bench-fleet-still/
-bench-still-app/
 e2e-spec-app/
-vec-only-app/

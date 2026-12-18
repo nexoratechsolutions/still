@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Check examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in examples/*.still; do
+            node dist/src/cli.js check "$f"
+          done
+
+      - name: Fuzz smoke
+        run: node scripts/fuzz.mjs
+
+      - name: Fuzz smoke (extended)
+        run: node scripts/fuzz2.mjs --cases 1500 --parsedue 500 --stress-events 5000

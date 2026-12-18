@@ -52,12 +52,27 @@ const QUEUE_MAX_RETRIES = 3;
 export const CERT_DEFAULT_MAX_ITEMS = 10_000;
 
 function ceilDiv(a: number, b: number): number {
+  if (!Number.isFinite(b) || b <= 0) throw new RangeError(`divisor must be a finite positive number, got ${String(b)}`);
+  if (Number.isNaN(a) || a <= 0) return 0;
+  if (!Number.isFinite(a)) throw new RangeError(`dividend must be finite, got ${String(a)}`);
   return Math.floor((a + b - 1) / b);
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+function isPositiveFinite(n: number): boolean {
+  return Number.isFinite(n) && n > 0;
 }
 
 /** Engine AIMD slice chunking, replicated statically (see engine stepSlice). */
 export function aimdChunks(nItems: number, chunk: number): number {
-  if (nItems <= 0) return 1; // empty payload completes in the accepting invocation
+  if (!Number.isFinite(chunk) || chunk <= 0) throw new RangeError(`chunk must be a finite positive number, got ${String(chunk)}`);
+  if (Number.isNaN(nItems) || nItems <= 0) return 1; // empty payload completes in the accepting invocation
+  if (!Number.isFinite(nItems)) throw new RangeError(`nItems must be finite, got ${String(nItems)}`);
   let idx = 0;
   let chunks = 0;
   let nextChunk: number | null = null;
@@ -249,6 +264,7 @@ function certifyActor(actor: ActorDecl, assumedMaxItems: number): ActorCertifica
     for (const e of intervalExps) {
       if (seenTriggers.has(e.event)) continue;
       seenTriggers.add(e.event);
+      if (!isPositiveFinite(e.everyMs)) continue;
       sum += DAY / e.everyMs;
       any = true;
     }
@@ -261,14 +277,17 @@ function certifyActor(actor: ActorDecl, assumedMaxItems: number): ActorCertifica
   const intervalAlarmBoundMethod: unknown[] = [];
   for (const e of intervalExps) {
     const stages = e.suspectAfterMs !== undefined || e.phi ? 2 : 1;
-    const refires = Math.floor(DAY / e.afterMs) + 1;
-    const perBase = acceptedBound !== null ? stages * (acceptedBound + 1) + refires + 4 : null;
+    const afterOk = isPositiveFinite(e.afterMs);
+    const refires = afterOk ? Math.floor(DAY / e.afterMs) + 1 : null;
+    const perBase = acceptedBound !== null && refires !== null ? stages * (acceptedBound + 1) + refires + 4 : null;
     let twoGap: number | null = null;
     if (!e.phi) {
       const gaps = [e.afterMs];
       if (e.suspectAfterMs !== undefined) gaps.push(e.suspectAfterMs, e.afterMs - e.suspectAfterMs);
-      const g = Math.min(...gaps);
-      twoGap = Math.floor((2 * DAY) / g) + 4;
+      if (gaps.every(isPositiveFinite)) {
+        const g = Math.min(...gaps);
+        twoGap = Math.floor((2 * DAY) / g) + 4;
+      }
     }
     const bound = perBase !== null && twoGap !== null ? Math.min(perBase, twoGap) : (perBase ?? twoGap);
     intervalAlarmBoundMethod.push({
@@ -282,10 +301,12 @@ function certifyActor(actor: ActorDecl, assumedMaxItems: number): ActorCertifica
       phi: e.phi ?? null,
     });
     intervalAlarmBound = bound === null || intervalAlarmBound === null ? null : intervalAlarmBound + bound;
-    if (!e.phi && expectedAlarms === null) {
+    if (!e.phi && expectedAlarms === null && afterOk && isPositiveFinite(e.everyMs)) {
       const minStage = e.suspectAfterMs ?? e.afterMs;
-      const spacing = minStage > e.everyMs ? minStage - e.everyMs : e.everyMs;
-      expectedAlarms = Math.round(DAY / spacing);
+      if (isPositiveFinite(minStage)) {
+        const spacing = minStage > e.everyMs ? minStage - e.everyMs : e.everyMs;
+        expectedAlarms = Math.round(DAY / spacing);
+      }
     }
   }
 
@@ -349,6 +370,10 @@ function certifyActor(actor: ActorDecl, assumedMaxItems: number): ActorCertifica
     if (acceptedBound !== null) {
       intervalNotifPerBase = 0;
       for (const e of intervalExps) {
+        if (!isPositiveFinite(e.afterMs)) {
+          intervalNotifPerBase = null;
+          break;
+        }
         const stages = e.suspectAfterMs !== undefined || e.phi ? 2 : 1;
         const esc = e.escalateTo.length > 0 ? 1 : 0;
         intervalNotifPerBase += (acceptedBound + 1) * ((stages === 2 ? 1 : 0) + 1 + esc) + Math.floor(DAY / e.afterMs) + 1;
@@ -498,9 +523,25 @@ function planLimitsPerDay(plan: "free" | "paid"): Record<string, number> {
 }
 
 export function certificateFor(program: Program, opts: CertOptions = {}): Certificate {
-  const plan = opts.plan ?? "free";
-  const assumedMaxItems = opts.assumedMaxItemsPerJob ?? CERT_DEFAULT_MAX_ITEMS;
-  const instances = opts.instances ?? {};
+  const options = opts ?? {};
+  const plan = options.plan === undefined ? "free" : options.plan;
+  if (plan !== "free" && plan !== "paid") throw new Error(`plan must be 'free' or 'paid', got '${String(plan)}'`);
+  const assumedMaxItems = options.assumedMaxItemsPerJob === undefined ? CERT_DEFAULT_MAX_ITEMS : options.assumedMaxItemsPerJob;
+  if (typeof assumedMaxItems !== "number" || !Number.isFinite(assumedMaxItems) || assumedMaxItems <= 0) {
+    throw new RangeError(`assumedMaxItemsPerJob must be a finite positive number, got ${String(assumedMaxItems)}`);
+  }
+  if (options.instances !== undefined && !isPlainObject(options.instances)) {
+    throw new RangeError("instances must be a plain object mapping actor names to instance counts");
+  }
+  const instances = Object.create(null) as Record<string, number>;
+  if (options.instances !== undefined) {
+    for (const [actorName, count] of Object.entries(options.instances)) {
+      if (typeof count !== "number" || !Number.isFinite(count) || count < 0) {
+        throw new RangeError(`instances['${actorName}'] must be a finite non-negative number, got ${String(count)}`);
+      }
+      instances[actorName] = count;
+    }
+  }
   const actors = program.actors.map((a) => certifyActor(a, assumedMaxItems));
 
   const sum = (pick: (a: ActorCertificate) => number | null): number | null => {

@@ -29,6 +29,57 @@ const ZERO: Record<string, number | string | boolean> = {
   Bool: false,
 };
 
+// Reserved words (including strict-mode / module reserved words) cannot be
+// emitted as generated `export class <name>` declarations.
+const JS_RESERVED_WORDS = new Set([
+  "await",
+  "break",
+  "case",
+  "catch",
+  "class",
+  "const",
+  "continue",
+  "debugger",
+  "default",
+  "delete",
+  "do",
+  "else",
+  "enum",
+  "export",
+  "extends",
+  "false",
+  "finally",
+  "for",
+  "function",
+  "if",
+  "implements",
+  "import",
+  "in",
+  "instanceof",
+  "interface",
+  "let",
+  "new",
+  "null",
+  "package",
+  "private",
+  "protected",
+  "public",
+  "return",
+  "static",
+  "super",
+  "switch",
+  "this",
+  "throw",
+  "true",
+  "try",
+  "typeof",
+  "var",
+  "void",
+  "while",
+  "with",
+  "yield",
+]);
+
 export function zeroValue(type: string): number | string | boolean {
   return ZERO[type] ?? 0;
 }
@@ -55,6 +106,11 @@ export function analyze(program: Program): Diagnostic[] {
     }
     if (actorNames.has(actor.name)) {
       diags.push(err(actor, `duplicate actor '${actor.name}'`));
+    }
+    if (actor.name === "__proto__") {
+      diags.push(err(actor, `actor name '__proto__' is reserved`));
+    } else if (JS_RESERVED_WORDS.has(actor.name)) {
+      diags.push(err(actor, `actor name '${actor.name}' is a JavaScript reserved word`));
     }
     actorNames.add(actor.name);
     analyzeActor(actor, diags);
@@ -90,6 +146,7 @@ function analyzeActor(actor: ActorDecl, diags: Diagnostic[]): void {
   // Duplicate states.
   const seen = new Set<string>();
   for (const s of actor.states) {
+    if (s.name === "__proto__") diags.push(err(actor, `state field name '__proto__' is reserved`));
     if (seen.has(s.name)) diags.push(err(actor, `duplicate state field '${s.name}'`));
     seen.add(s.name);
     if (s.initial !== undefined) {
@@ -105,6 +162,7 @@ function analyzeActor(actor: ActorDecl, diags: Diagnostic[]): void {
   // Derived values: name collisions, refs, cycles.
   const derivedByName = new Map(actor.derived.map((d) => [d.name, d]));
   for (const d of actor.derived) {
+    if (d.name === "__proto__") diags.push(err(actor, `derived value name '__proto__' is reserved`));
     if (seen.has(d.name)) diags.push(err(actor, `duplicate derived/state name '${d.name}'`));
     seen.add(d.name);
     walkExpr(d.expr, (e) => {
@@ -223,6 +281,7 @@ function analyzeActor(actor: ActorDecl, diags: Diagnostic[]): void {
       }
     }
     for (const agg of actor.aggregates) {
+      if (agg.name === "__proto__") diags.push(err(actor, `aggregate name '__proto__' is reserved`));
       if (seen.has(agg.name)) diags.push(err(actor, `duplicate aggregate/state/derived name '${agg.name}'`));
       seen.add(agg.name);
       const st = stateByName.get(agg.field);
@@ -349,8 +408,18 @@ function analyzeActor(actor: ActorDecl, diags: Diagnostic[]): void {
     }
   }
 
-  // Expectations reference real events/fields.
+  // Expectations reference real events/fields. Runtime expectation names
+  // (interval: event; deadline: conditionField) are persisted under
+  // `exp:<name>`, so duplicates within an actor would collide.
+  const expectationKinds = new Map<string, string>();
   for (const e of actor.expectations) {
+    const expName = e.kind === "interval" ? e.event : e.conditionField;
+    const prevKind = expectationKinds.get(expName);
+    if (prevKind !== undefined) {
+      diags.push(err(actor, `duplicate expectation name '${expName}' collides with existing ${prevKind} expectation (persisted key exp:${expName})`));
+    } else {
+      expectationKinds.set(expName, e.kind);
+    }
     if (e.kind === "interval") {
       if (e.everyMs <= 0) diags.push(err(actor, `expect ${e.event}: interval must be positive`));
       if (e.afterMs <= 0) diags.push(err(actor, `expect ${e.event}: timeout must be positive`));

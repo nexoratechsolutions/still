@@ -292,6 +292,18 @@ export function exprRefs(expr: RuntimeExpr, out = new Set<string>()): Set<string
 
 export class BudgetExceeded extends Error {}
 
+/** Finite non-negative integer for page offsets/sequence cursors; invalid input falls back. */
+function sanitizeNonNegInt(v: number, fallback: number): number {
+  if (typeof v !== "number" || !Number.isFinite(v) || v < 0) return fallback;
+  return Math.floor(v);
+}
+
+/** Finite non-negative integer page limit; invalid/negative/non-finite input falls back to the default. */
+function sanitizeLimit(v: number, fallback: number): number {
+  if (typeof v !== "number" || !Number.isFinite(v) || v < 0) return fallback;
+  return Math.floor(v);
+}
+
 /**
  * Per-instance serialization chain: runs async units of work one at a
  * time in arrival order. Durable Object input gates only serialize
@@ -715,9 +727,11 @@ export class Engine {
   }
 
   listNotifications(limit = 100, offset = 0, kind?: string): Notification[] {
+    const lim = sanitizeLimit(limit, 100);
+    const off = sanitizeNonNegInt(offset, 0);
     if (kind === undefined) {
-      const entries = this.store.list("notif:", { limit: offset + limit });
-      return entries.slice(offset).map(([, v]) => v as Notification);
+      const entries = this.store.list("notif:", { limit: off + lim });
+      return entries.slice(off).map(([, v]) => v as Notification);
     }
     // Filtered listing scans the journal (bounded by the retention cap),
     // then paginates the matching entries.
@@ -725,7 +739,7 @@ export class Engine {
       .list("notif:")
       .map(([, v]) => v as Notification)
       .filter((n) => n.kind === kind)
-      .slice(offset, offset + limit);
+      .slice(off, off + lim);
   }
 
   /** Highest journal seq assigned so far (0 if none). Blob-cached read. */
@@ -739,8 +753,10 @@ export class Engine {
    * caught-up reader transfers 0 rows instead of the whole journal.
    */
   notificationsAfter(seq: number, limit = 1000, kind?: string): Notification[] {
-    const after = `notif:${String(seq).padStart(8, "0")}`;
-    const rows = this.store.list("notif:", { startAfter: after, limit }).map(([, v]) => v as Notification);
+    const safeSeq = sanitizeNonNegInt(seq, 0);
+    const safeLimit = sanitizeLimit(limit, 1000);
+    const after = `notif:${String(safeSeq).padStart(8, "0")}`;
+    const rows = this.store.list("notif:", { startAfter: after, limit: safeLimit }).map(([, v]) => v as Notification);
     return kind === undefined ? rows : rows.filter((n) => n.kind === kind);
   }
 
@@ -784,6 +800,10 @@ export class Engine {
    * Custom hooks that call AI should charge here first.
    */
   spendNeurons(n: number): void {
+    if (typeof n !== "number" || !Number.isFinite(n) || n < 0) {
+      throw new RangeError(`spendNeurons: n must be a finite non-negative number (got ${String(n)})`);
+    }
+    if (n === 0) return;
     const limit = this.config.budget.neuronsPerDay;
     if (limit < 0) return;
     this.ensureBudgetDay();
@@ -804,7 +824,10 @@ export class Engine {
    * against the declared budget instead of bypassing it.
    */
   chargeWrites(n: number): void {
-    if (n <= 0) return;
+    if (typeof n !== "number" || !Number.isFinite(n) || n < 0) {
+      throw new RangeError(`chargeWrites: n must be a finite non-negative number (got ${String(n)})`);
+    }
+    if (n === 0) return;
     const limit = this.config.budget.writesPerDay;
     this.ensureBudgetDay();
     if (limit >= 0 && this.budgetWrt + n > limit) {

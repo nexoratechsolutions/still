@@ -151,6 +151,18 @@ export function workflowClassName(binding: string): string {
   return `${pascal}Workflow`;
 }
 
+/** Normalize an app name into a valid Workers service / npm package identifier. */
+export function normalizeAppName(name: string): string {
+  const normalized = name
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+/, "")
+    .slice(0, 63)
+    .replace(/-+$/, "");
+  return normalized || "still-app";
+}
+
 export interface CompiledProgram {
   actorsTs: string;
   workerTs: string;
@@ -1398,6 +1410,7 @@ function specializedWorkerTs(
     `type ActorNamespace = { getByName(name: string): any };`,
     `export default {`,
     `  async fetch(request: Request, env: Record<string, any>, _ctx: ExecutionContext) {`,
+    `    try {`,
     `    const url = new URL(request.url);`,
     `    const parts = url.pathname.split("/").filter(Boolean);`,
     `    const search = url.search;`,
@@ -1439,6 +1452,7 @@ function specializedWorkerTs(
     `    }`,
     `    const rest = "/" + parts.slice(2).join("/") + search;`,
     `    return stub.fetch("https://still.internal" + rest, request);`,
+    `    } catch (e) { if (e instanceof URIError) return new Response("invalid URL encoding", { status: 400 }); throw e; }`,
     `  },`,
     `};`,
     ``,
@@ -2106,7 +2120,7 @@ export function compile(program: Program, opts: CompileOptions = {}): CompiledPr
   const areaBlockLarge = areaActors.length
     ? `       const areaEvent = AREA_EVENTS[(parts[0] ?? "").toLowerCase()];
        const areaNs = env[\`\${(parts[0] ?? "").toUpperCase()}_AREA\`];
-       if (areaEvent && decodeURIComponent(parts[3]) === areaEvent && areaNs) {
+       if (areaEvent && trigger === areaEvent && areaNs) {
          const akey = (parts[0] ?? "").toLowerCase() + ":" + instance;
          const throttleMs = Math.min(60_000, Math.max(250, Math.floor((AREA_TIMEOUTS[(parts[0] ?? "").toLowerCase()] ?? 600_000) / 4)));
          const nowMs = Date.now();
@@ -2150,6 +2164,8 @@ export function compile(program: Program, opts: CompileOptions = {}): CompiledPr
       : []),
     ...(Object.keys(queueRouteEntries).length ? [`const QUEUE_ROUTES: Record<string, { binding: string; trigger: string }[]> = ${queueRoutesTs};`] : []),
     ``,
+    `const _dp = (s: string): string | null => { try { return decodeURIComponent(s); } catch { return null; } };`,
+    `const _bad = () => new Response("invalid URL encoding", { status: 400 });`,
     `type ActorStub = { fetch(input: string | Request, init?: RequestInit): Promise<Response>; handleStillEvent?(trigger: string, payload: string, fx?: string): Promise<unknown>; handleStillEventBatch?(events: unknown[]): Promise<unknown>; handleAreaPing?(instance: string): Promise<unknown> };`,
     `type ActorNamespace = { getByName(name: string): ActorStub };`,
     `const routesCache = new WeakMap<object, Record<string, ActorNamespace | undefined>>();`,
@@ -2193,10 +2209,24 @@ export function compile(program: Program, opts: CompileOptions = {}): CompiledPr
     ...(workflowBindings.length || sliceWorkflowBindings.length ? [
     `    // /__workflow/<BINDING>/<id> — trigger (POST JSON params) / inspect (GET) a Workflow instance`,
     `    if (parts[0] === "__workflow" && parts[1] && parts[2]) {`,
-    `      const wf = (env as unknown as Record<string, { create(o: { id: string; params?: unknown }): Promise<{ id: string }>; get(id: string): Promise<{ status(): Promise<unknown> }> } | undefined>)[decodeURIComponent(parts[1]).toUpperCase()];`,
+    `      const wb = _dp(parts[1]);`,
+    `      const widRaw = _dp(parts[2]);`,
+    `      if (wb === null || widRaw === null) return _bad();`,
+    `      const wf = (env as unknown as Record<string, { create(o: { id: string; params?: unknown }): Promise<{ id: string }>; get(id: string): Promise<{ status(): Promise<unknown> }> } | undefined>)[wb.toUpperCase()];`,
     `      if (!wf) return new Response("unknown workflow binding", { status: 404 });`,
-    `      const wid = decodeURIComponent(parts[2]);`,
-    `      if (request.method === "POST") { const params = await request.json().catch(() => null); const inst = await wf.create({ id: wid, params }); return Response.json({ id: inst.id }); }`,
+    `      const wid = widRaw;`,
+    `      if (request.method === "POST") {`,
+    `        let text = "";`,
+    `        if (request.body) {`,
+    `          try { text = await collectStreamText(request.body, 8 * 1024 * 1024); } catch { return new Response("payload too large", { status: 413 }); }`,
+    `        }`,
+    `        let params: unknown = null;`,
+    `        if (text.trim() !== "") {`,
+    `          try { params = JSON.parse(text); } catch { return new Response("invalid JSON body", { status: 400 }); }`,
+    `        }`,
+    `        const inst = await wf.create({ id: wid, params });`,
+    `        return Response.json({ id: inst.id });`,
+    `      }`,
     `      try { const inst = await wf.get(wid); return Response.json(await inst.status()); } catch { return new Response("unknown workflow instance", { status: 404 }); }`,
     `    }`,
     ] : []),
@@ -2204,7 +2234,9 @@ export function compile(program: Program, opts: CompileOptions = {}): CompiledPr
       ? [
           `    // /aggregate/<actor>/state — cross-actor aggregate companion DO`,
           `    if (parts[0] === "aggregate" && parts[1]) {`,
-          `      const aggNs = env[\`\${decodeURIComponent(parts[1]).toUpperCase()}_AGGREGATE\`];`,
+          `      const aggActor = _dp(parts[1]);`,
+          `      if (aggActor === null) return _bad();`,
+          `      const aggNs = env[\`\${aggActor.toUpperCase()}_AGGREGATE\`];`,
           `      if (!aggNs) return new Response("unknown aggregate", { status: 404 });`,
           `      const rest = "/" + parts.slice(2).join("/") + search;`,
           `      return aggNs.getByName("default").fetch("https://still.internal" + rest, request);`,
@@ -2215,7 +2247,9 @@ export function compile(program: Program, opts: CompileOptions = {}): CompiledPr
       ? [
           `    // /area/<actor>/state|notifications — area-quorum companion DO`,
           `    if (parts[0] === "area" && parts[1]) {`,
-          `      const areaNs = env[\`\${decodeURIComponent(parts[1]).toUpperCase()}_AREA\`];`,
+          `      const areaActor = _dp(parts[1]);`,
+          `      if (areaActor === null) return _bad();`,
+          `      const areaNs = env[\`\${areaActor.toUpperCase()}_AREA\`];`,
           `      if (!areaNs) return new Response("unknown area", { status: 404 });`,
           `      const rest = "/" + parts.slice(2).join("/") + search;`,
           `      return areaNs.getByName("default").fetch("https://still.internal" + rest, request);`,
@@ -2234,7 +2268,14 @@ export function compile(program: Program, opts: CompileOptions = {}): CompiledPr
     ] : []),
     `      return new Response("unknown actor", { status: 404 });`,
     `    }`,
-    `    const instance = decodeURIComponent(parts[1] ?? "default");`,
+    `    const instance = _dp(parts[1] ?? "default");`,
+    `    if (instance === null) return _bad();`,
+    `    let trigger = "";`,
+    `    if (parts[2] === "event" && parts[3]) {`,
+    `      const decodedTrigger = _dp(parts[3]);`,
+    `      if (decodedTrigger === null) return _bad();`,
+    `      trigger = decodedTrigger;`,
+    `    }`,
     `    const stub = ns.getByName(instance);`,
     `    // Large-body path: stream the Request straight into the DO (no worker-side
      // collect + RPC string serialization copy). DO fetch enforces the same
@@ -2253,12 +2294,12 @@ ${areaBlockLarge}       const rest = "/" + parts.slice(2).join("/") + search;
     `        try { text = await collectStreamText(request.body, 8 * 1024 * 1024); }`,
     `        catch { return new Response("payload too large", { status: 413 }); }`,
     `      }`,
-    `      const result = await stub.handleStillEvent(decodeURIComponent(parts[3]), text) as { ok: boolean };`,
+    `      const result = await stub.handleStillEvent(trigger, text) as { ok: boolean };`,
     ...(areaActors.length
       ? [
           `      const areaEvent = AREA_EVENTS[(parts[0] ?? "").toLowerCase()];`,
           `      const areaNs = env[\`\${(parts[0] ?? "").toUpperCase()}_AREA\`];`,
-          `      if (areaEvent && decodeURIComponent(parts[3]) === areaEvent && areaNs) {`,
+          `      if (areaEvent && trigger === areaEvent && areaNs) {`,
           `        // Throttle area pings per instance (area detection is quorum-heuristic;`,
           `        // per-instance silence alerts stay exact). One DO hop per window max.`,
           `        const akey = (parts[0] ?? "").toLowerCase() + ":" + instance;`,
@@ -2304,7 +2345,7 @@ ${areaBlockLarge}       const rest = "/" + parts.slice(2).join("/") + search;
     `    let text: string;`,
     `    try { text = await collectStreamText(message.raw, 8 * 1024 * 1024); }`,
     `    catch { return; } // oversized mail dropped, not dispatched to actors`,
-    `    const instance = (message.to.split("@")[0] ?? "default").split("+")[0];`,
+    `    const instance = (message.to.split("@")[0] || "").split("+")[0] || "default";`,
     `    const targets: ActorNamespace[] = [${emailBindings}];`,
     `    ctx.waitUntil(Promise.allSettled(targets.map((ns) => {`,
     `      const stub = ns.getByName(instance);`,
@@ -2343,9 +2384,10 @@ ${areaBlockLarge}       const rest = "/" + parts.slice(2).join("/") + search;
     ``,
   ].join("\n");
 
+  const appName = normalizeAppName(opts.appName ?? "still-app");
   const wrangler: Record<string, unknown> = {
     $schema: "node_modules/wrangler/config-schema.json",
-    name: opts.appName ?? "still-app",
+    name: appName,
     main: "src/index.ts",
     compatibility_date: opts.compatibilityDate ?? "2025-01-01",
     // nodejs_compat makes wrangler inject ~12.5KiB of unenv polyfills, so
@@ -2451,7 +2493,7 @@ ${areaBlockLarge}       const rest = "/" + parts.slice(2).join("/") + search;
     }));
   const serviceNames = byKind("service");
   if (serviceNames.length)
-    wrangler["services"] = serviceNames.map((binding) => ({ binding, service: opts.appName ?? "still-app" }));
+    wrangler["services"] = serviceNames.map((binding) => ({ binding, service: appName }));
   if (opts.assets) wrangler["assets"] = { directory: "./public", binding: "ASSETS" };
 
   return { actorsTs, workerTs, wrangler, costReport: costReportFor(program), certificate: certificateFor(program) };

@@ -4,6 +4,9 @@
   "description": "Still — a framework of expectations and budgets for Cloudflare Workers. Declare actors that wait, listen for silence, and live on a budget; the framework generates and runs them as Workers + Durable Objects.",
   "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "bin": {
     "still": "./dist/src/cli.js"
   },
@@ -11,6 +14,8 @@
   "types": "./dist/src/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "bench": "npm run build && node scripts/bench.mjs",
     "check:example": "npm run build && node dist/src/cli.js check examples/sentinel.still",

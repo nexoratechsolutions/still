@@ -80,8 +80,14 @@ export class StillActorFx extends StillActorBase {
         const outTokens: string[] = [];
         for (const token of tokens) {
           if (token.startsWith("~")) {
-            outTokens.push(token);
-            set.add(decodeURIComponent(token.slice(1)));
+            try {
+              const decoded = decodeURIComponent(token.slice(1));
+              outTokens.push(token);
+              set.add(decoded);
+            } catch {
+              // Malformed percent-escape in a foreign id token: skip and compact.
+              anyDead = true;
+            }
             continue;
           }
           const dot = token.indexOf(".");

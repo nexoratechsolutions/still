@@ -177,13 +177,23 @@ export class BlobKvStore implements Store {
       const out: Record<string, unknown> = {};
       if (typeof blob === "string") {
         // JSON-text blob (current format): parsing happens once per wake.
-        const parsed = JSON.parse(blob) as Record<string, unknown>;
-        this.authoritative = parsed["__v"] === 1;
-        for (const k in parsed) if (k !== "__v" && hasOwn.call(parsed, k) && !isLegacyBudgetKey(k)) out[k] = parsed[k];
+        // Corrupt or non-object JSON is treated as an empty non-authoritative
+        // blob so legacy per-key rows remain readable via fallback/migration.
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(blob);
+        } catch {
+          parsed = undefined;
+        }
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          const rec = parsed as Record<string, unknown>;
+          this.authoritative = rec["__v"] === 1;
+          for (const k in rec) if (k !== "__v" && hasOwn.call(rec, k) && !isLegacyBudgetKey(k)) out[k] = rec[k];
+        }
       } else if (blob instanceof Map) {
         this.authoritative = blob.get("__v") === 1;
         for (const [k, v] of blob) if (k !== "__v" && !isLegacyBudgetKey(k)) out[k] = v;
-      } else if (blob && typeof blob === "object") {
+      } else if (blob && typeof blob === "object" && !Array.isArray(blob)) {
         this.authoritative = blob["__v"] === 1;
         for (const k in blob) if (k !== "__v" && hasOwn.call(blob, k) && !isLegacyBudgetKey(k)) out[k] = blob[k];
       }

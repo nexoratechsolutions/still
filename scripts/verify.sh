@@ -13,12 +13,12 @@ run_e2e() {
     echo "$out" | tail -25
     exit 1
   fi
-  if ! grep -qE "$pattern" <<<"$out"; then
-    echo "FAIL $label: expected /$pattern/ in the output"
+  if ! grep -qF "$pattern" <<<"$out"; then
+    echo "FAIL $label: expected literal '$pattern' in the output"
     echo "$out" | tail -25
     exit 1
   fi
-  echo "$out" | grep -m 8 -E "$pattern"
+  echo "$out" | grep -m 8 -F "$pattern"
   echo "PASS $label"
 }
 echo "== TESTS =="

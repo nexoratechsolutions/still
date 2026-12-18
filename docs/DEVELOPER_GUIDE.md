@@ -33,11 +33,14 @@ scripts. They are not product source.
 ```bash
 npm install
 npm run build        # tsc -p tsconfig.json -> dist/
-npm test             # build, then node --test dist/tests/*.test.js (242 tests)
+npm run typecheck    # tsc -p tsconfig.json --noEmit
+npm run clean        # rm -rf dist
+npm test             # build, then node --test dist/tests/*.test.js (273 tests)
 ```
 
 Requirements as verified in this environment: Node 22, npm 10, TypeScript
-5.9.3 from `devDependencies`. `package.json` has no `engines` field.
+5.9.3 from `devDependencies`. Node >=22 is declared in `package.json`
+`engines`.
 
 Fast local loops:
 
@@ -168,7 +171,7 @@ assuming a split is a win.
 
 ## Test organization
 
-`tests/` contains 242 tests across files named by subsystem:
+`tests/` contains 273 tests across files named by subsystem:
 `still.test.ts` (core framework, engine, budgets, expectations, slicing),
 `specialize.test.ts` (both specialized backends and differential checks),
 `equivalent-twin.test.ts` (generated app versus JS twin behavior),

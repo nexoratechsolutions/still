@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="package.json"><img src="https://img.shields.io/badge/version-0.1.0-0F766E?style=flat-square" alt="Version 0.1.0"></a>
-  <img src="https://img.shields.io/badge/tests-242%20passing-15803D?style=flat-square" alt="242 tests passing">
+  <img src="https://img.shields.io/badge/tests-273%20passing-15803D?style=flat-square" alt="273 tests passing">
   <img src="https://img.shields.io/badge/verify.sh-passing-15803D?style=flat-square" alt="verify.sh passing">
   <img src="https://img.shields.io/badge/license-MIT-2563EB?style=flat-square" alt="License MIT">
   <img src="https://img.shields.io/badge/node-22-0B1220?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22">
@@ -419,7 +419,7 @@ header comment states what it demonstrates.
 ## Verification
 
 ```bash
-npm test                 # 242 tests: framework, engine, backends, differentials
+npm test                 # 273 tests: framework, engine, backends, differentials
 bash scripts/verify.sh   # full local gate: fuzz, soaks, workerd e2e, perf gate
 ```
 
@@ -479,6 +479,12 @@ The short path, starting from [docs/INDEX.md](docs/INDEX.md):
 Phase reports, prototypes and research notes are preserved under `docs/` on
 purpose, including the optimizations that were measured, found wanting, and
 reverted. A framework about budgets keeps receipts.
+
+## Paste this into your agent
+
+```text
+Read https://github.com/nexoratechsolutions/still first, then read README.md, docs/INDEX.md, docs/ARCHITECTURE.md, docs/LANGUAGE_REFERENCE.md, docs/DEVELOPER_GUIDE.md, SPEC.md, and examples/ to understand Still, and run npm test and bash scripts/verify.sh to verify changes.
+```
 
 ## Contributing
 

@@ -138,7 +138,7 @@ export class StillBindings {
   /** Return the named binding, or throw if it is not configured in `env`. */
   required<T = unknown>(name: string): T {
     const value = this.env[name];
-    if (value === undefined) {
+    if (value === undefined || value === null) {
       throw new Error(`binding '${name}' is not configured`);
     }
     return value as T;
@@ -300,7 +300,10 @@ export class StillBindings {
         opts?: { topK?: number; filter?: Record<string, unknown>; returnMetadataAll?: boolean; namespace?: string; returnValues?: boolean },
       ): Promise<VectorizeMatch[]> {
         // Platform default topK is 5; full-metadata retrieval caps at 50.
-        const topK = Math.min(opts?.topK ?? 5, opts?.returnMetadataAll ? 50 : Number.MAX_SAFE_INTEGER);
+        const rawTopK = opts?.topK;
+        let topK =
+          typeof rawTopK === "number" && Number.isFinite(rawTopK) ? Math.max(1, Math.floor(rawTopK)) : 5;
+        if (opts?.returnMetadataAll) topK = Math.min(topK, 50);
         const result = await binding.query(vector, {
           topK,
           ...(opts?.filter !== undefined ? { filter: opts.filter } : {}),

@@ -44,10 +44,22 @@ export const applyParsedImpl: ParseDueApply = (stateNames, paidField, getField, 
   if (parsed.dueMs !== undefined && has("due")) setField("due", parsed.dueMs);
 };
 
+/** Validate a UTC calendar date and return its epoch ms, or undefined on rollover/out-of-range. */
+function validUtc(y: number, m0: number, d: number): number | undefined {
+  if (!Number.isInteger(y) || !Number.isInteger(m0) || !Number.isInteger(d)) return undefined;
+  if (m0 < 0 || m0 > 11 || d < 1 || d > 31) return undefined;
+  const ms = Date.UTC(y, m0, d);
+  if (!Number.isFinite(ms)) return undefined;
+  const dt = new Date(ms);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m0 || dt.getUTCDate() !== d) return undefined;
+  return ms;
+}
+
 /** Extract an amount and/or a due date from free text (email/receipt). Pure + deterministic, lazy short-circuit. */
 export function parseDueText(rawText: string): { amount?: number; dueMs?: number } {
   const out: { amount?: number; dueMs?: number } = {};
-  const text = rawText.length > 20_000 ? rawText.slice(0, 20_000) : rawText;
+  const raw = typeof rawText === "string" ? rawText : "";
+  const text = raw.length > 20_000 ? raw.slice(0, 20_000) : raw;
   const amountMatch =
     text.match(/(?:[$£€]\s*|USD\s*|EUR\s*|GBP\s*)(\d[\d,]*(?:\.\d{2})?)/i) ??
     text.match(/(?:amount|total|due|sum|balance)[^\d]{0,24}(\d[\d,]*(?:\.\d{2})?)/i);
@@ -55,24 +67,38 @@ export function parseDueText(rawText: string): { amount?: number; dueMs?: number
     const v = Number(amountMatch[1].replace(/,/g, ""));
     if (Number.isFinite(v)) out.amount = v;
   }
-  const iso = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (iso) {
-    out.dueMs = Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
-    return out;
+  const isoRe = /(\d{4})-(\d{2})-(\d{2})/g;
+  let m: RegExpExecArray | null;
+  while ((m = isoRe.exec(text)) !== null) {
+    const ms = validUtc(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (ms !== undefined) {
+      out.dueMs = ms;
+      return out;
+    }
   }
-  const slash = text.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
-  if (slash) {
-    out.dueMs = Date.UTC(Number(slash[3]), Number(slash[2]) - 1, Number(slash[1]));
-    return out;
+  const slashRe = /\b(\d{2})\/(\d{2})\/(\d{4})\b/g;
+  while ((m = slashRe.exec(text)) !== null) {
+    const ms = validUtc(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    if (ms !== undefined) {
+      out.dueMs = ms;
+      return out;
+    }
   }
-  const dayMonth = text.match(new RegExp(`\\b(\\d{1,2})\\s+${MONTH_RE}\\s+(\\d{4})\\b`, "i"));
-  if (dayMonth) {
-    out.dueMs = Date.UTC(Number(dayMonth[3]), MONTHS[dayMonth[2].toLowerCase()], Number(dayMonth[1]));
-    return out;
+  const dayMonthRe = new RegExp(`\\b(\\d{1,2})\\s+${MONTH_RE}\\s+(\\d{4})\\b`, "ig");
+  while ((m = dayMonthRe.exec(text)) !== null) {
+    const ms = validUtc(Number(m[3]), MONTHS[m[2].toLowerCase()], Number(m[1]));
+    if (ms !== undefined) {
+      out.dueMs = ms;
+      return out;
+    }
   }
-  const monthDay = text.match(new RegExp(`\\b${MONTH_RE}\\s+(\\d{1,2}),?\\s+(\\d{4})\\b`, "i"));
-  if (monthDay) {
-    out.dueMs = Date.UTC(Number(monthDay[3]), MONTHS[monthDay[1].toLowerCase()], Number(monthDay[2]));
+  const monthDayRe = new RegExp(`\\b${MONTH_RE}\\s+(\\d{1,2}),?\\s+(\\d{4})\\b`, "ig");
+  while ((m = monthDayRe.exec(text)) !== null) {
+    const ms = validUtc(Number(m[3]), MONTHS[m[1].toLowerCase()], Number(m[2]));
+    if (ms !== undefined) {
+      out.dueMs = ms;
+      return out;
+    }
   }
   return out;
 }

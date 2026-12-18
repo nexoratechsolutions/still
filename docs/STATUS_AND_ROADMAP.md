@@ -63,7 +63,7 @@ Runtime and platform integration:
 
 Verification and tooling:
 
-- 242 unit tests, local workerd end-to-end suites for the features above,
+- 273 unit tests, local workerd end-to-end suites for the features above,
   fuzzers (5,000 mutations in one script and 10,000 multi-source mutations
   plus 5,000 parse-due cases in the other, zero internal errors required), 30-day soaks, phi soak, deploy preflight
   (`scripts/deploy-check.sh`), deploy dry-run in the verify gate, and a

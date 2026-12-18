@@ -10,40 +10,52 @@
  */
 
 export async function collectStreamText(stream: ReadableStream<Uint8Array>, maxBytes: number): Promise<string> {
+  if (!Number.isFinite(maxBytes) || maxBytes < 0) {
+    throw new RangeError("invalid maxBytes");
+  }
   const reader = stream.getReader();
   const decoder = new TextDecoder();
   const chunks: string[] = [];
   let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > maxBytes) {
-      await reader.cancel().catch(() => {});
-      throw new RangeError(`body exceeds ${maxBytes} bytes`);
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        throw new RangeError(`body exceeds ${maxBytes} bytes`);
+      }
+      chunks.push(decoder.decode(value, { stream: true }));
     }
-    chunks.push(decoder.decode(value, { stream: true }));
+    chunks.push(decoder.decode());
+    return chunks.join("");
+  } finally {
+    reader.releaseLock();
   }
-  chunks.push(decoder.decode());
-  return chunks.join("");
 }
 
 export async function* linesFromStream(stream: ReadableStream<Uint8Array>): AsyncGenerator<string> {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let idx: number;
-    while ((idx = buffer.indexOf("\n")) !== -1) {
-      let line = buffer.slice(0, idx);
-      if (line.endsWith("\r")) line = line.slice(0, -1);
-      yield line;
-      buffer = buffer.slice(idx + 1);
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let idx: number;
+      while ((idx = buffer.indexOf("\n")) !== -1) {
+        let line = buffer.slice(0, idx);
+        if (line.endsWith("\r")) line = line.slice(0, -1);
+        yield line;
+        buffer = buffer.slice(idx + 1);
+      }
     }
+    buffer += decoder.decode();
+    if (buffer.length) yield buffer.endsWith("\r") ? buffer.slice(0, -1) : buffer;
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
   }
-  buffer += decoder.decode();
-  if (buffer.length) yield buffer.endsWith("\r") ? buffer.slice(0, -1) : buffer;
 }
