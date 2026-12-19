@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "description": "Still — a framework of expectations and budgets for Cloudflare Workers. Declare actors that wait, listen for silence, and live on a budget; the framework generates and runs them as Workers + Durable Objects.",
   "type": "module",
-  "private": true,
   "engines": {
     "node": ">=22"
   },
@@ -12,10 +11,27 @@
   },
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "docs",
+    "examples",
+    "editors",
+    "assets/*.svg",
+    "SPEC.md"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "rm -rf dist",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "bench": "npm run build && node scripts/bench.mjs",
     "check:example": "npm run build && node dist/src/cli.js check examples/sentinel.still",
@@ -23,13 +39,34 @@
   },
   "keywords": [
     "cloudflare",
+    "cloudflare-workers",
+    "cloudflare-durable-objects",
     "workers",
     "durable-objects",
+    "actors",
+    "alarms",
     "compiler",
     "framework",
-    "serverless"
+    "serverless",
+    "stateful",
+    "still",
+    "still-lang",
+    "typescript"
   ],
   "license": "MIT",
+  "author": {
+    "name": "Nexoratech Solutions",
+    "email": "nexoratech95@gmail.com",
+    "url": "https://github.com/nexoratechsolutions"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexoratechsolutions/still.git"
+  },
+  "homepage": "https://github.com/nexoratechsolutions/still#readme",
+  "bugs": {
+    "url": "https://github.com/nexoratechsolutions/still/issues"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",
     "@types/node": "^26.6.12",

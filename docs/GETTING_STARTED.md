@@ -7,9 +7,8 @@ deployment is outlined at the end and covered in detail by
 
 ## Prerequisites
 
-- Node.js and npm. The repository is developed and verified on Node 22
-  (v22.24.0) with npm 10. `package.json` has no `engines` field, so other
-  versions are untested.
+- Node.js 22+ and npm. The repository is developed and verified on Node 22
+  (v22.24.0) with npm 10 (`package.json` declares `engines.node >= 22`).
 - Git, to clone or update the repository.
 - For local development, nothing else. `wrangler dev --local` runs on
   workerd through the locally installed wrangler package. A Cloudflare

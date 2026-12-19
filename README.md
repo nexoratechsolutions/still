@@ -80,26 +80,39 @@ JavaScript behind.
 
 ## Quick start
 
-Node.js and npm are required. Development and verification run on Node 22 with
-npm 10. A Cloudflare account is only needed to deploy, never to run locally.
+Node.js 22+ and npm are required. A Cloudflare account is only needed to deploy,
+never to run locally.
 
-**Build the compiler**
+**Install from npm**
+
+The package is `still-lang`; the CLI binary is `still`.
+
+```bash
+npm install still-lang          # local install: use `npx still ...`
+# or: npm install -g still-lang # global install: use `still ...`
+```
+
+**From source**
 
 ```bash
 npm install
 npm run build
 ```
 
+From source, invoke the CLI as `node dist/src/cli.js` (or `npm link` to get
+the `still` binary). The examples below use `still`; prefix with `npx` for a
+local npm install, or use `node dist/src/cli.js` from a source checkout.
+
 **Check a program.** Parsing, semantic checks and a cost report:
 
 ```bash
-node dist/src/cli.js check examples/sentinel.still
+still check examples/sentinel.still
 ```
 
 **Generate an app and run it locally**
 
 ```bash
-node dist/src/cli.js build examples/e2e.still -o my-app
+still build examples/e2e.still -o my-app
 cd my-app
 npm install     # the generated package.json pins wrangler and worker types
 npm run dev -- --local --port 8787 --ip 127.0.0.1
@@ -141,7 +154,7 @@ npx wrangler deploy                   # inside my-app, after replacing placehold
 Estimate quota before you ship:
 
 ```bash
-node dist/src/cli.js cert examples/sentinel.still --instances '{"Home":10,"Invoice":10}'
+still cert examples/sentinel.still --instances '{"Home":10,"Invoice":10}'
 ```
 
 Full procedure, provisioning and rollback: [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -502,7 +515,7 @@ and benchmarks require explicit owner approval for the exact scope.
 
 ## License
 
-MIT, see [`package.json`](package.json).
+MIT © Nexoratech Solutions, see [`LICENSE`](LICENSE) and [`package.json`](package.json).
 
 <p align="center">
   <sub>Still is built for programs that are mostly silence and deadlines.</sub>
