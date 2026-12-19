@@ -85,11 +85,11 @@ never to run locally.
 
 **Install from npm**
 
-The package is `still-lang`; the CLI binary is `still`.
+The package is `still-fw`; the CLI binary is `still`.
 
 ```bash
-npm install still-lang          # local install: use `npx still ...`
-# or: npm install -g still-lang # global install: use `still ...`
+npm install still-fw          # local install: use `npx still ...`
+# or: npm install -g still-fw # global install: use `still ...`
 ```
 
 **From source**

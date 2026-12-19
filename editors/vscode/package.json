@@ -1,9 +1,9 @@
 {
-  "name": "still-lang",
+  "name": "still-fw",
   "displayName": "Still Framework",
   "description": "Syntax highlighting and snippets for Still declaration files (expectations + budgets for Cloudflare Workers).",
   "version": "0.1.0",
-  "publisher": "still-lang",
+  "publisher": "nexoratechsolutions",
   "license": "MIT",
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Programming Languages", "Snippets"],

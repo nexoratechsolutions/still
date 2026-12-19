@@ -1,5 +1,5 @@
 {
-  "name": "still-lang",
+  "name": "still-fw",
   "version": "0.1.0",
   "description": "Still — a framework of expectations and budgets for Cloudflare Workers. Declare actors that wait, listen for silence, and live on a budget; the framework generates and runs them as Workers + Durable Objects.",
   "type": "module",
@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "bin": {
-    "still": "./dist/src/cli.js"
+    "still": "dist/src/cli.js"
   },
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -50,7 +50,7 @@
     "serverless",
     "stateful",
     "still",
-    "still-lang",
+    "still-fw",
     "typescript"
   ],
   "license": "MIT",

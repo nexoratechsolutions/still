@@ -172,6 +172,6 @@ programs do not exhibit.
 
 ## Versioning note
 
-`package.json` reports version 0.1.0 and publishes to npm as `still-lang`
+`package.json` reports version 0.1.0 and publishes to npm as `still-fw`
 (CLI binary `still`). The declaration syntax is referenced as v1 in
 `SPEC.md`. Consumers can install the package from npm or build from source.
